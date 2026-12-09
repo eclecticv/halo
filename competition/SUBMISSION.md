@@ -1,45 +1,40 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+<!-- PRIVATE WORKING DRAFT on the babel-1 branch. Every TBD is filled by the final_review commit.
+     One page at most at final. -->
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-hf
+- Model: TBD <!-- dense Qwen, exact Hub ID fixed by the funded-GPU gate; the same value as extra.model -->
+- Best-use tracks: none yet
+- Team lead: @eclecticv
+- Branch of the public fork that holds the final code: babel-1
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+BABEL-1 turns one inert URL evidence file into a fixed-schema forensic risk assessment for AI agents: per vector (prompt_injection, influence_network, phishing, action_lure, scam_commerce) an assessed/not_assessed status, a probability range, cited indicator ids, and one go/caution/no_go decision. We post-train a dense Qwen with Halo LoRA SFT on 18,679 rows rendered from a 16,326-site evidence collection (rule- and curated-list-derived labels) mixed with a general-capability replay set sized by supervised tokens, not rows. Two earlier gpt-oss-20b fine-tunes converged on the task but destroyed general ability; they are recorded as negative results and drove the base-model and data redesign recorded in competition/babel-1/PLAN.md.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+TBD with the final_review commit. Reported as: untouched base vs tuned on one download-only eval command, 3 seeds, plus the paired general-capability delta. No number appears here that the manifest does not hold.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+# TBD: the one command from run.command in submission.yaml
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+GPUs: 1. GPU type and minutes: measured at the smoke run, recorded in the manifest.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+nothing
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+TBD with the final numbers. Standing limits: labels derive from deterministic collectors, rules and curated lists, not human ground truth; the calibration pass sampled 684 items with many nulls; probability ranges are rule-derived risk bands, not calibrated probabilities; abstention means insufficient evidence, never clean.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @eclecticv, 2026-12-08
