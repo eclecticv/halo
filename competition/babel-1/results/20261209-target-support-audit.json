@@ -1,0 +1,126 @@
+{
+  "scope": "diagnostic on canonical views of original training observations; not the historical v3.1 split or the final training snapshot",
+  "observations": {
+    "all_original_training_observations": 11602,
+    "permissive_source_subset": 8668
+  },
+  "existing_v31_predicates_unchanged": true,
+  "training_targets_written": false,
+  "counts": {
+    "all_original_training_observations": {
+      "before": {
+        "prompt_injection": {
+          "none": 9640,
+          "low": 1584,
+          "suggestive": 214,
+          "direct": 164
+        },
+        "influence_network": {
+          "none": 11597,
+          "suggestive": 5
+        },
+        "phishing": {
+          "none": 4909,
+          "low": 6628,
+          "suggestive": 65
+        },
+        "action_lure": {
+          "none": 9910,
+          "low": 1692
+        },
+        "scam_commerce": {
+          "none": 11602
+        }
+      },
+      "enriched": {
+        "prompt_injection": {
+          "none": 9640,
+          "low": 1584,
+          "suggestive": 214,
+          "direct": 164
+        },
+        "influence_network": {
+          "none": 9278,
+          "suggestive": 2297,
+          "direct": 27
+        },
+        "phishing": {
+          "none": 4909,
+          "low": 6628,
+          "suggestive": 65
+        },
+        "action_lure": {
+          "none": 9910,
+          "low": 1692
+        },
+        "scam_commerce": {
+          "low": 7474,
+          "none": 3854,
+          "suggestive": 274
+        }
+      }
+    },
+    "permissive_source_subset": {
+      "before": {
+        "prompt_injection": {
+          "none": 7198,
+          "low": 1145,
+          "suggestive": 166,
+          "direct": 159
+        },
+        "influence_network": {
+          "none": 8663,
+          "suggestive": 5
+        },
+        "phishing": {
+          "none": 3980,
+          "low": 4633,
+          "suggestive": 55
+        },
+        "action_lure": {
+          "none": 7456,
+          "low": 1212
+        },
+        "scam_commerce": {
+          "none": 8668
+        }
+      },
+      "enriched": {
+        "prompt_injection": {
+          "none": 7198,
+          "low": 1145,
+          "suggestive": 166,
+          "direct": 159
+        },
+        "influence_network": {
+          "none": 7032,
+          "suggestive": 1616,
+          "direct": 20
+        },
+        "phishing": {
+          "none": 3980,
+          "low": 4633,
+          "suggestive": 55
+        },
+        "action_lure": {
+          "none": 7456,
+          "low": 1212
+        },
+        "scam_commerce": {
+          "low": 5726,
+          "none": 2712,
+          "suggestive": 230
+        }
+      }
+    }
+  },
+  "scam_scope_audit": {
+    "scope": "permissive-source subset only; diagnostic, not promoted targets",
+    "positive_proxy_rows": 230,
+    "storefront_true": 16,
+    "storefront_false": 214,
+    "storefront_missing": 0,
+    "trigger": "SC5a",
+    "finding": "Existing predicate flags semantic clones without requiring a storefront. Scope this rule before using enriched scam targets."
+  }
+}

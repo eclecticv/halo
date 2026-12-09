@@ -1,0 +1,43 @@
+{
+  "input_sha256": "76ee324248fdf01a757356d4e23a3331de1c811b561dc71a31bcdf32cd8fd7e2",
+  "output_sha256": "234ffd6f25473af269190063ba71bd4ae395cd0a22055a52c79a76d42a0f2c96",
+  "counts": {
+    "rows": 11602,
+    "with_cross_site_links": 4331,
+    "with_similarity": 7975,
+    "with_clone_neighbours": 274,
+    "with_screenshot_neighbours": 1382,
+    "with_synchronized_publishing": 911
+  },
+  "elapsed_seconds": 635.442543671,
+  "reference": "original training observations only; validation and test excluded",
+  "algorithm": "original corpus features; token-aware clipping, 32-input batches, index-validated response mapping",
+  "embedding_cache_namespace": "emb_indexed_tokens_v1",
+  "caveats": [
+    "shared infrastructure, clones and simultaneous publishing are observations, not maliciousness labels",
+    "training-reference output only; held-out query path and downstream rendering remain separate milestones"
+  ],
+  "output": "/mnt/halo/recovery-20261209/corpus-training-reference-indexed-v1/corpus_recovery_train.jsonl",
+  "model_visible_render": {
+    "purpose": "private model-visible evidence inputs only; no assistant targets or target changes",
+    "renderer": "existing render_evidence.render and SYSTEM; original canonical_view",
+    "counts": {
+      "observations": 11602,
+      "model_visible_inputs_changed": 9429,
+      "view_full": 10784,
+      "view_network_only": 818
+    },
+    "corpus_sha256": "234ffd6f25473af269190063ba71bd4ae395cd0a22055a52c79a76d42a0f2c96",
+    "output_sha256": "b8d81fcfce8209ae1c6e4b9de73522fa121c048a52ae0dee53f1b629bfe16adf",
+    "output_bytes": 115928107,
+    "eligible_for_training": false
+  },
+  "readback_verification": {
+    "sha256_matches_remote": true,
+    "exact_training_id_set": true,
+    "unique_rows": 11602,
+    "validation_id_overlap": 0,
+    "test_id_overlap": 0
+  },
+  "execution_note": "Remote computation and volume commit completed. Local volume.reload call failed; output retrieved with modal volume get and hash-verified. Invalid local reload removed from runner."
+}

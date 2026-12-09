@@ -134,7 +134,6 @@ def main():
     result = json.loads(enrich.remote())
     out = EVIDENCE / "out/corpus_recovery_train.manifest.json"
     out.write_text(json.dumps(result, indent=2) + "\n")
-    volume.reload()
     with (EVIDENCE / "out/corpus_recovery_train.jsonl").open("wb") as handle:
         for chunk in volume.read_file("/recovery-20261209/corpus-training-reference-indexed-v1/corpus_recovery_train.jsonl"):
             handle.write(chunk)
