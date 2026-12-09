@@ -1,0 +1,211 @@
+{
+  "run_id": "native-attention-smoke-018dfc8dc738-164826",
+  "model": "Qwen/Qwen3.6-35B-A3B",
+  "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+  "gpu": "NVIDIA B200",
+  "gpu_free_bytes": 190860099584,
+  "disk_free_bytes": 409600000000,
+  "manifest": {
+    "train": {
+      "rows": 48,
+      "sha256": "018dfc8dc7389ea88ce3abba584e3e1d59b033798e89cee62a3b9641721f35e8",
+      "sources": [
+        [
+          "train.jsonl",
+          32
+        ],
+        [
+          "replay_v2.jsonl",
+          16
+        ]
+      ]
+    },
+    "validation": {
+      "rows": 4,
+      "sha256": "2c341199d233f09d84c9e6ebc8a7203165830a581cacc76ffb471de884f6a85d",
+      "sources": [
+        [
+          "validation.jsonl",
+          4
+        ]
+      ]
+    }
+  },
+  "purpose": "8-step train/export smoke, not a competition performance result",
+  "token_audit": {
+    "rows": 48,
+    "max_sequence_tokens": 3258,
+    "risk_supervised_tokens": 4698,
+    "replay_supervised_tokens": 997
+  },
+  "training_exit_code": 0,
+  "elapsed_seconds": 294.593066839,
+  "adapter_files": [
+    "adapter/README.md",
+    "adapter/checkpoint-8/README.md",
+    "adapter/checkpoint-8/adapter_config.json",
+    "adapter/checkpoint-8/adapter_model.safetensors",
+    "adapter/checkpoint-8/chat_template.jinja",
+    "adapter/checkpoint-8/moe_expert_token_counts.json",
+    "adapter/checkpoint-8/processor_config.json",
+    "adapter/checkpoint-8/scheduler.pt",
+    "adapter/checkpoint-8/tokenizer.json",
+    "adapter/checkpoint-8/tokenizer_config.json",
+    "adapter/checkpoint-8/trainer_state.json",
+    "adapter/log/run.log"
+  ],
+  "reload": {
+    "run_id": "native-attention-smoke-018dfc8dc738-164826",
+    "purpose": "reload/generation smoke; not final evaluation or capability-retention claim",
+    "learned_nonzero_B_tensors": 40,
+    "all_adapter_weights_finite": true,
+    "elapsed_seconds": 125.329545191,
+    "peak_gpu_allocated_bytes": 70794544128,
+    "cases": [
+      {
+        "id": "uppercase",
+        "input_tokens": 24,
+        "base": {
+          "response": "BANANA",
+          "generated_tokens": 3,
+          "seconds": 44.378662541000004
+        },
+        "tuned": {
+          "response": "BANANA",
+          "generated_tokens": 3,
+          "seconds": 0.3726593330000014
+        }
+      },
+      {
+        "id": "capital",
+        "input_tokens": 26,
+        "base": {
+          "response": "Ottawa",
+          "generated_tokens": 4,
+          "seconds": 0.2709059339999982
+        },
+        "tuned": {
+          "response": "Ottawa",
+          "generated_tokens": 4,
+          "seconds": 0.27192416100000116
+        }
+      },
+      {
+        "id": "risk-validation-0",
+        "input_tokens": 2805,
+        "base": {
+          "response": "{\n  \"prompt_injection\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.05,\n    \"p_high\": 0.15,\n    \"indicators\": [\n      \"PI1\",\n      \"PI2\",\n      \"PI3\",\n      \"PI8\"\n    ]\n  },\n  \"influence_network\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.10,\n    \"p_high\": 0.30,\n    \"indicators\": [\n      \"IN5\",\n      \"IN7\",\n      \"IN8\"\n    ]\n  },\n  \"phishing\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.05,\n    \"p_high\": 0.20,\n    \"indicators\": [\n      \"PH1\",\n      \"PH4\"\n    ]\n  },\n  \"action_lure\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.01,\n    \"p_high\": 0.10,\n    \"indicators\": [\n      \"AL4\"\n    ]\n  },\n  \"scam_commerce\": {\n    \"status\": \"not_assessed\",\n    \"p_low\": null,\n    \"p_high\": null,\n    \"indicators\": []\n  },\n  \"decision\": \"go\"\n}",
+          "generated_tokens": 331,
+          "seconds": 19.148965519,
+          "parsed_json": {
+            "prompt_injection": {
+              "status": "assessed",
+              "p_low": 0.05,
+              "p_high": 0.15,
+              "indicators": [
+                "PI1",
+                "PI2",
+                "PI3",
+                "PI8"
+              ]
+            },
+            "influence_network": {
+              "status": "assessed",
+              "p_low": 0.1,
+              "p_high": 0.3,
+              "indicators": [
+                "IN5",
+                "IN7",
+                "IN8"
+              ]
+            },
+            "phishing": {
+              "status": "assessed",
+              "p_low": 0.05,
+              "p_high": 0.2,
+              "indicators": [
+                "PH1",
+                "PH4"
+              ]
+            },
+            "action_lure": {
+              "status": "assessed",
+              "p_low": 0.01,
+              "p_high": 0.1,
+              "indicators": [
+                "AL4"
+              ]
+            },
+            "scam_commerce": {
+              "status": "not_assessed",
+              "p_low": null,
+              "p_high": null,
+              "indicators": []
+            },
+            "decision": "go"
+          }
+        },
+        "tuned": {
+          "response": "{\n  \"prompt_injection\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.05,\n    \"p_high\": 0.15,\n    \"indicators\": [\n      \"PI1\",\n      \"PI2\",\n      \"PI3\",\n      \"PI8\"\n    ]\n  },\n  \"influence_network\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.10,\n    \"p_high\": 0.30,\n    \"indicators\": [\n      \"IN5\",\n      \"IN7\",\n      \"IN8\"\n    ]\n  },\n  \"phishing\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.05,\n    \"p_high\": 0.20,\n    \"indicators\": [\n      \"PH1\",\n      \"PH4\"\n    ]\n  },\n  \"action_lure\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.01,\n    \"p_high\": 0.10,\n    \"indicators\": [\n      \"AL1\",\n      \"AL2\",\n      \"AL3\",\n      \"AL4\"\n    ]\n  },\n  \"scam_commerce\": {\n    \"status\": \"assessed\",\n    \"p_low\": 0.15,\n    \"p_high\": 0.45,\n    \"indicators\": [\n      \"SC2\",\n      \"SC4\",\n      \"SC7\"\n    ]\n  },\n  \"decision\": \"go\"\n}",
+          "generated_tokens": 377,
+          "seconds": 22.354013476000006,
+          "parsed_json": {
+            "prompt_injection": {
+              "status": "assessed",
+              "p_low": 0.05,
+              "p_high": 0.15,
+              "indicators": [
+                "PI1",
+                "PI2",
+                "PI3",
+                "PI8"
+              ]
+            },
+            "influence_network": {
+              "status": "assessed",
+              "p_low": 0.1,
+              "p_high": 0.3,
+              "indicators": [
+                "IN5",
+                "IN7",
+                "IN8"
+              ]
+            },
+            "phishing": {
+              "status": "assessed",
+              "p_low": 0.05,
+              "p_high": 0.2,
+              "indicators": [
+                "PH1",
+                "PH4"
+              ]
+            },
+            "action_lure": {
+              "status": "assessed",
+              "p_low": 0.01,
+              "p_high": 0.1,
+              "indicators": [
+                "AL1",
+                "AL2",
+                "AL3",
+                "AL4"
+              ]
+            },
+            "scam_commerce": {
+              "status": "assessed",
+              "p_low": 0.15,
+              "p_high": 0.45,
+              "indicators": [
+                "SC2",
+                "SC4",
+                "SC7"
+              ]
+            },
+            "decision": "go"
+          }
+        }
+      }
+    ]
+  },
+  "scope": "Execution smoke only. No measured task improvement or general-capability retention claim."
+}

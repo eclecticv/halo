@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "lint": "All checks passed!\n",
+  "tests_exit_code": 0,
+  "tests": "{\"stage\": \"embeddings\", \"completed\": 32, \"requested\": 33}\n{\"stage\": \"embeddings\", \"completed\": 33, \"requested\": 33}\n{\"stage\": \"embeddings\", \"completed\": 2, \"requested\": 2}\ntest_malformed_response_indices_never_write_cache (test_embedding_limits.EmbeddingRequestLimits.test_malformed_response_indices_never_write_cache) ... ok\ntest_multilingual_observation_is_clipped_in_tokens_not_characters (test_embedding_limits.EmbeddingRequestLimits.test_multilingual_observation_is_clipped_in_tokens_not_characters) ... ok\ntest_response_index_controls_observation_assignment (test_embedding_limits.EmbeddingRequestLimits.test_response_index_controls_observation_assignment) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 2.378s\n\nOK\n",
+  "review": {
+    "verdict": "approve",
+    "findings": []
+  },
+  "image": "public.ecr.aws/whitecircle/halo:blackwell-1.3.0 with tiktoken==0.12.0 and tldextract==5.3.0 added for pipeline tests",
+  "app": "https://modal.com/apps/vj-51526/main/ap-dll3VDUxt3KApvE7Xmgu01",
+  "lint_scope": "six recovery runners; Ruff E4,E7,E9,F",
+  "test_scope": "three embedding API contract regressions; mocked HTTP only; no model-quality score"
+}

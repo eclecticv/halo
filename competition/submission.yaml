@@ -16,7 +16,7 @@ partner_tracks: []
 title: "BABEL-1: per-site forensic web-risk assessment for AI agents"
 
 # Draft description; final wording lands with the final_review commit.
-description: "BABEL-1 post-trains an open dense Qwen model with Halo SFT to turn one inert URL evidence file into a fixed-schema risk assessment: for each of five vectors (prompt_injection, influence_network, phishing, action_lure, scam_commerce) a probability range with cited indicator ids and a go/caution/no_go decision. Training data comes from a 16,326-site evidence collection with rule- and curated-list-derived labels plus a deterministic general-capability replay mix designed to preserve base model ability."
+description: "Working draft: BABEL-1 assesses five web-risk vectors from forensic observations, cites indicator IDs and returns go/caution/no_go. The original evidence corpus and graph remain the active product. An eight-step Halo LoRA smoke on Qwen3.6-35B-A3B has exported a checkpoint; full-data training and comparative evaluation remain in progress."
 
 # The commit of whitecircle/halo's competition branch that this work starts from.
 base_commit: "71fadc48426797d70e9f69a90944587dd86d839a"
@@ -35,7 +35,7 @@ run:
 # 3. What you measured                                                                          (every track)
 # ------------------------------------------------------------------------------------------------------------
 result:
-  metric: ""        # TBD: free-generation forensic task score plus capability delta; fixed with Astra before the pilot
+  metric: ""        # Not measured: semantic task score plus matched capability delta
   unit: ""
   baseline: null    # TBD: untouched base model on the same eval, measured before training
   value: null       # TBD
@@ -47,13 +47,20 @@ result:
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
+optimization:
+  category: ""
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""
+
 finetune:
   checkpoint: ""        # TBD: HF repo, private while working, public at final submission
-  recipe: ""            # TBD: path of the Halo config (draft under competition/babel-1/recipe-draft.yaml)
+  recipe: ""            # Final full-data recipe pending; smoke runner: competition/babel-1/modal_halo_smoke.py.
   command: ""           # TBD: the whitehalo launch line, with seed recorded here
   dataset: ""           # TBD: full training dataset on HF (rights-gated snapshot actually used)
   dataset_code: ""      # TBD: path of the code that generated it
-  generated_with: []    # none: labels derive from deterministic collectors, rules and curated lists
+  generated_with: []    # Record every model used if synthetic generation is executed.
   eval_command: ""      # TBD: one download-only command scoring base and tuned, 3 seeds, --report_to=none
   eval_data: ""         # TBD: group-disjoint sealed eval set
   post: ""              # TBD: X post linking the writeup (approved by the owner before posting)
@@ -61,6 +68,11 @@ finetune:
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
+partner:
+  used: ""
+  url: ""
+  video: ""
+
 final_review: false
 
 trajectories: []    # TBD: scrubbed agent trajectories archive, uploaded per the rules before final_review
@@ -70,6 +82,8 @@ artifacts: []
 agents:
   - {name: "OpenCode", model: "glm-5.3"}
   - {name: "Astra project manager (OpenAI API)", model: "gpt-6.2-astra"}
-notes: "Private working draft on the babel-1 branch. Two gpt-oss-20b attempts are recorded as negative results in competition/babel-1/PLAN.md; the final entry targets ft-hf with a dense Qwen base pending the funded-GPU gate. General-capability preservation is a hard gate: the plan rejects any checkpoint with a clear drop on a fixed 100-prompt panel."
+  - {name: "Hermes", model: "gpt-6.1-sol"}
+  - {name: "Codex CLI", model: "gpt-6-luna"}
+notes: "Private working draft. Owner-directed competitive execution resumed on Dec 9; current handoff is competition/babel-1/STATUS.md. Two historical gpt-oss attempts are retained as negative results. An eight-step Halo LoRA checkpoint has been exported; this is a training/reload smoke, not a comparative quality result. Final selection includes matched base/tuned evaluation, fresh items and general-capability checks."
 limitations: "TBD with the final numbers: label provenance is rules plus curated lists, not human ground truth; ranges are rule-derived risk bands, not calibrated probabilities; the calibration pass sampled 684 items, not the full corpus."
-extra: {model: "TBD"}
+extra: {model: "Qwen/Qwen3.6-35B-A3B", model_revision: "345d467b117d1fd5eda9b879a5988de9ae5f47a7"}

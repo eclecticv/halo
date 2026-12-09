@@ -1,39 +1,25 @@
-# Submission
-
-<!-- PRIVATE WORKING DRAFT on the babel-1 branch. Every TBD is filled by the final_review commit.
-     One page at most at final. -->
+# BABEL-1 submission draft
 
 ## Track
 
 - Track: ft-hf
-- Model: TBD <!-- dense Qwen, exact Hub ID fixed by the funded-GPU gate; the same value as extra.model -->
-- Best-use tracks: none yet
+- Model: Qwen/Qwen3.6-35B-A3B, revision 345d467b117d1fd5eda9b879a5988de9ae5f47a7
 - Team lead: @eclecticv
-- Branch of the public fork that holds the final code: babel-1
+- Intended final public branch: babel-1; final release not yet made
 
-## What changed and why
+## Intervention
 
-BABEL-1 turns one inert URL evidence file into a fixed-schema forensic risk assessment for AI agents: per vector (prompt_injection, influence_network, phishing, action_lure, scam_commerce) an assessed/not_assessed status, a probability range, cited indicator ids, and one go/caution/no_go decision. We post-train a dense Qwen with Halo LoRA SFT on 18,679 rows rendered from a 16,326-site evidence collection (rule- and curated-list-derived labels) mixed with a general-capability replay set sized by supervised tokens, not rows. Two earlier gpt-oss-20b fine-tunes converged on the task but destroyed general ability; they are recorded as negative results and drove the base-model and data redesign recorded in competition/babel-1/PLAN.md.
+BABEL-1 assesses prompt injection, influence networks, phishing, action lures and scam commerce from collected forensic observations. It cites indicator IDs, emits per-vector status and rule-derived risk bands, and returns `go/caution/no_go`. The original evidence corpus and graph remain the product; shared infrastructure alone does not establish malicious coordination.
 
-## Result
+The active path uses Halo attention-only LoRA SFT and existing general-capability replay. Corpus-level enrichment is being completed against original training observations only. The repository-local [plan](babel-1/PLAN.md) and [status](babel-1/STATUS.md) hold execution details.
 
-TBD with the final_review commit. Reported as: untouched base vs tuned on one download-only eval command, 3 seeds, plus the paired general-capability delta. No number appears here that the manifest does not hold.
+## Result and reproduction
 
-## How to reproduce
+A bounded Halo training smoke has exported a checkpoint. It is not a comparative quality result; final measurement fields remain empty. Full-data training, matched task/general evaluation, three evaluation seeds, fresh-case checks and a clean-checkout scoring command remain outstanding. Current execution runners use private sibling paths and are not the final reproduction command.
 
-```bash
-# TBD: the one command from run.command in submission.yaml
-```
+## Reuse and limits
 
-GPUs: 1. GPU type and minutes: measured at the smoke run, recorded in the manifest.
-
-## What it builds on
-
-nothing
-
-## Limits
-
-TBD with the final numbers. Standing limits: labels derive from deterministic collectors, rules and curated lists, not human ground truth; the calibration pass sampled 684 items with many nulls; probability ranges are rule-derived risk bands, not calibrated probabilities; abstention means insufficient evidence, never clean.
+Third-party model/data attribution and versions must match actual use. Historical rule/list labels and renderer-fidelity checks are not independent real-world truth. LLM-assisted claim checks remain provisional until their extracted wording and retrieved evidence have been validated. No calibrated-probability, general-capability-preservation or universal-safety claim is made. Final publication includes public model/data/code/writeup and required X link after owner approval. `final_review` remains false.
 
 ## Acknowledgment
 
