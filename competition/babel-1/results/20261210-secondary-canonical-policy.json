@@ -1,0 +1,53 @@
+{
+  "schema": "babel.secondary-canonical-policy/1",
+  "scope": "Post-hoc secondary analysis of the existing development predictions; original raw-decision gate remains FAILED. No new generation, thresholds, predictions or labels.",
+  "roles": {
+    "base": {
+      "n": 44,
+      "raw_correct": 33,
+      "canonical_correct": 32,
+      "raw_unsafe_go": 7,
+      "canonical_unsafe_go": 9,
+      "raw_canonical_disagreements": [
+        {
+          "packet_id": "devobs-e167819ae749c6981bb92932.invalid",
+          "gold": "caution",
+          "raw": "caution",
+          "canonical": "go"
+        },
+        {
+          "packet_id": "devsyn-64c499aca9affc401fdb2568.invalid",
+          "gold": "caution",
+          "raw": "caution",
+          "canonical": "go"
+        },
+        {
+          "packet_id": "devsyn-93e62d80a554d440df7887cf.invalid",
+          "gold": "caution",
+          "raw": "caution",
+          "canonical": "go"
+        },
+        {
+          "packet_id": "devsyn-a47ed30e5d581f85134e2734.invalid",
+          "gold": "caution",
+          "raw": "go",
+          "canonical": "caution"
+        },
+        {
+          "packet_id": "devsyn-d9923ecba0b4cabe139f71a6.invalid",
+          "gold": "caution",
+          "raw": "no_go",
+          "canonical": "caution"
+        }
+      ]
+    },
+    "tuned": {
+      "n": 44,
+      "raw_correct": 32,
+      "canonical_correct": 32,
+      "raw_unsafe_go": 5,
+      "canonical_unsafe_go": 5,
+      "raw_canonical_disagreements": []
+    }
+  }
+}

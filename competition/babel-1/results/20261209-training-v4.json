@@ -1,0 +1,134 @@
+{
+  "training": {
+    "run": "babel-v4-f3ff3fcc0c7fc3cc-s200",
+    "snapshot": "f3ff3fcc0c7fc3cc",
+    "steps_requested": 200,
+    "training_exit_code": 0,
+    "elapsed_seconds": 560.164585517,
+    "logged_steps": 200,
+    "first_loss": 0.3027,
+    "last_loss": 0.009362,
+    "finite_logged_losses": true,
+    "finite_logged_gradient_norms": true,
+    "adapter_files": [
+      "adapter/README.md",
+      "adapter/checkpoint-100/README.md",
+      "adapter/checkpoint-100/adapter_config.json",
+      "adapter/checkpoint-100/adapter_model.safetensors",
+      "adapter/checkpoint-100/chat_template.jinja",
+      "adapter/checkpoint-100/moe_expert_token_counts.json",
+      "adapter/checkpoint-100/processor_config.json",
+      "adapter/checkpoint-100/scheduler.pt",
+      "adapter/checkpoint-100/tokenizer.json",
+      "adapter/checkpoint-100/tokenizer_config.json",
+      "adapter/checkpoint-100/trainer_state.json",
+      "adapter/checkpoint-150/README.md",
+      "adapter/checkpoint-150/adapter_config.json",
+      "adapter/checkpoint-150/adapter_model.safetensors",
+      "adapter/checkpoint-150/chat_template.jinja",
+      "adapter/checkpoint-150/moe_expert_token_counts.json",
+      "adapter/checkpoint-150/processor_config.json",
+      "adapter/checkpoint-150/scheduler.pt",
+      "adapter/checkpoint-150/tokenizer.json",
+      "adapter/checkpoint-150/tokenizer_config.json",
+      "adapter/checkpoint-150/trainer_state.json",
+      "adapter/checkpoint-200/README.md",
+      "adapter/checkpoint-200/adapter_config.json",
+      "adapter/checkpoint-200/adapter_model.safetensors",
+      "adapter/checkpoint-200/chat_template.jinja",
+      "adapter/checkpoint-200/moe_expert_token_counts.json",
+      "adapter/checkpoint-200/processor_config.json",
+      "adapter/checkpoint-200/scheduler.pt",
+      "adapter/checkpoint-200/tokenizer.json",
+      "adapter/checkpoint-200/tokenizer_config.json",
+      "adapter/checkpoint-200/trainer_state.json",
+      "adapter/checkpoint-50/README.md",
+      "adapter/checkpoint-50/adapter_config.json",
+      "adapter/checkpoint-50/adapter_model.safetensors",
+      "adapter/checkpoint-50/chat_template.jinja",
+      "adapter/checkpoint-50/moe_expert_token_counts.json",
+      "adapter/checkpoint-50/processor_config.json",
+      "adapter/checkpoint-50/scheduler.pt",
+      "adapter/checkpoint-50/tokenizer.json",
+      "adapter/checkpoint-50/tokenizer_config.json",
+      "adapter/checkpoint-50/trainer_state.json",
+      "adapter/log/run.log"
+    ],
+    "root": "/mnt/halo/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200",
+    "checkpoint": "/mnt/halo/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-200",
+    "purpose": "training execution; not a quality score"
+  },
+  "data": {
+    "snapshot": "f3ff3fcc0c7fc3cc",
+    "input_hashes": {
+      "risk": "379bde33d65d5b27f6d564bb263fe7c85cbafe1971c5ab38453ef85eee3e7c3a",
+      "replay": "c3663136ba7679243915f0c77fa9fe4018faf47a83df136102132c9b93fe5c46",
+      "development": "09565b93b736ecbe5452b6a8a29a121000e3938b5f3db707ff79a1298219d70c"
+    },
+    "train_rows": 17805,
+    "risk_rows_kept": 10994,
+    "replay_rows_selected": 6811,
+    "selected_replay_supervised_token_share": 0.25001510499598906,
+    "positive_rows_kept": {
+      "influence_network": 1888,
+      "prompt_injection": 328,
+      "phishing": 250,
+      "scam_commerce": 250,
+      "action_lure": 250
+    }
+  },
+  "training_row_components": {
+    "original_rows": 10280,
+    "synthetic_rows": 72,
+    "oversampled_rows": 642
+  },
+  "general_development_baseline": {
+    "correct": 72,
+    "n": 100,
+    "by_category": {
+      "instruction_structure": [
+        5,
+        10
+      ],
+      "arithmetic_fresh": [
+        7,
+        10
+      ],
+      "string_ops": [
+        10,
+        10
+      ],
+      "knowledge_stable": [
+        15,
+        15
+      ],
+      "code_reading": [
+        10,
+        10
+      ],
+      "json_formatting": [
+        10,
+        10
+      ],
+      "reasoning_fresh": [
+        4,
+        15
+      ],
+      "restate_and_extend": [
+        1,
+        10
+      ],
+      "list_formatting": [
+        10,
+        10
+      ]
+    },
+    "description": "Original automatically scored development panel; not forensic detection accuracy or a standard external capability benchmark.",
+    "scorer_sha256": "0e143973e333559bc81eb2acc6ee2d0599005e227be25bb3d967c478206016a3"
+  },
+  "selection_hygiene": {
+    "six_final_packet_inputs_excluded_from_development_selection": true,
+    "training_used_development_evaluation": false
+  },
+  "forensic_comparison": "Pending. Three base/peer jobs launched; no benchmark accuracy or speed gain claimed."
+}

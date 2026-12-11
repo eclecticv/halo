@@ -1,0 +1,12 @@
+{
+  "model_id": "Qwen/Qwen3.6-35B-A3B",
+  "model_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+  "checkpoint": "/recovery-20261209/babel-visible-storefront-v5-4f53b6bca27940b0-s200/adapter/checkpoint-200",
+  "stage": "trained",
+  "merge_adapter": true,
+  "input_version": "visible-storefront-v5",
+  "training_snapshot": "4f53b6bca27940b0",
+  "training_steps": 200,
+  "candidate_step": 200,
+  "selection_status": "NOT_QUALIFIED; corrected development evaluation pending"
+}

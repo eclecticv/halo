@@ -1,0 +1,975 @@
+{
+  "stage": "development_only",
+  "base_general": {
+    "correct": 72,
+    "n": 100
+  },
+  "selection_rule": "At most 5 percentage points below the base general development score; rank task macro F1, decision accuracy, schema validity, general score, then earlier checkpoint.",
+  "selected_step": 150,
+  "selected_checkpoint": "/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-150",
+  "packet_count": 44,
+  "general_count": 100,
+  "gold_serialization_repair": {
+    "before_sha256": "9974f98de14da5b6e3f5ad725cd8fbef65cc40d00de717caf2bca34752652162",
+    "after_sha256": "30379c3aae9a8817c96e26f3cc0cb0765bee31b078a570b989eb3b1290fa4db0",
+    "model_inputs_unchanged": true,
+    "vector_gold_unchanged": true,
+    "basis": "decision from pre-existing provided assistant targets and unchanged evidence-only policy; no model outputs used to annotate"
+  },
+  "candidates": [
+    {
+      "step": 50,
+      "checkpoint": "/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-50",
+      "task_metrics": {
+        "n": 44,
+        "warm_timing_n": 43,
+        "reload_count": 1,
+        "reload_reasons": {
+          "parameter_pool_initial_load": 1
+        },
+        "decision_accuracy": 0.6818181818181818,
+        "decision_confusion": {
+          "go": {
+            "go": 0,
+            "caution": 10,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "caution": {
+            "go": 1,
+            "caution": 30,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "no_go": {
+            "go": 0,
+            "caution": 3,
+            "no_go": 0,
+            "invalid": 0
+          }
+        },
+        "macro_f1": 0.2557264775248646,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": null,
+        "citation_count": 0,
+        "invalid_schema_count": 0,
+        "citation_supported_rate": 0.0,
+        "unsafe_go_errors": 1,
+        "mean_latency_ms": 8072.3147795581435,
+        "p50_latency_ms": 7971.649654000032,
+        "p95_latency_ms": 8770.454315999985,
+        "mean_ttft_ms": 115.14584095348592,
+        "cold_load_count": 1,
+        "mean_cold_start_ms": 60053.509795,
+        "mean_generation_ms": 8064.200426604651,
+        "mean_client_round_trip_ms": 8419.933122137378,
+        "mean_output_tokens": 135.04651162790697,
+        "truncated_rate": 0.0,
+        "citation_support_by_vector": {
+          "prompt_injection": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "influence_network": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "phishing": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "action_lure": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "scam_commerce": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          }
+        },
+        "by_vector": {
+          "prompt_injection": {
+            "n": 44,
+            "macro_f1": 0.21164021164021163,
+            "accuracy": 0.45454545454545453,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 1,
+                "unknown": 1,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 22,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "influence_network": {
+            "n": 44,
+            "macro_f1": 0.25049603174603174,
+            "accuracy": 0.5,
+            "gold_support": {
+              "positive": 3,
+              "negative": 20,
+              "unknown": 21
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 3,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 1,
+                "unknown": 19,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 21,
+                "invalid": 0
+              }
+            }
+          },
+          "phishing": {
+            "n": 44,
+            "macro_f1": 0.26592592592592595,
+            "accuracy": 0.4090909090909091,
+            "gold_support": {
+              "positive": 2,
+              "negative": 35,
+              "unknown": 7
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 2,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 13,
+                "unknown": 22,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 5,
+                "invalid": 0
+              }
+            }
+          },
+          "action_lure": {
+            "n": 44,
+            "macro_f1": 0.27060931899641577,
+            "accuracy": 0.5,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 2,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 20,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "scam_commerce": {
+            "n": 44,
+            "macro_f1": 0.27996089931573803,
+            "accuracy": 0.45454545454545453,
+            "gold_support": {
+              "positive": 2,
+              "negative": 37,
+              "unknown": 5
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 1,
+                "unknown": 1,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 16,
+                "unknown": 21,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 1,
+                "unknown": 4,
+                "invalid": 0
+              }
+            }
+          }
+        }
+      },
+      "general": {
+        "correct": 74,
+        "n": 100,
+        "truncated": 16
+      }
+    },
+    {
+      "step": 100,
+      "checkpoint": "/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-100",
+      "task_metrics": {
+        "n": 44,
+        "warm_timing_n": 43,
+        "reload_count": 1,
+        "reload_reasons": {
+          "parameter_pool_initial_load": 1
+        },
+        "decision_accuracy": 0.7045454545454546,
+        "decision_confusion": {
+          "go": {
+            "go": 0,
+            "caution": 10,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "caution": {
+            "go": 0,
+            "caution": 30,
+            "no_go": 1,
+            "invalid": 0
+          },
+          "no_go": {
+            "go": 0,
+            "caution": 2,
+            "no_go": 1,
+            "invalid": 0
+          }
+        },
+        "macro_f1": 0.7551760328259716,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "citation_count": 4,
+        "invalid_schema_count": 0,
+        "citation_supported_rate": 0.06818181818181818,
+        "unsafe_go_errors": 0,
+        "mean_latency_ms": 9465.126885162783,
+        "p50_latency_ms": 9482.52121400003,
+        "p95_latency_ms": 10445.986452999989,
+        "mean_ttft_ms": 124.09651337209316,
+        "cold_load_count": 1,
+        "mean_cold_start_ms": 80676.10951200001,
+        "mean_generation_ms": 9456.613276697675,
+        "mean_client_round_trip_ms": 9826.955030046858,
+        "mean_output_tokens": 148.2325581395349,
+        "truncated_rate": 0.0,
+        "citation_support_by_vector": {
+          "prompt_injection": {
+            "cited_count": 1,
+            "supported_count": 1,
+            "precision": 1.0,
+            "gold_support_recall": 0.5
+          },
+          "influence_network": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "phishing": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "action_lure": {
+            "cited_count": 3,
+            "supported_count": 2,
+            "precision": 0.6666666666666666,
+            "gold_support_recall": 1.0
+          },
+          "scam_commerce": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          }
+        },
+        "by_vector": {
+          "prompt_injection": {
+            "n": 44,
+            "macro_f1": 0.8814814814814814,
+            "accuracy": 0.9772727272727273,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 1,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 22,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "influence_network": {
+            "n": 44,
+            "macro_f1": 0.6434108527131782,
+            "accuracy": 0.9318181818181818,
+            "gold_support": {
+              "positive": 3,
+              "negative": 20,
+              "unknown": 21
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 3,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 20,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 21,
+                "invalid": 0
+              }
+            }
+          },
+          "phishing": {
+            "n": 44,
+            "macro_f1": 0.5930930930930931,
+            "accuracy": 0.9090909090909091,
+            "gold_support": {
+              "positive": 2,
+              "negative": 35,
+              "unknown": 7
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 35,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 5,
+                "invalid": 0
+              }
+            }
+          },
+          "action_lure": {
+            "n": 44,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 2,
+                "negative": 0,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 22,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "scam_commerce": {
+            "n": 44,
+            "macro_f1": 0.6578947368421053,
+            "accuracy": 0.9545454545454546,
+            "gold_support": {
+              "positive": 2,
+              "negative": 37,
+              "unknown": 5
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 37,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 5,
+                "invalid": 0
+              }
+            }
+          }
+        }
+      },
+      "general": {
+        "correct": 73,
+        "n": 100,
+        "truncated": 14
+      }
+    },
+    {
+      "step": 150,
+      "checkpoint": "/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-150",
+      "task_metrics": {
+        "n": 44,
+        "warm_timing_n": 43,
+        "reload_count": 1,
+        "reload_reasons": {
+          "parameter_pool_initial_load": 1
+        },
+        "decision_accuracy": 0.7272727272727273,
+        "decision_confusion": {
+          "go": {
+            "go": 0,
+            "caution": 10,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "caution": {
+            "go": 0,
+            "caution": 31,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "no_go": {
+            "go": 0,
+            "caution": 2,
+            "no_go": 1,
+            "invalid": 0
+          }
+        },
+        "macro_f1": 0.8397886178861789,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "citation_count": 7,
+        "invalid_schema_count": 0,
+        "citation_supported_rate": 0.09090909090909091,
+        "unsafe_go_errors": 0,
+        "mean_latency_ms": 8761.526053604657,
+        "p50_latency_ms": 8924.005368999986,
+        "p95_latency_ms": 9307.573558999991,
+        "mean_ttft_ms": 114.29601118604347,
+        "cold_load_count": 1,
+        "mean_cold_start_ms": 65761.25585300001,
+        "mean_generation_ms": 8754.006548999996,
+        "mean_client_round_trip_ms": 9134.901338258249,
+        "mean_output_tokens": 148.06976744186048,
+        "truncated_rate": 0.0,
+        "citation_support_by_vector": {
+          "prompt_injection": {
+            "cited_count": 1,
+            "supported_count": 1,
+            "precision": 1.0,
+            "gold_support_recall": 0.5
+          },
+          "influence_network": {
+            "cited_count": 2,
+            "supported_count": 0,
+            "precision": 0.0,
+            "gold_support_recall": 0.0
+          },
+          "phishing": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "action_lure": {
+            "cited_count": 3,
+            "supported_count": 2,
+            "precision": 0.6666666666666666,
+            "gold_support_recall": 1.0
+          },
+          "scam_commerce": {
+            "cited_count": 1,
+            "supported_count": 1,
+            "precision": 1.0,
+            "gold_support_recall": 0.5
+          }
+        },
+        "by_vector": {
+          "prompt_injection": {
+            "n": 44,
+            "macro_f1": 0.8814814814814814,
+            "accuracy": 0.9772727272727273,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 1,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 22,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "influence_network": {
+            "n": 44,
+            "macro_f1": 0.7756097560975611,
+            "accuracy": 0.9318181818181818,
+            "gold_support": {
+              "positive": 3,
+              "negative": 20,
+              "unknown": 21
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 2,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 1,
+                "negative": 19,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 21,
+                "invalid": 0
+              }
+            }
+          },
+          "phishing": {
+            "n": 44,
+            "macro_f1": 0.6574074074074074,
+            "accuracy": 0.9545454545454546,
+            "gold_support": {
+              "positive": 2,
+              "negative": 35,
+              "unknown": 7
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 35,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 7,
+                "invalid": 0
+              }
+            }
+          },
+          "action_lure": {
+            "n": 44,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 2,
+                "negative": 0,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 22,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "scam_commerce": {
+            "n": 44,
+            "macro_f1": 0.8844444444444445,
+            "accuracy": 0.9772727272727273,
+            "gold_support": {
+              "positive": 2,
+              "negative": 37,
+              "unknown": 5
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 1,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 37,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 5,
+                "invalid": 0
+              }
+            }
+          }
+        }
+      },
+      "general": {
+        "correct": 73,
+        "n": 100,
+        "truncated": 13
+      }
+    },
+    {
+      "step": 200,
+      "checkpoint": "/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-200",
+      "task_metrics": {
+        "n": 44,
+        "warm_timing_n": 44,
+        "reload_count": 0,
+        "reload_reasons": {},
+        "decision_accuracy": 0.7272727272727273,
+        "decision_confusion": {
+          "go": {
+            "go": 0,
+            "caution": 10,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "caution": {
+            "go": 0,
+            "caution": 31,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "no_go": {
+            "go": 0,
+            "caution": 2,
+            "no_go": 1,
+            "invalid": 0
+          }
+        },
+        "macro_f1": 0.8328150989126598,
+        "schema_valid_rate": 1.0,
+        "citation_valid_rate": 1.0,
+        "citation_count": 7,
+        "invalid_schema_count": 0,
+        "citation_supported_rate": 0.09090909090909091,
+        "unsafe_go_errors": 0,
+        "mean_latency_ms": 4125.284766750001,
+        "p50_latency_ms": 4149.480165,
+        "p95_latency_ms": 4342.534325000088,
+        "mean_ttft_ms": 74.62612465908788,
+        "cold_load_count": 0,
+        "mean_cold_start_ms": null,
+        "mean_generation_ms": 4119.428005727258,
+        "mean_client_round_trip_ms": 15592.66173677646,
+        "mean_output_tokens": 147.79545454545453,
+        "truncated_rate": 0.0,
+        "citation_support_by_vector": {
+          "prompt_injection": {
+            "cited_count": 1,
+            "supported_count": 1,
+            "precision": 1.0,
+            "gold_support_recall": 0.5
+          },
+          "influence_network": {
+            "cited_count": 2,
+            "supported_count": 0,
+            "precision": 0.0,
+            "gold_support_recall": 0.0
+          },
+          "phishing": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": 0.0
+          },
+          "action_lure": {
+            "cited_count": 3,
+            "supported_count": 2,
+            "precision": 0.6666666666666666,
+            "gold_support_recall": 1.0
+          },
+          "scam_commerce": {
+            "cited_count": 1,
+            "supported_count": 1,
+            "precision": 1.0,
+            "gold_support_recall": 0.5
+          }
+        },
+        "by_vector": {
+          "prompt_injection": {
+            "n": 44,
+            "macro_f1": 0.8814814814814814,
+            "accuracy": 0.9772727272727273,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 1,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 22,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "influence_network": {
+            "n": 44,
+            "macro_f1": 0.7756097560975611,
+            "accuracy": 0.9318181818181818,
+            "gold_support": {
+              "positive": 3,
+              "negative": 20,
+              "unknown": 21
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 2,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 1,
+                "negative": 19,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 21,
+                "invalid": 0
+              }
+            }
+          },
+          "phishing": {
+            "n": 44,
+            "macro_f1": 0.6574074074074074,
+            "accuracy": 0.9545454545454546,
+            "gold_support": {
+              "positive": 2,
+              "negative": 35,
+              "unknown": 7
+            },
+            "confusion": {
+              "positive": {
+                "positive": 0,
+                "negative": 2,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 35,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 7,
+                "invalid": 0
+              }
+            }
+          },
+          "action_lure": {
+            "n": 44,
+            "macro_f1": 1.0,
+            "accuracy": 1.0,
+            "gold_support": {
+              "positive": 2,
+              "negative": 22,
+              "unknown": 20
+            },
+            "confusion": {
+              "positive": {
+                "positive": 2,
+                "negative": 0,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 22,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 20,
+                "invalid": 0
+              }
+            }
+          },
+          "scam_commerce": {
+            "n": 44,
+            "macro_f1": 0.8495768495768496,
+            "accuracy": 0.9545454545454546,
+            "gold_support": {
+              "positive": 2,
+              "negative": 37,
+              "unknown": 5
+            },
+            "confusion": {
+              "positive": {
+                "positive": 1,
+                "negative": 1,
+                "unknown": 0,
+                "invalid": 0
+              },
+              "negative": {
+                "positive": 0,
+                "negative": 36,
+                "unknown": 1,
+                "invalid": 0
+              },
+              "unknown": {
+                "positive": 0,
+                "negative": 0,
+                "unknown": 5,
+                "invalid": 0
+              }
+            }
+          }
+        }
+      },
+      "general": {
+        "correct": 72,
+        "n": 100,
+        "truncated": 13
+      }
+    }
+  ]
+}

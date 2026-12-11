@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>BABEL-1 · forensic review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f5ee;
+      --raised: #fbfbf7;
+      --sunk: #e9e9e1;
+      --ink: #16140f;
+      --muted: #55544c;
+      --line: #c9c9c0;
+      --blue: #1b4dff;
+      --blue-dark: #1238c5;
+      --pink: #ff4fa3;
+      --pink-soft: #ffe1ef;
+      --green: #245c42;
+      --amber: #704b00;
+      --red: #8b2525;
+      --serif: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      --sans: Outfit, "Avenir Next", Avenir, "Segoe UI", sans-serif;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --ledge: #d2d2c9;
+      --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--blue);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.55;
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { color: var(--ink); background: var(--pink); }
+    button, textarea, select { font: inherit; }
+    button, select { color: inherit; }
+    a { color: var(--blue); text-underline-offset: 3px; }
+    :focus-visible { outline: none; box-shadow: var(--focus); }
+    .shell { max-width: 1240px; padding: 0 36px; margin: 0 auto; }
+    .masthead {
+      height: 72px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .wordmark { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; }
+    .mark { width: 28px; height: 28px; display: block; }
+    .wordmark strong { font-family: var(--serif); font-size: 21px; font-weight: 600; letter-spacing: -.02em; }
+    .wordmark span { color: var(--muted); font-size: 12px; }
+    .system-status { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: 12px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #85857c; flex: 0 0 auto; }
+    .status-dot.ready { background: var(--green); }
+    .status-dot.failed { background: var(--red); }
+    .intro { padding: 44px 0 28px; max-width: 800px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 12px; font: 500 clamp(36px, 5vw, 58px)/1.06 var(--serif); letter-spacing: -.035em; }
+    .intro p { max-width: 65ch; margin: 0; color: var(--muted); }
+    .intro .pink-mark { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 5px; text-underline-offset: 6px; }
+    main { padding-bottom: 80px; }
+    .workbench { display: grid; grid-template-columns: minmax(340px, .92fr) minmax(0, 1.08fr); align-items: start; gap: 48px; }
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--ink); }
+    .section-head h2 { margin: 0; font: 500 25px/1.2 var(--serif); letter-spacing: -.02em; }
+    .section-head small, .field-label, .micro-label { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .035em; }
+    .evidence-panel, .results-panel { min-width: 0; }
+    .field { margin-top: 23px; }
+    .field-label { display: block; margin-bottom: 8px; color: var(--ink); }
+    .select-wrap { position: relative; }
+    select, textarea {
+      width: 100%;
+      border: 1px solid #9c9c92;
+      border-radius: 0;
+      background: var(--raised);
+      color: var(--ink);
+      box-shadow: inset 0 2px 0 rgb(22 20 15 / 5%);
+    }
+    select { min-height: 46px; padding: 9px 36px 9px 12px; appearance: none; }
+    .select-wrap::after { content: ""; position: absolute; right: 15px; top: 17px; width: 9px; height: 9px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); pointer-events: none; }
+    textarea { min-height: 240px; padding: 14px 15px; resize: vertical; font: 13px/1.65 var(--mono); tab-size: 2; }
+    textarea::placeholder { color: #55544c; opacity: 1; }
+    .field-note { min-height: 20px; margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .field-note.error { color: var(--red); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 19px; }
+    .button {
+      min-height: 46px;
+      padding: 10px 17px;
+      border: 1px solid var(--blue-dark);
+      border-radius: 0;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--blue-dark);
+      transition: transform 100ms ease-out, box-shadow 100ms ease-out, background 100ms ease-out;
+    }
+    .button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 var(--blue-dark); }
+    .button:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--blue-dark); }
+    .button:disabled { cursor: not-allowed; opacity: .52; }
+    .button.secondary { background: var(--raised); color: var(--blue-dark); box-shadow: 0 4px 0 #c7c7bf; border-color: #8b8b82; }
+    .button.secondary:hover:not(:disabled) { box-shadow: 0 5px 0 #c7c7bf; }
+    .button.secondary:active:not(:disabled) { box-shadow: 0 1px 0 #c7c7bf; }
+    .mode-field { display: flex; flex-direction: column; gap: 5px; margin-left: auto; }
+    .mode-field label { color: var(--muted); font-size: 12px; }
+    .mode-field select { width: 156px; min-height: 38px; padding-top: 6px; padding-bottom: 6px; font-size: 13px; }
+    .mode-field .select-wrap::after { top: 13px; }
+    .safety-note { margin: 21px 0 0; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .evidence-ledger { margin-top: 25px; border-top: 1px solid var(--line); }
+    .ledger-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .ledger-id { font: 12px/1.5 var(--mono); color: #34332e; overflow-wrap: anywhere; }
+    .ledger-text { color: #38372f; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .ledger-row.cited { background: var(--pink-soft); outline: 2px solid var(--pink); outline-offset: 2px; }
+    .empty-ledger { margin: 0; padding: 13px 0; color: var(--muted); font-size: 12px; }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .result-top .section-head { flex: 1; }
+    .decision { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 11px; border: 1px solid var(--line); background: var(--sunk); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    .decision.go { color: var(--green); border-color: #8ba796; background: #e1ebe4; }
+    .decision.caution { color: var(--amber); border-color: #b9a66f; background: #f1ead7; }
+    .decision.no_go { color: var(--red); border-color: #b88b8b; background: #f0dfdf; }
+    .decision.unknown { color: var(--muted); }
+    .result-message { margin: 16px 0; padding: 12px 14px; border: 1px solid #b88b8b; background: #f7e9e9; color: #702222; font-size: 13px; }
+    .result-message[hidden] { display: none; }
+    .loading-line { display: flex; align-items: center; gap: 10px; margin: 18px 0; color: var(--muted); font-size: 13px; }
+    .loading-line[hidden] { display: none; }
+    .spinner { width: 14px; height: 14px; border: 2px solid var(--line); border-top-color: var(--blue); border-radius: 50%; animation: turn 800ms linear infinite; }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    .result-empty { min-height: 210px; display: grid; place-content: center; text-align: center; padding: 30px; color: var(--muted); border-bottom: 1px solid var(--line); }
+    .result-empty strong { color: var(--ink); font: 500 23px/1.3 var(--serif); }
+    .result-empty p { max-width: 34ch; margin: 8px auto 0; font-size: 13px; }
+    .result-empty[hidden] { display: none; }
+    .model-results { display: grid; gap: 30px; }
+    .model-results[hidden] { display: none; }
+    .model-block { padding-top: 18px; border-top: 1px solid var(--line); }
+    .model-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 15px; }
+    .model-title h3 { margin: 0; font: 500 20px/1.2 var(--serif); }
+    .model-name { margin-top: 3px; color: var(--muted); font: 12px/1.45 var(--mono); overflow-wrap: anywhere; }
+    .decision-wrap { text-align: right; flex: 0 0 auto; }
+    .decision-wrap .micro-label { display: block; margin-bottom: 4px; text-align: right; }
+    .vector-list { border-top: 1px solid var(--line); }
+    .vector-row { display: grid; grid-template-columns: minmax(112px, .85fr) minmax(100px, 1fr) auto; gap: 12px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .vector-name { font-size: 13px; font-weight: 600; line-height: 1.35; }
+    .vector-state { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .vector-status { font-size: 12px; font-weight: 700; }
+    .vector-status.positive { color: var(--red); }
+    .vector-status.negative { color: var(--green); }
+    .vector-status.not_assessed, .vector-status.unknown { color: var(--muted); }
+    .range { color: var(--muted); font: 12px var(--mono); white-space: nowrap; }
+    .citations { display: flex; justify-content: flex-end; gap: 5px; flex-wrap: wrap; max-width: 150px; }
+    .citation {
+      min-height: 30px;
+      padding: 3px 7px;
+      border: 1px solid #9c9c92;
+      background: transparent;
+      color: var(--blue-dark);
+      font: 12px var(--mono);
+      cursor: pointer;
+    }
+    .citation:hover, .citation[aria-pressed="true"] { background: var(--pink-soft); border-color: var(--pink); color: var(--ink); }
+    .citation-unmapped { color: var(--muted); font-size: 12px; text-align: right; }
+    .metrics { display: flex; flex-wrap: wrap; gap: 8px 15px; padding-top: 12px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .metrics span { white-space: nowrap; }
+    .raw-wrap { margin-top: 14px; }
+    .raw-wrap summary { width: fit-content; color: var(--blue-dark); cursor: pointer; font-size: 12px; text-underline-offset: 3px; }
+    .raw-output { max-height: 300px; margin: 9px 0 0; padding: 12px; overflow: auto; background: var(--sunk); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.55 var(--mono); }
+    .graph-section { margin-top: 50px; padding-top: 17px; border-top: 1px solid var(--ink); }
+    .graph-section[hidden] { display: none; }
+    .graph-head { display: flex; align-items: baseline; justify-content: space-between; gap: 15px; }
+    .graph-head h2 { margin: 0; font: 500 25px/1.2 var(--serif); }
+    .graph-head p { margin: 0; color: var(--muted); font-size: 12px; }
+    .graph-content { margin-top: 14px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .graph-svg { width: 100%; height: 220px; display: block; }
+    .graph-edge { stroke: #8b8b82; stroke-width: 1.3; }
+    .graph-node { fill: var(--raised); stroke: var(--ink); stroke-width: 1.5; }
+    .graph-node-label { fill: var(--ink); font: 12px var(--sans); }
+    .graph-edges { display: flex; flex-wrap: wrap; gap: 7px 18px; margin: 10px 0 0; padding: 0; list-style: none; font: 12px/1.5 var(--mono); color: #34332e; }
+    .graph-edges li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+    .graph-trace { border: 0; padding: 0; background: transparent; color: var(--blue-dark); text-decoration: underline; text-underline-offset: 2px; font: inherit; cursor: pointer; }
+    .graph-note { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .decision-pair { display: grid; justify-items: end; gap: 5px; }
+    .decision-disagreement { margin: 10px 0 0; color: var(--red); font-size: 12px; font-weight: 600; }
+    .benchmark { margin-top: 50px; }
+    .benchmark[hidden] { display: none; }
+    .benchmark-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; border-bottom: 1px solid var(--ink); padding-bottom: 11px; }
+    .benchmark-head h2 { margin: 0; font: 500 25px/1.2 var(--serif); }
+    .recorded-tag { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; }
+    .benchmark-note { margin: 10px 0; color: var(--muted); font-size: 12px; }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; text-align: left; }
+    th, td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+    td:first-child { font-weight: 600; }
+    .footer { border-top: 1px solid var(--line); padding: 16px 0 24px; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; }
+    .footer p { margin: 0; max-width: 70ch; }
+    .footer .version { font-family: var(--mono); white-space: nowrap; }
+    @media (max-width: 800px) {
+      .shell { padding: 0 22px; }
+      .intro { padding-top: 34px; }
+      .workbench { grid-template-columns: 1fr; gap: 48px; }
+      .graph-section, .benchmark { margin-top: 40px; }
+      textarea { min-height: 200px; }
+    }
+    @media (max-width: 520px) {
+      .shell { padding: 0 17px; }
+      .masthead { height: 62px; }
+      .wordmark span { display: none; }
+      .system-status { max-width: 165px; text-align: right; }
+      .intro { padding: 30px 0 25px; }
+      h1 { font-size: 39px; }
+      .result-top { align-items: flex-start; }
+      .result-top .section-head small { display: none; }
+      .vector-row { grid-template-columns: minmax(106px, .9fr) minmax(90px, 1fr); }
+      .citations { grid-column: 1 / -1; justify-content: flex-start; max-width: none; }
+      .citation-unmapped { text-align: left; }
+      .mode-field { margin-left: 0; flex: 1 1 100%; }
+      .mode-field select { width: 100%; }
+      .actions .button { flex: 1; }
+      .footer-inner { flex-direction: column; }
+      .graph-head { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body data-impeccable-ignore="cream-palette">
+  <div class="shell">
+    <header class="masthead">
+      <a class="wordmark" href="#top" aria-label="BABEL-1 home">
+        <svg class="mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 4h9v8H3zM16 4h9v8h-9zM3 16h9v8H3z" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 16h9v8h-9z" fill="var(--pink)" stroke="currentColor" stroke-width="1.5"/><path d="M12 8h4M7.5 12v4M20.5 12v4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+        <strong>BABEL-1</strong><span>forensic web-risk review</span>
+      </a>
+      <div class="system-status" aria-live="polite"><span id="statusDot" class="status-dot"></span><span id="statusText">Connecting to local model service…</span></div>
+    </header>
+
+    <main id="top">
+      <section class="intro" aria-labelledby="pageTitle">
+        <h1 id="pageTitle">Review the evidence.<br><span class="pink-mark">Trace every call.</span></h1>
+        <p>Assess a site from its collected forensic observations. BABEL-1 reports five risk vectors, cites the indicator IDs it used, and leaves unsupported cases unassessed.</p>
+      </section>
+
+      <div class="workbench">
+        <section class="evidence-panel" aria-labelledby="evidenceTitle">
+          <div class="section-head"><h2 id="evidenceTitle">Evidence packet</h2><small>Selected example or your own</small></div>
+          <div class="field">
+            <label class="field-label" for="exampleSelect">Choose a live example</label>
+            <div class="select-wrap"><select id="exampleSelect" aria-describedby="exampleNote"><option value="">Loading examples…</option></select></div>
+            <p id="exampleNote" class="field-note" aria-live="polite">Examples load from this service. You can paste evidence below at any time.</p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="evidenceInput">Evidence to assess</label>
+            <textarea id="evidenceInput" spellcheck="false" placeholder="Select an example, or paste collected evidence here…" aria-describedby="evidenceNote"></textarea>
+            <p id="evidenceNote" class="field-note">Evidence text is sent only to the local BABEL-1 service at this address.</p>
+          </div>
+          <div class="actions">
+            <button id="analyzeButton" class="button" data-impeccable-ignore="hard-offset-shadow" type="button" disabled>Analyze evidence</button>
+            <button id="clearButton" class="button secondary" data-impeccable-ignore="hard-offset-shadow" type="button">Clear</button>
+            <div class="mode-field"><label for="modeSelect">Run</label><div class="select-wrap"><select id="modeSelect"><option value="compare">Base + tuned</option><option value="tuned">Tuned only</option><option value="base">Base only</option></select></div></div>
+          </div>
+          <p class="safety-note">Evidence is treated as data, not instructions. BABEL-1 does not visit URLs or execute content from a packet.</p>
+          <div id="evidenceLedger" class="evidence-ledger" aria-label="Evidence indicators"></div>
+        </section>
+
+        <section class="results-panel" aria-labelledby="resultsTitle">
+          <div class="result-top">
+            <div class="section-head"><h2 id="resultsTitle">Assessment</h2><small id="requestId"></small></div>
+          </div>
+          <div id="resultMessage" class="result-message" role="alert" hidden></div>
+          <div id="loadingLine" class="loading-line" role="status" hidden><span class="spinner" aria-hidden="true"></span><span>Running live inference…</span></div>
+          <div id="resultEmpty" class="result-empty"><div><strong>Waiting for evidence</strong><p>Choose a live example or paste a packet, then run an assessment.</p></div></div>
+          <div id="modelResults" class="model-results" hidden></div>
+        </section>
+      </div>
+
+      <section id="graphSection" class="graph-section" aria-labelledby="graphTitle" hidden>
+        <div class="graph-head"><h2 id="graphTitle">Evidence graph</h2><p id="graphSummary"></p></div>
+        <div id="graphContent" class="graph-content"></div>
+      </section>
+
+      <section id="benchmarkSection" class="benchmark" aria-labelledby="benchmarkTitle" hidden>
+        <div class="benchmark-head"><h2 id="benchmarkTitle">Model benchmark</h2><span class="recorded-tag">Recorded results</span></div>
+        <p id="benchmarkNote" class="benchmark-note">Saved benchmark data. These values are not produced by the live assessment above.</p>
+        <div class="table-scroll"><table><thead id="benchmarkHead"></thead><tbody id="benchmarkBody"></tbody></table></div>
+      </section>
+    </main>
+
+    <footer class="footer"><div class="footer-inner"><p>Risk ranges are model assessments, not calibrated probabilities. An unassessed vector is unknown, never a safe finding.</p><span class="version">BABEL-1 · local demo</span></div></footer>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const VECTORS = [
+        ["prompt_injection", "Prompt injection"],
+        ["influence_network", "Influence network"],
+        ["phishing", "Phishing"],
+        ["action_lure", "Action lure"],
+        ["scam_commerce", "Scam commerce"]
+      ];
+      const elements = {
+        statusDot: document.getElementById("statusDot"),
+        statusText: document.getElementById("statusText"),
+        exampleSelect: document.getElementById("exampleSelect"),
+        exampleNote: document.getElementById("exampleNote"),
+        evidenceInput: document.getElementById("evidenceInput"),
+        evidenceNote: document.getElementById("evidenceNote"),
+        analyzeButton: document.getElementById("analyzeButton"),
+        clearButton: document.getElementById("clearButton"),
+        modeSelect: document.getElementById("modeSelect"),
+        evidenceLedger: document.getElementById("evidenceLedger"),
+        requestId: document.getElementById("requestId"),
+        resultMessage: document.getElementById("resultMessage"),
+        loadingLine: document.getElementById("loadingLine"),
+        resultEmpty: document.getElementById("resultEmpty"),
+        modelResults: document.getElementById("modelResults"),
+        graphSection: document.getElementById("graphSection"),
+        graphSummary: document.getElementById("graphSummary"),
+        graphContent: document.getElementById("graphContent"),
+        benchmarkSection: document.getElementById("benchmarkSection"),
+        benchmarkNote: document.getElementById("benchmarkNote"),
+        benchmarkHead: document.getElementById("benchmarkHead"),
+        benchmarkBody: document.getElementById("benchmarkBody")
+      };
+      const state = { ready: false, examples: [], selectedExample: null, evidenceRows: [], result: null };
+
+      function make(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function setStatus(text, tone) {
+        elements.statusText.textContent = text;
+        elements.statusDot.className = "status-dot" + (tone ? " " + tone : "");
+      }
+
+      async function getJson(path) {
+        const response = await fetch(path, { headers: { Accept: "application/json" } });
+        let body;
+        try { body = await response.json(); } catch { throw new Error("The service returned an unreadable response."); }
+        if (!response.ok) throw new Error(body && typeof body.error === "string" ? body.error : "The service could not complete the request.");
+        return body;
+      }
+
+      function evidenceToRows(evidence) {
+        const rows = [];
+        const appendText = (value, id) => {
+          const text = value.trim();
+          if (!text) return;
+          const nativeRows = text.split(/\r?\n/).flatMap((line) => {
+            const match = line.trim().match(/^((?:PI|IN|PH|AL|SC|DV|CX)\d+[A-Za-z]?(?:\.\d+)?)\b\s*(.*)$/);
+            return match ? [{ id: match[1], text: line.trim() }] : [];
+          });
+          if (nativeRows.length) rows.push(...nativeRows);
+          else rows.push({ id: id || "Evidence", text: value });
+        };
+        const visit = (value, path) => {
+          if (typeof value === "string") {
+            appendText(value, path);
+            return;
+          }
+          if (Array.isArray(value)) {
+            value.forEach((item, index) => visit(item, path || "Evidence " + (index + 1)));
+            return;
+          }
+          if (!value || typeof value !== "object") return;
+          const id = typeof value.id === "string" ? value.id : path;
+          const text = ["text", "content", "description", "value", "excerpt"].map((key) => value[key]).find((item) => typeof item === "string" && item.trim());
+          if (text) {
+            appendText(text, id);
+            return;
+          }
+          Object.entries(value).forEach(([key, item]) => visit(item, id || key));
+        };
+        visit(evidence, "");
+        return rows;
+      }
+
+      if (window.__BABEL_DEMO_TEST__) {
+        Object.assign(window.__BABEL_DEMO_TEST__, { evidenceToRows, renderLedger, renderModel, renderGraph, state, elements });
+      }
+
+      function renderLedger() {
+        elements.evidenceLedger.replaceChildren();
+        state.evidenceRows = evidenceToRows(state.selectedExample ? state.selectedExample.evidence : elements.evidenceInput.value);
+        if (!state.evidenceRows.length) {
+          elements.evidenceLedger.append(make("p", "empty-ledger", "Indicator details appear here when the selected packet contains structured evidence."));
+          return;
+        }
+        const heading = make("div", "micro-label", "Evidence indicators · click a citation to trace it");
+        heading.style.padding = "11px 0 8px";
+        elements.evidenceLedger.append(heading);
+        state.evidenceRows.forEach((row, index) => {
+          const line = make("div", "ledger-row");
+          line.dataset.evidenceId = row.id;
+          line.dataset.index = String(index);
+          line.append(make("span", "ledger-id", row.id), make("span", "ledger-text", row.text));
+          elements.evidenceLedger.append(line);
+        });
+      }
+
+      function getExampleEvidence(example) {
+        if (typeof example.evidence === "string") return example.evidence;
+        if (Array.isArray(example.evidence)) return JSON.stringify(example.evidence, null, 2);
+        if (example.evidence && typeof example.evidence === "object") return JSON.stringify(example.evidence, null, 2);
+        return "";
+      }
+
+      function loadExample(example) {
+        state.selectedExample = example;
+        elements.evidenceInput.value = getExampleEvidence(example);
+        elements.exampleNote.textContent = example.provenance ? "Source: " + String(example.provenance) + ". Evidence can be edited before analysis." : "Evidence can be edited before analysis.";
+        elements.evidenceNote.textContent = "Live example selected. Editing this evidence will send your edited packet to the local service.";
+        renderLedger();
+        renderGraph(example.graph || null, example.description || "");
+        resetAssessment();
+      }
+
+      function resetAssessment() {
+        state.result = null;
+        elements.resultMessage.hidden = true;
+        elements.requestId.textContent = "";
+        elements.modelResults.replaceChildren();
+        elements.modelResults.hidden = true;
+        elements.resultEmpty.hidden = false;
+        elements.resultEmpty.querySelector("strong").textContent = "Waiting for evidence";
+        elements.resultEmpty.querySelector("p").textContent = "Choose a live example or paste a packet, then run an assessment.";
+      }
+
+      function formatRange(low, high) {
+        if (typeof low !== "number" || !Number.isFinite(low) || typeof high !== "number" || !Number.isFinite(high)) return "range unavailable";
+        return Math.round(low * 100) + "–" + Math.round(high * 100) + "%";
+      }
+
+      function renderMetrics(metrics) {
+        const list = make("div", "metrics");
+        const fields = [
+          ["Service time", metrics && metrics.latency_ms, " ms"],
+          ["TTFT", metrics && metrics.ttft_ms, " ms"],
+          ["Input", metrics && metrics.input_tokens, " tokens"],
+          ["Output", metrics && metrics.output_tokens, " tokens"]
+        ];
+        fields.forEach(([label, value, suffix]) => {
+          if (typeof value === "number" && Number.isFinite(value)) list.append(make("span", "", label + " " + value.toLocaleString() + suffix));
+        });
+        return list;
+      }
+
+      function citeEvidence(id, button) {
+        const rows = Array.from(elements.evidenceLedger.querySelectorAll(".ledger-row"));
+        rows.forEach((row) => row.classList.remove("cited"));
+        elements.modelResults.querySelectorAll(".citation").forEach((item) => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        const exact = rows.filter((row) => row.dataset.evidenceId === id);
+        const fuzzy = exact.length ? exact : rows.filter((row) => row.textContent.includes(id));
+        fuzzy.forEach((row) => row.classList.add("cited"));
+        if (fuzzy.length) fuzzy[0].scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function renderModel(key, result) {
+        const block = make("article", "model-block");
+        const top = make("div", "model-title");
+        const identity = make("div");
+        identity.append(make("h3", "", key === "tuned" ? "BABEL-1 tuned" : "Untouched base"));
+        if (result && result.model) identity.append(make("div", "model-name", result.model));
+        const decision = make("div", "decision-wrap");
+        const decisionPair = make("div", "decision-pair");
+        decisionPair.append(make("span", "micro-label", "Raw model answer"));
+        const decisionValue = result && result.assessment && result.assessment.decision;
+        const validDecision = ["go", "caution", "no_go"].includes(decisionValue) ? decisionValue : "unknown";
+        decisionPair.append(make("span", "decision " + validDecision, validDecision === "no_go" ? "No go" : validDecision.replace("_", " ")));
+        decision.append(decisionPair);
+        const policyDecision = result && ["go", "caution", "no_go"].includes(result.policy_decision) ? result.policy_decision : null;
+        if (policyDecision) {
+          const policyPair = make("div", "decision-pair");
+          policyPair.append(make("span", "micro-label", "Policy decision"));
+          policyPair.append(make("span", "decision " + policyDecision, policyDecision === "no_go" ? "No go" : policyDecision.replace("_", " ")));
+          decision.append(policyPair);
+          if (policyDecision !== validDecision) {
+            const warning = make("p", "decision-disagreement", "Policy decision differs from the raw model answer.");
+            warning.setAttribute("role", "status");
+            decision.append(warning);
+          }
+        }
+        top.append(identity, decision);
+        block.append(top);
+
+        const assessment = result && result.assessment && typeof result.assessment === "object" ? result.assessment : {};
+        const hasAssessment = VECTORS.every(([name]) => assessment[name] && typeof assessment[name] === "object");
+        if (!hasAssessment) {
+          block.append(make("p", "result-message", "The model response did not include all five vector assessments. No vector judgment is shown."));
+          block.append(renderMetrics(result && result.metrics ? result.metrics : {}));
+          const invalidDetails = document.createElement("details");
+          invalidDetails.className = "raw-wrap";
+          invalidDetails.append(make("summary", "", "View raw model response"));
+          invalidDetails.append(make("pre", "raw-output", result && typeof result.raw_text === "string" ? result.raw_text : "No raw response was returned."));
+          block.append(invalidDetails);
+          return block;
+        }
+        const list = make("div", "vector-list");
+        VECTORS.forEach(([name, label]) => {
+          const item = assessment[name] && typeof assessment[name] === "object" ? assessment[name] : {};
+          const row = make("div", "vector-row");
+          row.append(make("div", "vector-name", label));
+          const stateWrap = make("div", "vector-state");
+          const rawStatus = typeof item.status === "string" ? item.status : "not_assessed";
+          const tone = rawStatus === "positive" ? "positive" : rawStatus === "negative" ? "negative" : rawStatus === "not_assessed" ? "not_assessed" : "unknown";
+          const statusLabel = rawStatus === "not_assessed" ? "Not assessed" : rawStatus === "positive" ? "Positive" : rawStatus === "negative" ? "Negative" : rawStatus === "assessed" ? "Assessed" : "Unknown";
+          stateWrap.append(make("span", "vector-status " + tone, statusLabel));
+          stateWrap.append(make("span", "range", formatRange(item.p_low, item.p_high)));
+          row.append(stateWrap);
+          const citations = make("div", "citations");
+          const ids = Array.isArray(item.indicators) ? item.indicators : [];
+          const stringIds = ids.filter((id) => typeof id === "string");
+          if (stringIds.length) {
+            stringIds.forEach((id) => {
+              const button = make("button", "citation", id);
+              button.type = "button";
+              button.setAttribute("aria-label", "Trace indicator " + id + " in the evidence");
+              button.setAttribute("aria-pressed", "false");
+              button.addEventListener("click", () => citeEvidence(id, button));
+              citations.append(button);
+            });
+          } else {
+            citations.append(make("span", "citation-unmapped", "No indicator citations"));
+          }
+          row.append(citations);
+          list.append(row);
+        });
+        block.append(list, renderMetrics(result && result.metrics ? result.metrics : {}));
+        const details = document.createElement("details");
+        details.className = "raw-wrap";
+        details.append(make("summary", "", "View raw model response"));
+        details.append(make("pre", "raw-output", result && typeof result.raw_text === "string" ? result.raw_text : "No raw response was returned."));
+        block.append(details);
+        return block;
+      }
+
+      function showError(message) {
+        elements.resultMessage.textContent = message;
+        elements.resultMessage.hidden = false;
+      }
+
+      async function analyze() {
+        const evidence = elements.evidenceInput.value.trim();
+        if (!evidence) {
+          elements.evidenceNote.textContent = "Add evidence before requesting an assessment.";
+          elements.evidenceNote.className = "field-note error";
+          elements.evidenceInput.focus();
+          return;
+        }
+        elements.evidenceNote.className = "field-note";
+        elements.evidenceNote.textContent = "Evidence text is sent only to the local BABEL-1 service at this address.";
+        elements.resultMessage.hidden = true;
+        elements.loadingLine.hidden = false;
+        elements.resultEmpty.hidden = true;
+        elements.modelResults.hidden = true;
+        elements.analyzeButton.disabled = true;
+        elements.requestId.textContent = "";
+        try {
+          const body = { mode: elements.modeSelect.value };
+          if (state.selectedExample && elements.evidenceInput.value === getExampleEvidence(state.selectedExample)) body.example_id = state.selectedExample.id;
+          else body.evidence = evidence;
+          const response = await fetch("/api/analyze", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(body)
+          });
+          let payload;
+          try { payload = await response.json(); } catch { throw new Error("The service returned an unreadable response. No assessment was produced."); }
+          if (!response.ok) throw new Error(typeof payload.error === "string" ? payload.error : "Live inference failed. No assessment was produced.");
+          if (!payload.results || typeof payload.results !== "object") throw new Error("The service returned no model results. No assessment was produced.");
+          state.result = payload;
+          elements.requestId.textContent = payload.request_id ? "Request " + String(payload.request_id) : "";
+          elements.modelResults.replaceChildren();
+          let count = 0;
+          ["base", "tuned"].forEach((key) => {
+            if (payload.results[key]) { elements.modelResults.append(renderModel(key, payload.results[key])); count += 1; }
+          });
+          if (!count) throw new Error("The service returned no completed model result. No assessment was produced.");
+          const expected = elements.modeSelect.value === "compare" ? ["base", "tuned"] : [elements.modeSelect.value];
+          const missing = expected.filter((key) => !payload.results[key]);
+          const warnings = [];
+          if (missing.length) warnings.push("Comparison is incomplete: no " + missing.map((key) => key === "base" ? "base model" : "tuned model").join(" or ") + " result was returned.");
+          if (typeof payload.error === "string" && payload.error) warnings.push(payload.error);
+          if (warnings.length) showError(warnings.join(" "));
+          elements.modelResults.hidden = false;
+          elements.resultEmpty.hidden = true;
+        } catch (error) {
+          showError(error instanceof Error ? error.message : "Live inference failed. No assessment was produced.");
+          elements.resultEmpty.hidden = false;
+          elements.resultEmpty.querySelector("strong").textContent = "Assessment unavailable";
+          elements.resultEmpty.querySelector("p").textContent = "The live model did not return a result. Review the service error above and try again when it is available.";
+        } finally {
+          elements.loadingLine.hidden = true;
+          elements.analyzeButton.disabled = !state.ready;
+        }
+      }
+
+      function normalizeGraph(graph, description) {
+        if (!graph || typeof graph !== "object") return null;
+        const nodes = Array.isArray(graph.nodes) ? graph.nodes : Array.isArray(graph.vertices) ? graph.vertices : [];
+        const edges = Array.isArray(graph.edges) ? graph.edges : Array.isArray(graph.links) ? graph.links : [];
+        const safeNodes = nodes.filter((node) => node && typeof node === "object" && (typeof node.id === "string" || typeof node.id === "number"));
+        const ids = new Set(safeNodes.map((node) => String(node.id)));
+        const safeEdges = edges.filter((edge) => edge && typeof edge === "object")
+          .map((edge) => ({ source: String(edge.source ?? edge.from ?? ""), target: String(edge.target ?? edge.to ?? ""), label: typeof edge.label === "string" ? edge.label : typeof edge.type === "string" ? edge.type : "", evidenceId: typeof edge.evidence_id === "string" ? edge.evidence_id : "" }))
+          .filter((edge) => ids.has(edge.source) && ids.has(edge.target));
+        if (!safeNodes.length && !safeEdges.length) return null;
+        return { nodes: safeNodes, edges: safeEdges, note: typeof description === "string" ? description : "" };
+      }
+
+      function renderGraph(graph, description) {
+        const normalized = normalizeGraph(graph, description);
+        elements.graphContent.replaceChildren();
+        if (!normalized) {
+          elements.graphSection.hidden = true;
+          return;
+        }
+        elements.graphSection.hidden = false;
+        elements.graphSummary.textContent = normalized.nodes.length + " nodes · " + normalized.edges.length + " recorded relationships";
+        if (normalized.note) elements.graphContent.append(make("p", "graph-note", normalized.note));
+        if (normalized.edges.length && normalized.nodes.length) {
+          const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("viewBox", "0 0 720 220");
+          svg.setAttribute("class", "graph-svg");
+          svg.setAttribute("role", "img");
+          svg.setAttribute("aria-label", "Graph layout showing only relationships included in the evidence packet");
+          const points = new Map();
+          const sites = normalized.nodes.filter((node) => !String(node.id).startsWith("infra:"));
+          const infrastructure = normalized.nodes.filter((node) => String(node.id).startsWith("infra:"));
+          const bipartite = sites.length > 0 && infrastructure.length > 0 && sites.length + infrastructure.length === normalized.nodes.length;
+          normalized.nodes.forEach((node, index) => {
+            const isInfrastructure = String(node.id).startsWith("infra:");
+            const side = isInfrastructure ? infrastructure : sites;
+            const indexOnSide = side.indexOf(node);
+            const x = bipartite ? (isInfrastructure ? 510 : 170) : 70 + (index % normalized.nodes.length) * (580 / Math.max(1, normalized.nodes.length - 1));
+            const y = bipartite ? 30 + (indexOnSide + 1) * (160 / (side.length + 1)) : 110;
+            points.set(String(node.id), { x, y, infrastructure: isInfrastructure });
+          });
+          normalized.edges.forEach((edge) => {
+            const a = points.get(edge.source), b = points.get(edge.target);
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", String(a.x)); line.setAttribute("y1", String(a.y)); line.setAttribute("x2", String(b.x)); line.setAttribute("y2", String(b.y)); line.setAttribute("class", "graph-edge");
+            svg.append(line);
+          });
+          normalized.nodes.forEach((node) => {
+            const point = points.get(String(node.id));
+            const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("cx", String(point.x)); circle.setAttribute("cy", String(point.y)); circle.setAttribute("r", "7"); circle.setAttribute("class", "graph-node");
+            const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            label.setAttribute("x", String(point.infrastructure ? point.x - 150 : point.x + 12)); label.setAttribute("y", String(point.y + 4)); label.setAttribute("class", "graph-node-label");
+            if (point.infrastructure) label.setAttribute("text-anchor", "end");
+            label.textContent = typeof node.label === "string" ? node.label : String(node.id);
+            group.append(circle, label); svg.append(group);
+          });
+          elements.graphContent.append(svg);
+        }
+        if (normalized.edges.length) {
+          const list = make("ul", "graph-edges");
+          const nodeLabels = new Map(normalized.nodes.map((node) => [String(node.id), typeof node.label === "string" ? node.label : String(node.id)]));
+          normalized.edges.forEach((edge) => {
+            const item = make("li");
+            item.append(make("span", "", nodeLabels.get(edge.source) + (edge.label ? " — " + edge.label + " — " : " → ") + nodeLabels.get(edge.target)));
+            if (edge.evidenceId) {
+              const trace = make("button", "graph-trace", "Trace " + edge.evidenceId);
+              trace.type = "button";
+              trace.setAttribute("aria-label", "Trace graph edge in evidence indicator " + edge.evidenceId);
+              trace.addEventListener("click", () => citeEvidence(edge.evidenceId, trace));
+              item.append(trace);
+            }
+            list.append(item);
+          });
+          elements.graphContent.append(list);
+        } else {
+          const list = make("ul", "graph-edges");
+          normalized.nodes.forEach((node) => list.append(make("li", "", String(node.label || node.id))));
+          elements.graphContent.append(list);
+        }
+      }
+
+      function metricValue(metrics, key, multiplier, suffix) {
+        const value = metrics && metrics[key];
+        return typeof value === "number" && Number.isFinite(value) ? (multiplier ? (value * multiplier).toFixed(1) : value.toFixed(0)) + suffix : "—";
+      }
+
+      function renderBenchmark(data) {
+        const models = data && Array.isArray(data.models) ? data.models : [];
+        if (!models.length) return;
+        elements.benchmarkSection.hidden = false;
+        const benchmark = data.benchmark && typeof data.benchmark === "object" ? data.benchmark : {};
+        const label = [benchmark.name, benchmark.packet_count ? benchmark.packet_count + " packets" : "", benchmark.hardware].filter(Boolean).join(" · ");
+        if (label) elements.benchmarkNote.textContent = "Recorded results" + (benchmark.timestamp ? " · " + String(benchmark.timestamp) : "") + " · " + label + ". These values are not produced by the live assessment above.";
+        const headers = ["Model", "Decision accuracy", "Macro F1", "Citation valid", "Mean latency", "P95 latency"];
+        const headRow = make("tr");
+        headers.forEach((labelText) => headRow.append(make("th", "", labelText)));
+        elements.benchmarkHead.replaceChildren(headRow);
+        elements.benchmarkBody.replaceChildren();
+        models.forEach((model) => {
+          const row = make("tr");
+          const metrics = model.metrics || {};
+          const name = typeof model.id === "string" ? model.id : typeof model.checkpoint === "string" ? model.checkpoint : "Unnamed model";
+          row.append(make("td", "", name));
+          row.append(make("td", "", metricValue(metrics, "decision_accuracy", 100, "%")));
+          row.append(make("td", "", metricValue(metrics, "macro_f1", 100, "%")));
+          row.append(make("td", "", metricValue(metrics, "citation_valid_rate", 100, "%")));
+          row.append(make("td", "", metricValue(metrics, "mean_latency_ms", 1, " ms")));
+          row.append(make("td", "", metricValue(metrics, "p95_latency_ms", 1, " ms")));
+          elements.benchmarkBody.append(row);
+        });
+      }
+
+      async function initialize() {
+        const statusPromise = getJson("/api/status").then((status) => {
+          const ready = status && status.ready === true;
+          state.ready = ready;
+          elements.analyzeButton.disabled = !ready;
+          if (ready) {
+            setStatus("Model ready · " + (status.stage === "smoke" ? "smoke artifact" : status.stage === "trained" ? "trained artifact" : "stage " + String(status.stage)), "ready");
+          } else {
+            setStatus("Model unavailable · inference disabled", "failed");
+            showError("The local model service is not ready. No assessment is available yet.");
+          }
+          if (status && status.model_id) elements.statusText.title = String(status.model_id) + (status.checkpoint ? " · " + String(status.checkpoint) : "");
+        }).catch((error) => {
+          state.ready = false;
+          elements.analyzeButton.disabled = true;
+          setStatus("Local service unavailable", "failed");
+          showError(error instanceof Error ? error.message : "Could not connect to the local model service.");
+        });
+        const examplesPromise = getJson("/api/examples").then((payload) => {
+          state.examples = Array.isArray(payload.examples) ? payload.examples : [];
+          elements.exampleSelect.replaceChildren(new Option("Choose an example…", ""));
+          state.examples.forEach((example) => {
+            if (!example || typeof example.id !== "string") return;
+            const option = new Option(typeof example.title === "string" ? example.title : example.id, example.id);
+            elements.exampleSelect.append(option);
+          });
+          elements.exampleNote.textContent = state.examples.length ? state.examples.length + " live example" + (state.examples.length === 1 ? "" : "s") + " loaded. Select one or paste your own evidence." : "No live examples are available. Paste evidence below to continue.";
+        }).catch((error) => {
+          elements.exampleSelect.replaceChildren(new Option("Examples unavailable", ""));
+          elements.exampleNote.textContent = error instanceof Error ? error.message : "Examples could not be loaded. You can still paste evidence.";
+        });
+        const benchmarkPromise = getJson("/api/benchmark").then(renderBenchmark).catch(() => {
+          elements.benchmarkSection.hidden = true;
+        });
+        await Promise.allSettled([statusPromise, examplesPromise, benchmarkPromise]);
+      }
+
+      elements.exampleSelect.addEventListener("change", () => {
+        const example = state.examples.find((item) => item.id === elements.exampleSelect.value);
+        if (example) loadExample(example);
+        else {
+          state.selectedExample = null;
+          elements.evidenceInput.value = "";
+          elements.exampleNote.textContent = "Examples load from this service. You can paste evidence below at any time.";
+          elements.evidenceNote.textContent = "Evidence text is sent only to the local BABEL-1 service at this address.";
+          renderLedger(); renderGraph(null); resetAssessment();
+        }
+      });
+      elements.evidenceInput.addEventListener("input", () => {
+        if (state.selectedExample && elements.evidenceInput.value !== getExampleEvidence(state.selectedExample)) {
+          state.selectedExample = null;
+          elements.exampleSelect.value = "";
+          elements.exampleNote.textContent = "Edited evidence packet. It will be sent as pasted evidence.";
+          renderGraph(null);
+        }
+        renderLedger(); resetAssessment();
+      });
+      elements.analyzeButton.addEventListener("click", analyze);
+      elements.clearButton.addEventListener("click", () => {
+        elements.exampleSelect.value = "";
+        elements.evidenceInput.value = "";
+        state.selectedExample = null;
+        elements.exampleNote.textContent = "Examples load from this service. You can paste evidence below at any time.";
+        elements.evidenceNote.textContent = "Evidence text is sent only to the local BABEL-1 service at this address.";
+        elements.evidenceNote.className = "field-note";
+        renderLedger(); renderGraph(null); resetAssessment();
+      });
+      initialize();
+    })();
+  </script>
+</body>
+</html>

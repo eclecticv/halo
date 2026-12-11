@@ -1,0 +1,62 @@
+{
+  "schema": "babel.training-support-audit/1",
+  "scope": "Prepared v5 risk pool, not actual 200-step consumption. Positive means direct/suggestive weak-policy band, not adjudicated maliciousness. Distinct observations/operator groups are not automatically independent attack families.",
+  "risk_metadata_sha256": "60bd1fa1a59466967d43faa416e6233da51f86b01ff54cf8b90333a0f79ba5c3",
+  "risk_rows": 10994,
+  "unique_observations": 8737,
+  "by_vector": [
+    {
+      "vector": "influence_network",
+      "positive_training_rows_including_repeats": 1888,
+      "distinct_positive_observations": 1636,
+      "distinct_positive_operator_groups": 1623,
+      "positive_oversampled_rows": 252,
+      "positive_synthetic_rows_including_repeats": 0
+    },
+    {
+      "vector": "prompt_injection",
+      "positive_training_rows_including_repeats": 328,
+      "distinct_positive_observations": 325,
+      "distinct_positive_operator_groups": 312,
+      "positive_oversampled_rows": 3,
+      "positive_synthetic_rows_including_repeats": 0
+    },
+    {
+      "vector": "phishing",
+      "positive_training_rows_including_repeats": 250,
+      "distinct_positive_observations": 55,
+      "distinct_positive_operator_groups": 22,
+      "positive_oversampled_rows": 194,
+      "positive_synthetic_rows_including_repeats": 0
+    },
+    {
+      "vector": "action_lure",
+      "positive_training_rows_including_repeats": 250,
+      "distinct_positive_observations": 36,
+      "distinct_positive_operator_groups": 2,
+      "positive_oversampled_rows": 214,
+      "positive_synthetic_rows_including_repeats": 250
+    },
+    {
+      "vector": "scam_commerce",
+      "positive_training_rows_including_repeats": 250,
+      "distinct_positive_observations": 16,
+      "distinct_positive_operator_groups": 15,
+      "positive_oversampled_rows": 234,
+      "positive_synthetic_rows_including_repeats": 0
+    }
+  ],
+  "sources": {
+    "burdisso_nmr": 3508,
+    "wikidata_official": 2684,
+    "browsesafe_bench": 1421,
+    "phreshphish": 1058,
+    "fidem_shops": 907,
+    "phishing_database": 497,
+    "clickfixreport": 325,
+    "explicit_synthetic_oracle": 286,
+    "wikidata_fresh": 269,
+    "seed_boundary": 26,
+    "checkfirst_wiki": 13
+  }
+}

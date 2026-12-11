@@ -1,0 +1,24 @@
+{
+  "schema": "babel.development-uncertainty/1",
+  "raw_sha256": "1d89560dcc4edffd6074b20d0847e706cc93263fd4d72725118bd52b277f57eb",
+  "scope": "Post-hoc uncertainty on this 44-case weak-policy/synthetic development panel only. Not an independent real-world test and not a replacement for the original failed gate.",
+  "packet_count": 44,
+  "operator_groups": 44,
+  "bootstrap": {
+    "unit": "operator_group",
+    "samples": 3000,
+    "seed": 20261210,
+    "metric": "paired delta of five-vector macro-F1, tuned minus base",
+    "point_delta": 0.23663661163918548,
+    "percentile_95_ci": [
+      0.13996209565695644,
+      0.29571081739438365
+    ]
+  },
+  "decisions": {
+    "base_only_correct": 6,
+    "tuned_only_correct": 5,
+    "mcnemar_exact_two_sided_p": 1,
+    "interpretation": "The raw one-case difference is not evidence of a statistically established decision gain or loss. The predeclared strict gate still failed."
+  }
+}

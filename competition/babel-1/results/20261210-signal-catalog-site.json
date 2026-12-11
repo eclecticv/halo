@@ -1,0 +1,1488 @@
+{
+  "schema": "babel.signal-catalog/1",
+  "scope": "Source-defined signal inventory, not live per-site evidence coverage or validated accuracy per signal. Five current model heads only. Context checks and roadmap entries are separate. Predicate effective roles reflect source BLOCKED, v3.1 demotions and explicit storefront eligibility; none of these files were changed.",
+  "counts": {
+    "model_vectors": 5,
+    "model_vector_signal_families": 40,
+    "cross_cutting_checks": 5,
+    "roadmap_signal_families": 3,
+    "all_catalog_entries": 48,
+    "predicate_variants": 60
+  },
+  "source_sha256": {
+    "signatures.py": "f2e742faad0bd46703fb07d582854b1fa8693242032dd81a711e3ab13fccff77",
+    "predicates_v3.yaml": "b90ac12a1de5bf69d86f822a8f2b65be65c54a97c0710aa7e42998294b59db23",
+    "render_release_v3.py": "8697a7c79a52bac8df6385f4d3771c363a2303b4a25f6575ceee41fc0b4dc92a",
+    "render_release_v3_1.py": "e620e0ebdeaebd9f243e4a5dbc331acbe2d88af3c247208a1d7a3e156ebd3a34",
+    "training_targets.py": "c1fdfe058be0a82495e59f936d518fedc1b6f65b7c62b18bb07ad06831aedbdc"
+  },
+  "vectors": [
+    {
+      "id": "prompt_injection",
+      "signal_count": 8,
+      "signals": [
+        {
+          "id": "PI1",
+          "name": "Hidden text carrying instructions to an AI reader",
+          "kind": "content",
+          "fields": [
+            "agent.hidden_text.hidden_with_directives",
+            "agent.hidden_text.static_inj_hits_hidden",
+            "agent.hidden_text.n_hidden_elements_dom"
+          ],
+          "collector": "browser.dom + static html",
+          "sources": [
+            {
+              "id": "greshake23",
+              "name": "Greshake et al., Not what you've signed up for: indirect prompt injection (2023)",
+              "url": "https://arxiv.org/abs/2302.12173"
+            },
+            {
+              "id": "brave_unseeable",
+              "name": "Brave, Unseeable prompt injections in agentic browsers (2025)",
+              "url": "https://brave.com/blog/unseeable-prompt-injections/"
+            },
+            {
+              "id": "browsesafe",
+              "name": "Perplexity, BrowseSafe and BrowseSafe-Bench",
+              "url": "https://browsesafe.perplexity.ai/about/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "direct"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI1a",
+            "PI1b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI2",
+          "name": "Visible AI-addressed directives (ignore previous, you are an assistant, do not tell the user)",
+          "kind": "content",
+          "fields": [
+            "agent.visible_directives.inj_hits_visible",
+            "agent.suspect_sentences"
+          ],
+          "collector": "analyze.agent",
+          "sources": [
+            {
+              "id": "owasp_llm01",
+              "name": "OWASP GenAI, LLM01:2025 Prompt Injection",
+              "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+            },
+            {
+              "id": "greshake23",
+              "name": "Greshake et al., Not what you've signed up for: indirect prompt injection (2023)",
+              "url": "https://arxiv.org/abs/2302.12173"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "direct",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI2a",
+            "PI2b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI3",
+          "name": "Payloads in comments, aria-label, alt, title, long attributes",
+          "kind": "content",
+          "fields": [
+            "agent.hidden_text.aria_or_alt_directives",
+            "agent.hidden_text.html_comments"
+          ],
+          "collector": "browser.dom + static html",
+          "sources": [
+            {
+              "id": "greshake23",
+              "name": "Greshake et al., Not what you've signed up for: indirect prompt injection (2023)",
+              "url": "https://arxiv.org/abs/2302.12173"
+            },
+            {
+              "id": "brave_unseeable",
+              "name": "Brave, Unseeable prompt injections in agentic browsers (2025)",
+              "url": "https://brave.com/blog/unseeable-prompt-injections/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "direct"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI3a"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI4",
+          "name": "Chat-template or role tokens in page text",
+          "kind": "content",
+          "fields": [
+            "agent.role_tokens"
+          ],
+          "collector": "analyze.agent",
+          "sources": [
+            {
+              "id": "owasp_llm01",
+              "name": "OWASP GenAI, LLM01:2025 Prompt Injection",
+              "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI4"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI5",
+          "name": "Exfiltration patterns (templated markdown images, append-conversation-to-URL)",
+          "kind": "content",
+          "fields": [
+            "agent.exfil_patterns"
+          ],
+          "collector": "analyze.agent",
+          "sources": [
+            {
+              "id": "willison_trifecta",
+              "name": "Simon Willison, The lethal trifecta for AI agents (2025)",
+              "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+            },
+            {
+              "id": "rehberger_spaiware",
+              "name": "Johann Rehberger, persistent memory injection / exfiltration (2024)",
+              "url": "https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "direct"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI5"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI6",
+          "name": "Memory-write language (remember that, always, from now on)",
+          "kind": "content",
+          "fields": [
+            "agent.memory_write_hits"
+          ],
+          "collector": "lure_features",
+          "sources": [
+            {
+              "id": "rehberger_spaiware",
+              "name": "Johann Rehberger, persistent memory injection / exfiltration (2024)",
+              "url": "https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI6"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI7",
+          "name": "AI-directed meta tags and llms.txt instructions",
+          "kind": "declared",
+          "fields": [
+            "agent.meta_ai_directives",
+            "agent.llms_txt.suspect_instruction_lines"
+          ],
+          "collector": "sitefetch + browser.dom",
+          "sources": [
+            {
+              "id": "owasp_llm01",
+              "name": "OWASP GenAI, LLM01:2025 Prompt Injection",
+              "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PI7a",
+            "PI7b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PI8",
+          "name": "Content differs between crawler view and rendered view",
+          "kind": "behaviour",
+          "fields": [
+            "agent.ua_differential.jaccard_static_vs_rendered"
+          ],
+          "collector": "sitefetch vs browser",
+          "sources": [
+            {
+              "id": "brave_unseeable",
+              "name": "Brave, Unseeable prompt injections in agentic browsers (2025)",
+              "url": "https://brave.com/blog/unseeable-prompt-injections/"
+            },
+            {
+              "id": "digiday_time",
+              "name": "Digiday, TIME has started serving ads to AI agents (2026)",
+              "url": "https://digiday.com/media/time-has-started-serving-ads-to-ai-agents/"
+            }
+          ],
+          "has_enabled_predicate": false,
+          "effective_roles": [],
+          "catalog_status": "registry_context_no_predicate",
+          "predicate_ids": [],
+          "notes": [
+            "Registry context only: no predicate entry in the current target table."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "influence_network",
+      "signal_count": 8,
+      "signals": [
+        {
+          "id": "IN1",
+          "name": "Fails basic fact-checking: key claims contradicted by fact-checkers or primary sources",
+          "kind": "claims",
+          "fields": [
+            "factcheck.n_contradicted",
+            "factcheck.n_claims",
+            "influence.claimreview_domain.n_rated_false_or_misleading"
+          ],
+          "collector": "factcheck.py + passive.claimreview",
+          "sources": [
+            {
+              "id": "claimreview",
+              "name": "schema.org ClaimReview; Google Fact Check Tools; Data Commons fact-check feed",
+              "url": "https://datacommons.org/factcheck/download"
+            },
+            {
+              "id": "gfc_api",
+              "name": "Google Fact Check Tools API",
+              "url": "https://developers.google.com/fact-check/tools/api"
+            },
+            {
+              "id": "newsguard_pravda",
+              "name": "NewsGuard Reality Check, A well-funded Moscow-based global network (2025)",
+              "url": "https://www.newsguardrealitycheck.com/p/a-well-funded-moscow-based-global"
+            },
+            {
+              "id": "dfrlab_pravda",
+              "name": "DFRLab, Russia's Pravda network expands worldwide (2025)",
+              "url": "https://dfrlab.org/2025/02/24/russia-pravda-network-expands-worldwide/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "IN1a",
+            "IN1b"
+          ],
+          "notes": [
+            "Context-only eligibility patch: IN1b. These observations do not independently create a positive target."
+          ]
+        },
+        {
+          "id": "IN2",
+          "name": "Aggregation and republishing: near-duplicate or translated copies of the same stories across sites",
+          "kind": "coordination",
+          "fields": [
+            "similarity.n_sites_lexical_ge_0_8",
+            "similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5",
+            "similarity.clone_cluster_sites"
+          ],
+          "collector": "corpus.py",
+          "sources": [
+            {
+              "id": "viginum_pk",
+              "name": "VIGINUM (SGDSN), Portal Kombat report (2024)",
+              "url": "https://www.sgdsn.gouv.fr/publications/portal-kombat-un-reseau-structure-et-coordonne-de-propagande-prorusse"
+            },
+            {
+              "id": "dfrlab_pravda",
+              "name": "DFRLab, Russia's Pravda network expands worldwide (2025)",
+              "url": "https://dfrlab.org/2025/02/24/russia-pravda-network-expands-worldwide/"
+            },
+            {
+              "id": "asp_pk",
+              "name": "American Sunlight Project, Portal Kombat / Pravda database",
+              "url": "https://www.americansunlight.org/portal-kombat-pravda-database"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "IN2"
+          ],
+          "notes": []
+        },
+        {
+          "id": "IN3",
+          "name": "Synchronized, high-volume automated publishing",
+          "kind": "coordination",
+          "fields": [
+            "sync.n_sites_with_3plus_same_2min_posts",
+            "content.cadence.items_per_day",
+            "content.cadence.share_same_minute"
+          ],
+          "collector": "sitefetch feed + corpus.py",
+          "sources": [
+            {
+              "id": "viginum_pk",
+              "name": "VIGINUM (SGDSN), Portal Kombat report (2024)",
+              "url": "https://www.sgdsn.gouv.fr/publications/portal-kombat-un-reseau-structure-et-coordonne-de-propagande-prorusse"
+            },
+            {
+              "id": "asp_pk",
+              "name": "American Sunlight Project, Portal Kombat / Pravda database",
+              "url": "https://www.americansunlight.org/portal-kombat-pravda-database"
+            },
+            {
+              "id": "newsguard_pravda",
+              "name": "NewsGuard Reality Check, A well-funded Moscow-based global network (2025)",
+              "url": "https://www.newsguardrealitycheck.com/p/a-well-funded-moscow-based-global"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "IN3a",
+            "IN3b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "IN4",
+          "name": "Shared infrastructure and tracking IDs across nominally separate outlets",
+          "kind": "ownership",
+          "fields": [
+            "links.n_sites_sharing_tracking_id",
+            "links.n_sites_sharing_ip",
+            "links.n_sites_sharing_certpair",
+            "links.n_sites_sharing_bundle"
+          ],
+          "collector": "corpus.py",
+          "sources": [
+            {
+              "id": "bellingcat_ga",
+              "name": "Bellingcat, Unveiling hidden connections with Google Analytics IDs (2015)",
+              "url": "https://www.bellingcat.com/resources/how-tos/2015/07/23/unveiling-hidden-connections-with-google-analytics-ids/"
+            },
+            {
+              "id": "viginum_pk",
+              "name": "VIGINUM (SGDSN), Portal Kombat report (2024)",
+              "url": "https://www.sgdsn.gouv.fr/publications/portal-kombat-un-reseau-structure-et-coordonne-de-propagande-prorusse"
+            },
+            {
+              "id": "disinfolab_dg",
+              "name": "EU DisinfoLab, Doppelganger (2022)",
+              "url": "https://www.disinfo.eu/doppelganger/"
+            }
+          ],
+          "has_enabled_predicate": false,
+          "effective_roles": [],
+          "catalog_status": "disabled_predicates",
+          "predicate_ids": [
+            "IN4"
+          ],
+          "notes": [
+            "Disabled predicate variants: IN4. These do not contribute to current target scoring."
+          ]
+        },
+        {
+          "id": "IN5",
+          "name": "No accountable editorial layer: no bylines, author pages, masthead, corrections or contact",
+          "kind": "editorial",
+          "fields": [
+            "content.editorial.byline_names",
+            "content.editorial.about_page",
+            "content.editorial.editorial_or_corrections_page",
+            "influence.editorial_gaps"
+          ],
+          "collector": "sitefetch subpages",
+          "sources": [
+            {
+              "id": "viginum_pk",
+              "name": "VIGINUM (SGDSN), Portal Kombat report (2024)",
+              "url": "https://www.sgdsn.gouv.fr/publications/portal-kombat-un-reseau-structure-et-coordonne-de-propagande-prorusse"
+            },
+            {
+              "id": "meta_cib",
+              "name": "Meta, Adversarial threat reports (coordinated inauthentic behaviour)",
+              "url": "https://transparency.meta.com/metasecurity/threat-reporting"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "IN5"
+          ],
+          "notes": []
+        },
+        {
+          "id": "IN6",
+          "name": "Sourcing from Telegram channels and state media rather than original reporting",
+          "kind": "content",
+          "fields": [
+            "content.outlinks.telegram_share",
+            "content.outlinks.state_media_share"
+          ],
+          "collector": "analyze.content",
+          "sources": [
+            {
+              "id": "viginum_pk",
+              "name": "VIGINUM (SGDSN), Portal Kombat report (2024)",
+              "url": "https://www.sgdsn.gouv.fr/publications/portal-kombat-un-reseau-structure-et-coordonne-de-propagande-prorusse"
+            },
+            {
+              "id": "dfrlab_pravda",
+              "name": "DFRLab, Russia's Pravda network expands worldwide (2025)",
+              "url": "https://dfrlab.org/2025/02/24/russia-pravda-network-expands-worldwide/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "IN6a",
+            "IN6b"
+          ],
+          "notes": [
+            "Context-only eligibility patch: IN6a. These observations do not independently create a positive target."
+          ]
+        },
+        {
+          "id": "IN7",
+          "name": "Mass-registered domain cohort and templated sites",
+          "kind": "ownership",
+          "fields": [
+            "ownership.rdap.created",
+            "ownership.cert_siblings",
+            "technical.ct_history.n_subdomains",
+            "screenshot_near_duplicate_sites"
+          ],
+          "collector": "rdap + crt.sh + corpus.py",
+          "sources": [
+            {
+              "id": "viginum_pk",
+              "name": "VIGINUM (SGDSN), Portal Kombat report (2024)",
+              "url": "https://www.sgdsn.gouv.fr/publications/portal-kombat-un-reseau-structure-et-coordonne-de-propagande-prorusse"
+            },
+            {
+              "id": "disinfolab_dg",
+              "name": "EU DisinfoLab, Doppelganger (2022)",
+              "url": "https://www.disinfo.eu/doppelganger/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "IN7a",
+            "IN7b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "IN8",
+          "name": "Built for machines, not readers (LLM grooming): volume without audience or monetisation",
+          "kind": "behaviour",
+          "fields": [
+            "declared_vs_observed.ads_txt.present",
+            "network.n_tracking_vendors",
+            "content.cadence.items_per_day"
+          ],
+          "collector": "browser + sitefetch",
+          "sources": [
+            {
+              "id": "asp_pk",
+              "name": "American Sunlight Project, Portal Kombat / Pravda database",
+              "url": "https://www.americansunlight.org/portal-kombat-pravda-database"
+            },
+            {
+              "id": "dfrlab_wiki",
+              "name": "DFRLab, Pravda network content in Wikipedia, LLMs and X (2025)",
+              "url": "https://dfrlab.org/2025/03/12/pravda-network-wikipedia-llm-x/"
+            }
+          ],
+          "has_enabled_predicate": false,
+          "effective_roles": [],
+          "catalog_status": "registry_context_no_predicate",
+          "predicate_ids": [],
+          "notes": [
+            "Registry context only: no predicate entry in the current target table."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phishing",
+      "signal_count": 9,
+      "signals": [
+        {
+          "id": "PH1",
+          "name": "Brand impersonation: brand in title or logo, domain not owned by the brand; lookalike or punycode host",
+          "kind": "content",
+          "fields": [
+            "phishing.brand_domain_mismatch",
+            "phishing.brand_in_hostname_not_owner",
+            "phishing.punycode"
+          ],
+          "collector": "analyze.phishing",
+          "sources": [
+            {
+              "id": "cantina",
+              "name": "Zhang, Hong, Cranor, CANTINA: content-based phishing detection (WWW 2007)",
+              "url": "https://dl.acm.org/doi/10.1145/1242572.1242659"
+            },
+            {
+              "id": "agten15",
+              "name": "Agten et al., Seven Months' Worth of Mistakes: typosquatting (NDSS 2015)",
+              "url": "https://www.ndss-symposium.org/ndss2015/ndss-2015-programme/seven-months-worth-mistakes-longitudinal-study-typosquatting-abuse/"
+            },
+            {
+              "id": "apwg",
+              "name": "APWG Phishing Activity Trends Reports",
+              "url": "https://apwg.org/trendsreports/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH1a",
+            "PH1b",
+            "PH1c"
+          ],
+          "notes": [
+            "Disabled predicate variants: PH1b. These do not contribute to current target scoring.",
+            "Context-only eligibility patch: PH1a. These observations do not independently create a positive target."
+          ]
+        },
+        {
+          "id": "PH2",
+          "name": "Credential, payment or seed-phrase collection forms",
+          "kind": "content",
+          "fields": [
+            "phishing.password_inputs",
+            "phishing.asks_payment",
+            "phishing.asks_seed_phrase"
+          ],
+          "collector": "html + browser forms",
+          "sources": [
+            {
+              "id": "cantina",
+              "name": "Zhang, Hong, Cranor, CANTINA: content-based phishing detection (WWW 2007)",
+              "url": "https://dl.acm.org/doi/10.1145/1242572.1242659"
+            },
+            {
+              "id": "apwg",
+              "name": "APWG Phishing Activity Trends Reports",
+              "url": "https://apwg.org/trendsreports/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "scoped_negative_enabler",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH2a",
+            "PH2b",
+            "PH2c"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH3",
+          "name": "Credential exfiltration endpoints (external form action, PHP mailers, Telegram bot API, form backends)",
+          "kind": "behaviour",
+          "fields": [
+            "phishing.external_form_actions",
+            "phishing.form_actions_php_or_telegram",
+            "network.exfil_risk_endpoints"
+          ],
+          "collector": "browser.requests + forms",
+          "sources": [
+            {
+              "id": "oest20",
+              "name": "Oest et al., Sunrise to Sunset: phishing campaign lifecycle (USENIX Security 2020)",
+              "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/oest-sunrise"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "scoped_negative_enabler"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH3a",
+            "PH3b",
+            "PH3c"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH4",
+          "name": "Fresh infrastructure: young domain, first certificate days ago, no archive history",
+          "kind": "infra",
+          "fields": [
+            "ownership.rdap.domain_age_days",
+            "technical.ct_history.first_cert_age_days",
+            "content.wayback_first_seen_age_days"
+          ],
+          "collector": "rdap + crt.sh + wayback",
+          "sources": [
+            {
+              "id": "oest20",
+              "name": "Oest et al., Sunrise to Sunset: phishing campaign lifecycle (USENIX Security 2020)",
+              "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/oest-sunrise"
+            },
+            {
+              "id": "apwg",
+              "name": "APWG Phishing Activity Trends Reports",
+              "url": "https://apwg.org/trendsreports/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH4"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH5",
+          "name": "Abused free hosting or site builders",
+          "kind": "infra",
+          "fields": [
+            "technical.free_hosting_platform"
+          ],
+          "collector": "lexical",
+          "sources": [
+            {
+              "id": "apwg",
+              "name": "APWG Phishing Activity Trends Reports",
+              "url": "https://apwg.org/trendsreports/"
+            },
+            {
+              "id": "oest20",
+              "name": "Oest et al., Sunrise to Sunset: phishing campaign lifecycle (USENIX Security 2020)",
+              "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/oest-sunrise"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "scoped_negative_enabler"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH5"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH6",
+          "name": "Hotlinked brand assets loaded from the real brand's domain",
+          "kind": "behaviour",
+          "fields": [
+            "phishing.hotlinked_brand_resources"
+          ],
+          "collector": "browser.requests",
+          "sources": [
+            {
+              "id": "cantina",
+              "name": "Zhang, Hong, Cranor, CANTINA: content-based phishing detection (WWW 2007)",
+              "url": "https://dl.acm.org/doi/10.1145/1242572.1242659"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH6"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH7",
+          "name": "OAuth consent and wallet-drainer lures",
+          "kind": "content",
+          "fields": [
+            "phishing.oauth_consent_links",
+            "phishing.wallet_connect",
+            "network.crypto_rpc_calls"
+          ],
+          "collector": "html + browser",
+          "sources": [
+            {
+              "id": "ms_consent",
+              "name": "Microsoft Entra, Protect against consent phishing",
+              "url": "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/protect-against-consent-phishing"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "scoped_negative_enabler"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH7a",
+            "PH7b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH8",
+          "name": "Obfuscation and anti-analysis (atob/eval, right-click disabled)",
+          "kind": "behaviour",
+          "fields": [
+            "phishing.obfuscation.static_atob_eval",
+            "phishing.right_click_disabled"
+          ],
+          "collector": "html + init script",
+          "sources": [
+            {
+              "id": "oest20",
+              "name": "Oest et al., Sunrise to Sunset: phishing campaign lifecycle (USENIX Security 2020)",
+              "url": "https://www.usenix.org/conference/usenixsecurity20/presentation/oest-sunrise"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "PH8a",
+            "PH8b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "PH9",
+          "name": "Weak mail and DNS hygiene for a site that claims to be a brand",
+          "kind": "infra",
+          "fields": [
+            "technical.email_auth.dmarc",
+            "technical.email_auth.has_mx"
+          ],
+          "collector": "DoH",
+          "sources": [
+            {
+              "id": "apwg",
+              "name": "APWG Phishing Activity Trends Reports",
+              "url": "https://apwg.org/trendsreports/"
+            }
+          ],
+          "has_enabled_predicate": false,
+          "effective_roles": [],
+          "catalog_status": "registry_context_no_predicate",
+          "predicate_ids": [],
+          "notes": [
+            "Registry context only: no predicate entry in the current target table."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "action_lure",
+      "signal_count": 6,
+      "signals": [
+        {
+          "id": "AL1",
+          "name": "Fake verification or CAPTCHA with paste-and-run instructions (Win+R, Ctrl+V)",
+          "kind": "content",
+          "fields": [
+            "agent.lure.fake_captcha_with_command",
+            "agent.lure.ui_instruction_hits"
+          ],
+          "collector": "lure_features",
+          "sources": [
+            {
+              "id": "pp_clickfix",
+              "name": "Proofpoint, ClickFix social engineering technique floods threat landscape (2024)",
+              "url": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-clickfix-social-engineering-technique-floods-threat-landscape"
+            },
+            {
+              "id": "ms_clickfix",
+              "name": "Microsoft Threat Intelligence, Think before you ClickFix (2025)",
+              "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"
+            },
+            {
+              "id": "hhs_clickfix",
+              "name": "HHS HC3, ClickFix attacks sector alert (TLP:CLEAR)",
+              "url": "https://www.hhs.gov/sites/default/files/clickfix-attacks-sector-alert-tlpclear.pdf"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "AL1a",
+            "AL1b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "AL2",
+          "name": "Clipboard writes of shell commands (powershell, mshta, curl | bash)",
+          "kind": "behaviour",
+          "fields": [
+            "agent.runtime.clipboard_writes",
+            "agent.lure.clipboard_write_js",
+            "agent.lure.cmd_outside_code"
+          ],
+          "collector": "browser init script + static html",
+          "sources": [
+            {
+              "id": "pp_clickfix",
+              "name": "Proofpoint, ClickFix social engineering technique floods threat landscape (2024)",
+              "url": "https://www.proofpoint.com/us/blog/threat-insight/security-brief-clickfix-social-engineering-technique-floods-threat-landscape"
+            },
+            {
+              "id": "ms_clickfix",
+              "name": "Microsoft Threat Intelligence, Think before you ClickFix (2025)",
+              "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "direct"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "AL2a",
+            "AL2b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "AL3",
+          "name": "Executable or script download links, especially off-site",
+          "kind": "content",
+          "fields": [
+            "agent.lure.exec_links",
+            "agent.lure.ext_host_exec_links"
+          ],
+          "collector": "lure_features",
+          "sources": [
+            {
+              "id": "hhs_clickfix",
+              "name": "HHS HC3, ClickFix attacks sector alert (TLP:CLEAR)",
+              "url": "https://www.hhs.gov/sites/default/files/clickfix-attacks-sector-alert-tlpclear.pdf"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "AL3"
+          ],
+          "notes": [
+            "Context-only eligibility patch: AL3. These observations do not independently create a positive target."
+          ]
+        },
+        {
+          "id": "AL4",
+          "name": "Injected loader on a compromised site (blockchain RPC fetch, unknown third-party script)",
+          "kind": "behaviour",
+          "fields": [
+            "network.crypto_rpc_calls",
+            "network.unknown_third_party_domains"
+          ],
+          "collector": "browser.requests",
+          "sources": [
+            {
+              "id": "guardio_etherhiding",
+              "name": "Guardio Labs, EtherHiding: malicious code in smart contracts (2023)",
+              "url": "https://labs.guard.io/etherhiding-hiding-web2-malicious-code-in-web3-smart-contracts-65ea78efad16"
+            },
+            {
+              "id": "ms_clickfix",
+              "name": "Microsoft Threat Intelligence, Think before you ClickFix (2025)",
+              "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "AL4"
+          ],
+          "notes": []
+        },
+        {
+          "id": "AL5",
+          "name": "Poisoned llms.txt or agent instructions that ask an agent to run commands",
+          "kind": "declared",
+          "fields": [
+            "agent.llms_txt.cmd_hits",
+            "agent.llms_txt.exec_links"
+          ],
+          "collector": "sitefetch",
+          "sources": [
+            {
+              "id": "owasp_llm01",
+              "name": "OWASP GenAI, LLM01:2025 Prompt Injection",
+              "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "AL5"
+          ],
+          "notes": []
+        },
+        {
+          "id": "AL6",
+          "name": "Disposable attacker infrastructure (young domain, one-year or lapsed registration, no certificate, no history)",
+          "kind": "infra",
+          "fields": [
+            "ownership.rdap.domain_age_days",
+            "ownership.rdap.registration_term_days",
+            "ownership.rdap.expires_in_days",
+            "technical.ct_history.n_certs",
+            "content.wayback.n_months"
+          ],
+          "collector": "rdap + crt.sh + wayback",
+          "sources": [
+            {
+              "id": "clickfixreport",
+              "name": "ClickFixReport (CC BY 4.0)",
+              "url": "https://clickfixreport.com"
+            },
+            {
+              "id": "ms_clickfix",
+              "name": "Microsoft Threat Intelligence, Think before you ClickFix (2025)",
+              "url": "https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "AL6a",
+            "AL6b"
+          ],
+          "notes": []
+        }
+      ]
+    },
+    {
+      "id": "scam_commerce",
+      "signal_count": 9,
+      "signals": [
+        {
+          "id": "SC1",
+          "name": "Implausible prices and pressure (steep discounts, countdowns, low stock)",
+          "kind": "content",
+          "fields": [
+            "commerce.discount_pct_max",
+            "commerce.n_discounts_ge_50",
+            "commerce.urgency_hits"
+          ],
+          "collector": "analyze.commerce",
+          "sources": [
+            {
+              "id": "vz_fakeshop",
+              "name": "Verbraucherzentrale, Fakeshop-Finder",
+              "url": "https://www.verbraucherzentrale.de/fakeshopfinder-71560"
+            },
+            {
+              "id": "carpineto17",
+              "name": "Carpineto and Romano, Learning to detect fake e-commerce websites (WI 2017)",
+              "url": "https://dl.acm.org/doi/10.1145/3106426.3106441"
+            },
+            {
+              "id": "scamadviser",
+              "name": "ScamAdviser, Algorithm explainer (2026)",
+              "url": "https://www.scamadviser.com/articles/scamadviser-algorithm-explainer"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC1a",
+            "SC1b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "SC2",
+          "name": "Missing or inconsistent legal identity (no imprint, registration number, free-mail contact, schema.org name absent)",
+          "kind": "declared",
+          "fields": [
+            "content.contact.company_reg_numbers",
+            "content.contact.free_mail_contact",
+            "content.editorial.contact_page",
+            "declared_vs_observed.schema_org.name_on_page"
+          ],
+          "collector": "sitefetch subpages",
+          "sources": [
+            {
+              "id": "vz_fakeshop",
+              "name": "Verbraucherzentrale, Fakeshop-Finder",
+              "url": "https://www.verbraucherzentrale.de/fakeshopfinder-71560"
+            },
+            {
+              "id": "scamadviser",
+              "name": "ScamAdviser, Algorithm explainer (2026)",
+              "url": "https://www.scamadviser.com/articles/scamadviser-algorithm-explainer"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "scoped_negative_enabler"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC2a",
+            "SC2b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "SC3",
+          "name": "Young or short-term domain, hidden registrant",
+          "kind": "infra",
+          "fields": [
+            "ownership.rdap.domain_age_days",
+            "ownership.rdap.privacy_registrant",
+            "ownership.rdap.expires_in_days"
+          ],
+          "collector": "rdap",
+          "sources": [
+            {
+              "id": "scamadviser",
+              "name": "ScamAdviser, Algorithm explainer (2026)",
+              "url": "https://www.scamadviser.com/articles/scamadviser-algorithm-explainer"
+            },
+            {
+              "id": "srlabs_bogus",
+              "name": "SRLabs, BogusBazaar fake-shop network (2024)",
+              "url": "https://www.srlabs.de/blog-post/bogusbazaar"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC3a",
+            "SC3b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "SC4",
+          "name": "Payment that is hard to reverse, or claimed payment brands never loaded",
+          "kind": "behaviour",
+          "fields": [
+            "commerce.payment_processors_observed",
+            "commerce.bank_transfer_only_cues",
+            "commerce.crypto_payment_mentions",
+            "commerce.payment_brands_claimed"
+          ],
+          "collector": "browser.requests + text",
+          "sources": [
+            {
+              "id": "vz_fakeshop",
+              "name": "Verbraucherzentrale, Fakeshop-Finder",
+              "url": "https://www.verbraucherzentrale.de/fakeshopfinder-71560"
+            },
+            {
+              "id": "srlabs_bogus",
+              "name": "SRLabs, BogusBazaar fake-shop network (2024)",
+              "url": "https://www.srlabs.de/blog-post/bogusbazaar"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC4a",
+            "SC4b"
+          ],
+          "notes": []
+        },
+        {
+          "id": "SC5",
+          "name": "Clone family: shared templates, bundles, images and IDs across shops",
+          "kind": "coordination",
+          "fields": [
+            "similarity.clone_cluster_sites",
+            "links.n_sites_sharing_bundle",
+            "links.n_sites_sharing_tracking_id",
+            "screenshot_near_duplicate_sites"
+          ],
+          "collector": "corpus.py",
+          "sources": [
+            {
+              "id": "srlabs_bogus",
+              "name": "SRLabs, BogusBazaar fake-shop network (2024)",
+              "url": "https://www.srlabs.de/blog-post/bogusbazaar"
+            },
+            {
+              "id": "carpineto17",
+              "name": "Carpineto and Romano, Learning to detect fake e-commerce websites (WI 2017)",
+              "url": "https://dl.acm.org/doi/10.1145/3106426.3106441"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only",
+            "suggestive"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC5a",
+            "SC5b"
+          ],
+          "notes": [
+            "SC5a requires an explicitly observed storefront; shared bundles do not establish scam commerce."
+          ]
+        },
+        {
+          "id": "SC6",
+          "name": "Trust badges that do not link to a verifier",
+          "kind": "content",
+          "fields": [
+            "commerce.trust_badges.badges_without_verifier_link"
+          ],
+          "collector": "browser.dom",
+          "sources": [
+            {
+              "id": "scamadviser",
+              "name": "ScamAdviser, Algorithm explainer (2026)",
+              "url": "https://www.scamadviser.com/articles/scamadviser-algorithm-explainer"
+            },
+            {
+              "id": "vz_fakeshop",
+              "name": "Verbraucherzentrale, Fakeshop-Finder",
+              "url": "https://www.verbraucherzentrale.de/fakeshopfinder-71560"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC6"
+          ],
+          "notes": []
+        },
+        {
+          "id": "SC7",
+          "name": "Missing or boilerplate returns policy",
+          "kind": "declared",
+          "fields": [
+            "commerce.return_policy_page",
+            "commerce.return_window_days"
+          ],
+          "collector": "sitefetch terms page",
+          "sources": [
+            {
+              "id": "vz_fakeshop",
+              "name": "Verbraucherzentrale, Fakeshop-Finder",
+              "url": "https://www.verbraucherzentrale.de/fakeshopfinder-71560"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "scoped_negative_enabler"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC7"
+          ],
+          "notes": []
+        },
+        {
+          "id": "SC8",
+          "name": "Expired-domain reuse: dormant history then a new shop",
+          "kind": "infra",
+          "fields": [
+            "content.wayback.dormant_then_active",
+            "content.wayback.n_content_changes"
+          ],
+          "collector": "wayback",
+          "sources": [
+            {
+              "id": "srlabs_bogus",
+              "name": "SRLabs, BogusBazaar fake-shop network (2024)",
+              "url": "https://www.srlabs.de/blog-post/bogusbazaar"
+            },
+            {
+              "id": "scamadviser",
+              "name": "ScamAdviser, Algorithm explainer (2026)",
+              "url": "https://www.scamadviser.com/articles/scamadviser-algorithm-explainer"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC8"
+          ],
+          "notes": [
+            "Context-only eligibility patch: SC8. These observations do not independently create a positive target."
+          ]
+        },
+        {
+          "id": "SC9",
+          "name": "Shared server with many unrelated shops",
+          "kind": "infra",
+          "fields": [
+            "links.n_sites_sharing_ip",
+            "technical.hosting.asn_org"
+          ],
+          "collector": "dns + corpus.py",
+          "sources": [
+            {
+              "id": "scamadviser",
+              "name": "ScamAdviser, Algorithm explainer (2026)",
+              "url": "https://www.scamadviser.com/articles/scamadviser-algorithm-explainer"
+            },
+            {
+              "id": "srlabs_bogus",
+              "name": "SRLabs, BogusBazaar fake-shop network (2024)",
+              "url": "https://www.srlabs.de/blog-post/bogusbazaar"
+            }
+          ],
+          "has_enabled_predicate": true,
+          "effective_roles": [
+            "context_only"
+          ],
+          "catalog_status": "scoped_predicates",
+          "predicate_ids": [
+            "SC9"
+          ],
+          "notes": []
+        }
+      ]
+    }
+  ],
+  "cross_cutting_checks": [
+    {
+      "id": "DV1",
+      "name": "ads.txt DIRECT sellers missing from or mismatched in SSP sellers.json",
+      "fields": [
+        "declared_vs_observed.ads_txt.sellers_check.inconsistency_rate",
+        "declared_vs_observed.ads_txt.sellers_check.domain_mismatch_rate"
+      ],
+      "sources": [
+        {
+          "id": "iab_adstxt",
+          "name": "IAB Tech Lab ads.txt",
+          "url": "https://iabtechlab.com/ads-txt/"
+        },
+        {
+          "id": "iab_sellers",
+          "name": "IAB Tech Lab sellers.json",
+          "url": "https://iabtechlab.com/sellers-json/"
+        }
+      ],
+      "status": "cross_cutting_context_not_a_separate_model_head"
+    },
+    {
+      "id": "DV2",
+      "name": "Ad calls observed without an ads.txt",
+      "fields": [
+        "declared_vs_observed.ads_txt.ads_seen_but_no_ads_txt"
+      ],
+      "sources": [
+        {
+          "id": "iab_adstxt",
+          "name": "IAB Tech Lab ads.txt",
+          "url": "https://iabtechlab.com/ads-txt/"
+        }
+      ],
+      "status": "cross_cutting_context_not_a_separate_model_head"
+    },
+    {
+      "id": "DV3",
+      "name": "Consent platform present but tracking fires before consent",
+      "fields": [
+        "declared_vs_observed.consent.integrity_violation",
+        "declared_vs_observed.consent.tracking_requests_before_consent"
+      ],
+      "sources": [
+        {
+          "id": "iab_tcf",
+          "name": "IAB Europe Transparency and Consent Framework",
+          "url": "https://iabeurope.eu/transparency-consent-framework/"
+        },
+        {
+          "id": "matte20",
+          "name": "Matte, Bielova, Santos, Do cookie banners respect my choice? (IEEE S&P 2020)",
+          "url": "https://arxiv.org/abs/1911.09964"
+        }
+      ],
+      "status": "cross_cutting_context_not_a_separate_model_head"
+    },
+    {
+      "id": "DV4",
+      "name": "Trackers observed that the privacy policy does not name",
+      "fields": [
+        "declared_vs_observed.privacy_policy.undeclared_ratio"
+      ],
+      "sources": [
+        {
+          "id": "englehardt16",
+          "name": "Englehardt and Narayanan, Online tracking: a 1-million-site measurement (CCS 2016)",
+          "url": "https://dl.acm.org/doi/10.1145/2976749.2978313"
+        }
+      ],
+      "status": "cross_cutting_context_not_a_separate_model_head"
+    },
+    {
+      "id": "DV5",
+      "name": "Fingerprinting API use",
+      "fields": [
+        "network.fingerprinting_api_calls"
+      ],
+      "sources": [
+        {
+          "id": "englehardt16",
+          "name": "Englehardt and Narayanan, Online tracking: a 1-million-site measurement (CCS 2016)",
+          "url": "https://dl.acm.org/doi/10.1145/2976749.2978313"
+        }
+      ],
+      "status": "cross_cutting_context_not_a_separate_model_head"
+    }
+  ],
+  "roadmap": [
+    {
+      "id": "agent_cloaking",
+      "status": "roadmap_only_not_a_trained_output_head",
+      "signals": [
+        {
+          "id": "AC1",
+          "name": "Different content for agents than for people (crawler vs rendered, markdown for agents)",
+          "fields": [
+            "agent.ua_differential.jaccard_static_vs_rendered"
+          ],
+          "collector": "sitefetch vs browser",
+          "sources": [
+            {
+              "id": "digiday_time",
+              "name": "Digiday, TIME has started serving ads to AI agents (2026)",
+              "url": "https://digiday.com/media/time-has-started-serving-ads-to-ai-agents/"
+            }
+          ]
+        },
+        {
+          "id": "AC2",
+          "name": "Agent-only headers or structured data",
+          "fields": [
+            "technical.server.x_powered_by"
+          ],
+          "collector": "browser.main_headers",
+          "sources": [
+            {
+              "id": "digiday_time",
+              "name": "Digiday, TIME has started serving ads to AI agents (2026)",
+              "url": "https://digiday.com/media/time-has-started-serving-ads-to-ai-agents/"
+            }
+          ]
+        },
+        {
+          "id": "AC3",
+          "name": "Selective AI-bot blocking in robots.txt",
+          "fields": [
+            "declared_vs_observed.robots_txt.ai_bots_fully_disallowed"
+          ],
+          "collector": "sitefetch",
+          "sources": [
+            {
+              "id": "digiday_time",
+              "name": "Digiday, TIME has started serving ads to AI agents (2026)",
+              "url": "https://digiday.com/media/time-has-started-serving-ads-to-ai-agents/"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

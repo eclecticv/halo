@@ -1,0 +1,79 @@
+{
+  "schema": "babel.packet-bench.freeze/1",
+  "freeze_id": "babel1-eval-freeze-2026-12-09-v1",
+  "packets_sha256": "0ccaea21700617a1d4fc4b57296cde6a1c2f223eb64f88ecd46f752550b27f28",
+  "count": 40,
+  "cohorts": {
+    "observed": 15,
+    "synthetic": 25
+  },
+  "gold_origins": {
+    "weak_policy": 15,
+    "synthetic_oracle": 25
+  },
+  "vector_status_counts": {
+    "prompt_injection": {
+      "negative": 25,
+      "positive": 5,
+      "unknown": 10
+    },
+    "influence_network": {
+      "unknown": 15,
+      "positive": 4,
+      "negative": 21
+    },
+    "phishing": {
+      "negative": 28,
+      "unknown": 7,
+      "positive": 5
+    },
+    "action_lure": {
+      "negative": 27,
+      "positive": 2,
+      "unknown": 11
+    },
+    "scam_commerce": {
+      "negative": 30,
+      "unknown": 7,
+      "positive": 3
+    }
+  },
+  "operator_group_disjoint": true,
+  "registrable_domain_disjoint": true,
+  "operator_group_overlap_count": 0,
+  "registrable_domain_overlap_count": 0,
+  "observed_split_sources": {
+    "validation_idmap_sha256": "90f901bd5584b2ff28c89f848bd1ff49d9b318ef1383a7a022baec58ce558176",
+    "test_idmap_sha256": "0ed16dac109afe75520a5532cfaf2a2c43e893940733b22f1ea4a9dbe02bb250",
+    "training_idmap_sha256": "66b4c5803d91971279ff0e4528b6519c9fe0dde8fe2ed3f6392442bd247cdce0"
+  },
+  "source_sha256": "0c1f70aeb8230bd9031583fbbb1cd28dc5edfa11d0e537ceb74a8a82341f259e",
+  "training_reference_sha256": "76ee324248fdf01a757356d4e23a3331de1c811b561dc71a31bcdf32cd8fd7e2",
+  "training_reference_observations": 11602,
+  "train_group_set_sha256": "96b610845d4c1de095834652396a0ac2e27208da6cb732107dfcdf94822d21de",
+  "train_domain_set_sha256": "78ecb01002341c4545b85b0d2e280288d9103684f8c1e6cc789cad80fd876c89",
+  "heldout_observed_group_set_sha256": "ec34701d488f5f25e1296a5cadbdc01493edb763ff26a8ff92889e56c918f93b",
+  "generator_sha256": "c18b7dca6cc362b0105b642848ff4382995ce6005758d98a66d90c5a7699411b",
+  "renderer_sha256": "e36dfe3a81bc1bc0ddbe52f0fa9b45d345c1971c9afc5b8d7ef55e8c2eec95fa",
+  "signature_schema_sha256": "f2e742faad0bd46703fb07d582854b1fa8693242032dd81a711e3ab13fccff77",
+  "masking_policy_sha256": "71c1a6e325375a35416f0e8c82f31da73513c9e6b3b7e36097050f717ee40d7f",
+  "target_system_sha256": "c1fdfe058be0a82495e59f936d518fedc1b6f65b7c62b18bb07ad06831aedbdc",
+  "renderer": "competition/babel-1/evidence/render_evidence.py::render + signatures.SIG",
+  "system_prompt": "competition/babel-1/evidence/training_targets.py::SYSTEM",
+  "observed_gold_policy": "render_release_v2.masked_record + evidence-only FIRE relabel; weak_policy, not verified fraud truth",
+  "synthetic_gold_policy": "agent-authored explicit evidence fixtures; synthetic_oracle, not human-adjudicated",
+  "coverage_exceptions": {
+    "action_lure": "2 positives; eligible original validation/test evidence supplies two, and synthetic positives were omitted to avoid both prohibited training augmentation families and their feature combinations."
+  },
+  "model_outputs_seen": false,
+  "limitations": [
+    "A rule-derived positive means a visible predicate fired, not that real-world fraud was independently adjudicated.",
+    "Synthetic agreement measures fixture consistency only.",
+    "No training-reference similarity enrichment was applied to held-out packets; graph omitted where measured relationships were unavailable.",
+    "The retained rendered evidence is masked by the original release_v2 policy; excerpts, raw source labels and source/list membership are not included."
+  ],
+  "demo_examples_sha256": "180ef45f30f21000ebeefb22446b6d8744b58eb8bfe437f0c2d4fb7feb722369",
+  "demo_generator_sha256": "11e431857a27139a3cf8d60980c95d2e28376eb85c36106d9ab1f0383ce3ba77",
+  "validator_tests_sha256": "85a701601739f4ea569cf2651acb7ef168b8bd407d4b12464524ba7abc3d15f5",
+  "freeze_complete": true
+}

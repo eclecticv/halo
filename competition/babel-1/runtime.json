@@ -1,0 +1,10 @@
+{
+  "model_id": "Qwen/Qwen3.6-35B-A3B",
+  "model_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+  "checkpoint": "/recovery-20261209/babel-v4-f3ff3fcc0c7fc3cc-s200/adapter/checkpoint-150",
+  "stage": "trained",
+  "selection_status": "selected_by_predeclared_development_rule",
+  "training_steps": 200,
+  "training_snapshot": "f3ff3fcc0c7fc3cc",
+  "selected_step": 150
+}

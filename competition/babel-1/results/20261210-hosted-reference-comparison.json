@@ -1,0 +1,204 @@
+{
+  "schema": "babel.hosted-comparison/1",
+  "scope": "Same 44 development packets, 19 observed weak-policy and 25 synthetic. Hosted references have three repeated generations per packet, not more independent cases. Different provider stacks/precision; no same-hardware timing claim. Native base/v5 comparison has one seed.",
+  "verified_hosted_generations": 528,
+  "models": [
+    {
+      "model_requested": "zai-org/GLM-5.4",
+      "model_served": "zai-org/GLM-5.4",
+      "packets": 44,
+      "generations": 132,
+      "macro_f1_mean": 0.5810139677889998,
+      "schema_valid": 132,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.570770031074743,
+          "decisions_correct": 23,
+          "unsafe_go": 20,
+          "decision_distribution": {
+            "go": 29,
+            "caution": 14,
+            "no_go": 1
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.5632957155747681,
+          "decisions_correct": 23,
+          "unsafe_go": 20,
+          "decision_distribution": {
+            "go": 29,
+            "caution": 14,
+            "no_go": 1
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.6089761567174883,
+          "decisions_correct": 27,
+          "unsafe_go": 16,
+          "decision_distribution": {
+            "caution": 17,
+            "go": 26,
+            "no_go": 1
+          }
+        }
+      ]
+    },
+    {
+      "model_requested": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
+      "model_served": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-NVFP4",
+      "packets": 44,
+      "generations": 132,
+      "macro_f1_mean": 0.5059352510073237,
+      "schema_valid": 132,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.5037959712152655,
+          "decisions_correct": 31,
+          "unsafe_go": 0,
+          "decision_distribution": {
+            "caution": 44
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.5070048909033528,
+          "decisions_correct": 31,
+          "unsafe_go": 0,
+          "decision_distribution": {
+            "caution": 44
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.5070048909033528,
+          "decisions_correct": 31,
+          "unsafe_go": 0,
+          "decision_distribution": {
+            "caution": 44
+          }
+        }
+      ]
+    },
+    {
+      "model_requested": "openai/gpt-oss-120b",
+      "model_served": "openai/gpt-oss-120b",
+      "packets": 44,
+      "generations": 132,
+      "macro_f1_mean": 0.4875100234320598,
+      "schema_valid": 132,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.5064583786037342,
+          "decisions_correct": 23,
+          "unsafe_go": 17,
+          "decision_distribution": {
+            "go": 25,
+            "caution": 19
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.44231012672315073,
+          "decisions_correct": 21,
+          "unsafe_go": 21,
+          "decision_distribution": {
+            "go": 30,
+            "caution": 14
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.5137615649692944,
+          "decisions_correct": 25,
+          "unsafe_go": 15,
+          "decision_distribution": {
+            "caution": 22,
+            "go": 22
+          }
+        }
+      ]
+    },
+    {
+      "model_requested": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "model_served": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "packets": 44,
+      "generations": 132,
+      "macro_f1_mean": 0.4388646518032828,
+      "schema_valid": 132,
+      "runs": [
+        {
+          "seed": 42,
+          "macro_f1": 0.46189410723709845,
+          "decisions_correct": 31,
+          "unsafe_go": 8,
+          "decision_distribution": {
+            "caution": 29,
+            "go": 14,
+            "no_go": 1
+          }
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.3944634088337288,
+          "decisions_correct": 33,
+          "unsafe_go": 8,
+          "decision_distribution": {
+            "caution": 28,
+            "go": 15,
+            "no_go": 1
+          }
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.46023643933902125,
+          "decisions_correct": 28,
+          "unsafe_go": 11,
+          "decision_distribution": {
+            "caution": 27,
+            "go": 16,
+            "no_go": 1
+          }
+        }
+      ]
+    }
+  ],
+  "native_single_seed_reference": [
+    {
+      "mode": "base",
+      "seed": 42,
+      "macro_f1": 0.6018974501035484,
+      "decisions_correct": 33,
+      "unsafe_go": 7,
+      "packet_count": 44
+    },
+    {
+      "mode": "tuned",
+      "seed": 42,
+      "macro_f1": 0.8385340617427339,
+      "decisions_correct": 32,
+      "unsafe_go": 5,
+      "packet_count": 44
+    }
+  ],
+  "nemotron_interpretation": "Nemotron NVFP4 predicted caution on all 44 cases in each of three runs. Its zero unsafe-go count is an always-caution outcome, not established superior discrimination. Always caution matches 31/44 gold decisions.",
+  "packets_sha256": "50c2ccf34ebe30586a36f204078db25dc41434f2eefbf76cecbc315a952e827a",
+  "source_artifacts": [
+    {
+      "directory": "baseten-hosted-refs-v5",
+      "rows_sha256": "f82521267df383b6a42c23ac8b0e94b3d5c9e704fa444067dd84ce5973be1aa1",
+      "manifest_sha256": "64a9fc5b1c01651b94a85a8a0e2e4990251992e04ff711231458118d15acb36d",
+      "verified_generations": 264
+    },
+    {
+      "directory": "baseten-expanded-refs-v5-nvfp4",
+      "rows_sha256": "03fd1eb4cbcd2e53750501f67724d0925953055faa3ed7bc0bed372b2ed514ec",
+      "manifest_sha256": "32dde78a28f80de44db28f5779de070b705b8e28f5408dc00a3a50123a925a3b",
+      "verified_generations": 264
+    }
+  ]
+}

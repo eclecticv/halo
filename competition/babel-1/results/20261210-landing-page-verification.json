@@ -1,0 +1,69 @@
+{
+  "schema": "babel.landing-page-verification/1",
+  "verified_at": "2026-12-10T21:16:17.594310+00:00",
+  "project_url": "https://lovable.dev/projects/e3d3cbdf-7f30-4e83-83b5-3d4869ecaa89",
+  "state": "Updated editable Lovable project preview; NOT published to public landing-page domain.",
+  "source_export_sha256": "3fdecf3ea2a40341d90efd640008944d22341b3a039e10667573484af0d5e70c",
+  "impeccable": {
+    "version": "4.8.0",
+    "method": "Native context loader on actual exported route; full bolder/craft-floor/polish playbooks supplied privately to Lovable; native detector on final changed UI source.",
+    "final_detector_findings": []
+  },
+  "tests": {
+    "command": "bun run test",
+    "passed": 17,
+    "test_files": 5
+  },
+  "build": {
+    "command": "bun run build",
+    "exit_code": 0,
+    "nonblocking_warnings": [
+      "Node punycode deprecation",
+      "Redundant vite-tsconfig-paths plugin",
+      "Nitro inlineDynamicImports/codeSplitting notice"
+    ]
+  },
+  "preserved": {
+    "original_core_library_files_byte_identical": 11,
+    "team_fields_unchanged": 9,
+    "dependency_manifest_and_lockfile_unchanged": true,
+    "benchmark_summary_exactly_matches_verified_results": true
+  },
+  "browser_checks": {
+    "widths_without_horizontal_overflow": [
+      1440,
+      768,
+      390,
+      360
+    ],
+    "phone_graph_site_and_bundle_font_px": {
+      "360": 14,
+      "390": 15.3125
+    },
+    "pi7_keyboard_disclosure": "Expanded and actual cited excerpt read back",
+    "raw_json_keyboard_disclosure": "Opened and parsed caution decision",
+    "graph_keyboard_selection": "cbs12.com selected and source-traced relationship text read back",
+    "json_download": "Native browser download completed; JSON equals exact local benchmark report",
+    "duplicate_element_ids": []
+  },
+  "benchmark_update": {
+    "hosted_generations": 528,
+    "hosted_models": 4,
+    "independent_development_cases": 44,
+    "native_vs_hosted_conditions_separated": true
+  },
+  "visual_checks": [
+    "Desktop hero",
+    "Desktop results",
+    "390px hero/results",
+    "360px dedicated graph layout"
+  ],
+  "screenshots": [
+    "babel-final-desktop.png",
+    "babel-results-1440.png",
+    "babel-after-390.png",
+    "babel-results-390.png",
+    "babel-final-graph-360.png"
+  ],
+  "standalone_preview_note": "The preview-- domain served an older version; verified actual current project preview instead. No publication was done to work around that cache/version mismatch."
+}

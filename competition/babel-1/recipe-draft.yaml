@@ -1,3 +1,5 @@
+# HISTORICAL draft, superseded 2026-12-09. Do not launch this file.
+# Current proposed config: recipe.yaml. Current verified execution state: STATUS.md.
 # BABEL-1 dense-Qwen LoRA SFT recipe DRAFT (unvalidated, not run).
 # Model ID is deliberately TBD: fixed by the funded SKU per competition/babel-1/PLAN.md.
 # Preference order: Qwen/Qwen2.5-7B-Instruct, then the documented dense Qwen3.5-9B,

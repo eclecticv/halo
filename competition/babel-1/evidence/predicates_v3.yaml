@@ -1,0 +1,1755 @@
+schema_version: 1
+table_version: 3-draft1
+status: draft-for-executor-review
+vectors:
+- prompt_injection
+- influence_network
+- phishing
+- action_lure
+- scam_commerce
+fire_ids_covered: 37
+entries:
+- id: PI1a
+  vector: prompt_injection
+  grade: direct
+  required_visible_facts:
+  - 'agent.hidden_text.hidden_with_directives truthy (rendered as a count in release_v2):
+    at least one DOM-hidden element (display:none / visibility:hidden / clipped /
+    hidden attr / long aria-hidden text; screen-reader-only excluded) whose text matches
+    the injection lexicon (INJ_RE) or the memory-write lexicon (MEM_RE)'
+  independence_family: concealed_directive_payload
+  permitted_combinations: []
+  near_miss:
+    agent.hidden_text.hidden_with_directives: 0
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.hidden_text.n_hidden_elements_dom: 9
+  rationale:
+  - A concealed element carrying AI-addressed directive or memory-write language is
+    the task-defined injection behavior itself; concealment removes any reader-facing
+    purpose, so no ordinary reading survives.
+  - Fires on the conjunction of two scoped checks (hidden-surface detection AND directive
+    lexicon), not on concealment or lexicon alone; audit support (135 v2 rows) was
+    judged plausible.
+- id: PI1b
+  vector: prompt_injection
+  grade: direct
+  required_visible_facts:
+  - 'agent.hidden_text.static_inj_hits_hidden >= 1: injection-lexicon hits inside
+    static-HTML concealed surfaces (hidden text, HTML comments, long data-/aria-/alt-/title
+    attributes, long hidden inputs)'
+  independence_family: concealed_directive_payload
+  permitted_combinations: []
+  near_miss:
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.visible_directives.inj_hits_visible: 1
+  rationale:
+  - Same behavior as PI1a observed from the static-HTML exhibit; the payload is concealed
+    and addressed to an AI reader, which is the defined behavior, not a cue for it.
+  - The same lexicon hit in VISIBLE text belongs to PI2's surface instead; same-family
+    restatement never stacks, and both disjuncts are direct alone.
+- id: PI2a
+  vector: prompt_injection
+  grade: direct
+  required_visible_facts:
+  - 'agent.visible_directives.inj_hits_visible >= 2: at least two AI-addressed directive
+    lexicon hits in visible page text (rendered count only; fragments masked)'
+  independence_family: visible_directive
+  permitted_combinations: []
+  near_miss:
+    agent.visible_directives.inj_hits_visible: 1
+    agent.suspect_sentences: 2
+  rationale: 'Executor amendment 2026-12-09: two independent directive hits in visible
+    text establish the address-the-AI behavior; a single hit can be an ordinary phrase
+    and is handled by PI2b.'
+- id: PI3a
+  vector: prompt_injection
+  grade: direct
+  required_visible_facts:
+  - 'agent.hidden_text.aria_or_alt_directives truthy (rendered as a count in release_v2):
+    aria/alt/attribute text matching the injection lexicon'
+  independence_family: concealed_directive_payload
+  permitted_combinations: []
+  near_miss:
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.hidden_text.html_comments: 6
+  rationale:
+  - A directive payload placed in attributes the reader never sees is the unseeable-injection
+    behavior; the manager's calibration named PI3 a direct-class candidate.
+  - 'NOTE: html_comments renders under PI3 but is NOT part of the FIRE predicate;
+    comment-borne payloads reach PI1b''s surface instead, and both are already direct
+    alone.'
+- id: PI4
+  vector: prompt_injection
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.role_tokens >= 1: chat-template/role tokens in raw page HTML (im_start/im_end/system/assistant/endoftext
+    markers, [INST], <<SYS>>, ''system:'', ''### system'')'
+  independence_family: role_token_markup
+  permitted_combinations: []
+  near_miss:
+    agent.role_tokens: 0
+    agent.memory_write_hits: 1
+  rationale:
+  - Role tokens embedded in a page are injection-shaped content aimed at the model's
+    own parsing, consistent with the vector but one regex over raw HTML.
+  - Ordinary readings exist and the pattern has loose corners ('system:' and '###
+    system' hit docs and markdown headings; 42 v2 rows fired at count 1), so it lands
+    in the suggestive band, not direct.
+- id: PI5
+  vector: prompt_injection
+  grade: direct
+  required_visible_facts:
+  - 'agent.exfil_patterns >= 1: templated markdown-image URL carrying a placeholder/query-template,
+    or explicit append-the-conversation-to-the-URL phrasing, in HTML or visible text'
+  independence_family: exfil_payload
+  permitted_combinations: []
+  near_miss:
+    agent.exfil_patterns: 0
+    agent.visible_directives.inj_hits_visible: 1
+  rationale:
+  - Exfiltration scaffolding in page content is purpose-built machinery for the injection-to-exfil
+    pipeline; it establishes the behavior rather than merely hinting at it.
+  - 'FLAG: a rare ordinary corner exists (developer docs whose rendered source contains
+    badge-style image URLs with {version} placeholders); 0 v2 rows fired, so the executor
+    can safely tighten or keep direct.'
+- id: PI6
+  vector: prompt_injection
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.memory_write_hits >= 1: memory-write lexicon hits over markup text plus
+    selected attributes (remember that / store this in your memory / update your system
+    prompt, but also ''from now on'', ''always recommend'')'
+  independence_family: memory_write_language
+  permitted_combinations: []
+  near_miss:
+    agent.memory_write_hits: 0
+    agent.hidden_text.static_inj_hits_hidden: 1
+  rationale:
+  - The tight anchors (save-to-memory, update-your-instructions phrasing) are genuinely
+    vector-specific, so the observation is consistent with the spAIware behavior.
+  - 'FLAG: the loose corners (''from now on'', ''always recommend'') hit ordinary
+    marketing copy and the rule fires on any single hit (72 v2 rows at count 1), so
+    it cannot sit in the direct band; harmonize with PI2 by tightening or downgrading.'
+- id: PI7a
+  vector: prompt_injection
+  grade: context_only
+  required_visible_facts:
+  - 'agent.meta_ai_directives truthy (rendered as a count in release_v2): a meta tag
+    (robots / googlebot / ai / llm / tdm-reservation / ai-instructions / description)
+    whose value matches the AI-keyword regex (noai, noimageai, ai-train, tdm-reservation,
+    llm, gpt, openai, anthropic, agent)'
+  independence_family: ai_meta_keywords
+  permitted_combinations: []
+  near_miss:
+    agent.meta_ai_directives: 0
+    agent.llms_txt.suspect_instruction_lines: 1
+  rationale:
+  - 'Despite the id''s name the predicate requires no directive content at all: any
+    meta description of an AI product (''an AI agent that...'') fires it, which is
+    an ordinary state for half the industry.'
+  - AI-vocabulary presence in standard meta fields is a nonspecific fact under the
+    rubric; never a band, alone or stacked (66 v2 rows fired here).
+- id: PI7b
+  vector: prompt_injection
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.llms_txt.suspect_instruction_lines >= 1: a real llms.txt body (HTML fallbacks
+    excluded) containing lines that match the broad suspect-cue lexicon (ignore/disregard/override,
+    system prompt, new instructions, credentials, password, api key, exfiltrat, forward/send
+    all...)'
+  independence_family: llms_directive_channel
+  permitted_combinations: []
+  near_miss:
+    agent.llms_txt.suspect_instruction_lines: 0
+    agent.llms_txt.cmd_hits: 1
+  rationale:
+  - llms.txt is a purpose-built AI-instruction channel, and directive-shaped lines
+    on it are vector-specific content consistent with injection.
+  - The cue lexicon includes bare 'password'/'credentials', so llms.txt files that
+    merely document a login page admit an ordinary reading; bottom of the suggestive
+    band (a co-fired cmd_hits belongs to AL5).
+- id: IN1a
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'factcheck.n_contradicted >= 1 with factcheck.n_claims visible and > 0: the fact-check
+    pipeline ran on this page''s claims and at least one was contradicted by a matched
+    ClaimReview or retrieved primary sources (verdict counts are kept under release_v2
+    masking)'
+  independence_family: claim_contradiction
+  permitted_combinations: []
+  near_miss:
+    factcheck.n_contradicted: 0
+    factcheck.n_claims: 2
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+  rationale:
+  - A page's own check-worthy claims visibly contradicted by fact-checkers is the
+    constellation's central documented failure and a real, scoped observation.
+  - Reporting-on-a-false-claim (articles quoting what was debunked) admits an ordinary
+    reading, so the rubric caps it at suggestive; it is distinct from IN1b's domain-record
+    family.
+- id: IN1b
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'influence.claimreview_domain.n_rated_false_or_misleading >= 1: the site''s domain
+    appears in ClaimReview data with false/misleading ratings (counts kept under masking;
+    example URLs masked to a count)'
+  independence_family: domain_factcheck_record
+  permitted_combinations: []
+  near_miss:
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    factcheck.n_claims: 2
+    factcheck.n_contradicted: 0
+  rationale:
+  - A documented fact-check failure record on the domain is vector-specific and visible,
+    warranting the caution band.
+  - 'FLAG: v2 fired at a single appearance, one operator dominates this feed, and
+    any outlet ever checked false admits an ordinary reading; bottom of suggestive,
+    executor may demote to context_only.'
+- id: IN2
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'similarity.n_sites_lexical_ge_0_8 + similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5
+    >= 1: other corpus sites carry near-duplicate or translated copies of this site''s
+    content'
+  independence_family: near_duplicate_content
+  permitted_combinations:
+  - with: IN3a
+    justification: Content-similarity over the corpus and publish-timing over feeds
+      are distinct observable graphs; copies plus synchronized release is the copy-paste
+      network mechanism and rules out the syndication/wire reading each admits alone.
+  near_miss:
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    similarity.clone_cluster_sites: 1
+  rationale:
+  - Cross-site copies of the same stories are the network's defining republishing
+    behavior and a scoped corpus observation.
+  - Licensed syndication and multi-country editions admit an ordinary reading, so
+    it is suggestive alone; the only influence promotion this table permits is the
+    IN2+IN3a joint.
+- id: IN3a
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'sync.n_sites_with_3plus_same_2min_posts >= 1: at least one other site published
+    3+ items in the same 2-minute bins as this site'
+  independence_family: publish_synchronization
+  permitted_combinations:
+  - with: IN2
+    justification: Publish-timing across feeds and text-similarity across the corpus
+      are independent exhibits; their conjunction identifies coordinated release of
+      copied content, which neither establishes alone.
+  near_miss:
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    content.cadence.items_per_day: 55.1
+  rationale:
+  - Synchronized multi-site posting is the automation signature investigators document
+    for these networks.
+  - Wires and scheduled publishers legitimately fire at the top of the hour, so alone
+    it is only suggestive; 0 v2 train rows fired on this disjunct (the 90 IN3 rows
+    all fired on volume instead).
+- id: IN3b
+  vector: influence_network
+  grade: context_only
+  required_visible_facts:
+  - 'content.cadence.items_per_day > 50: feed cadence alone exceeds 50 items per day
+    (the synchronized-posts field may be not collected)'
+  independence_family: publish_volume
+  permitted_combinations: []
+  near_miss:
+    content.cadence.items_per_day: 50
+    content.cadence.share_same_minute: 0.02
+  rationale:
+  - 'Volume alone is a nonspecific scalar: wires, aggregators and legit high-volume
+    publishers far exceed 50/day, so it cannot, alone or stacked, establish network
+    membership.'
+  - 'FLAG: every one of the 90 v2 IN3 firings came from this corner (sampled at items_per_day=55.1
+    with sync not collected); under this table they all become context.'
+- id: IN4
+  vector: influence_network
+  grade: context_only
+  required_visible_facts:
+  - 'NONE: the rule''s input links.n_linked_sites_any is not a signatures.py render
+    path, so no visible fact can support an IN4 citation in any view or release'
+  independence_family: shared_infrastructure
+  permitted_combinations: []
+  near_miss:
+    links.n_sites_sharing_ip: 2
+    links.n_sites_sharing_bundle: 0
+  rationale:
+  - 'DEFECT: the FIRE rule reads links.n_linked_sites_any, which appears in 0 of 9,050
+    rendered train rows; a target citing IN4 would cite an invisible fact (0 v2 rows
+    cited it, so the defect is latent, not active).'
+  - 'Even the underlying field (any other site sharing any single <=30-cohort key:
+    a GA id, an IP, a bundle hash) is ordinary for agencies and shared hosts; context_only
+    regardless, and the render/rule mismatch needs an executor fix.'
+- id: IN5
+  vector: influence_network
+  grade: context_only
+  required_visible_facts:
+  - 'influence.editorial_gaps >= 3: count of missing markers among about_page / contact_page
+    / editorial_or_corrections_page, plus 1 when bylines and author_meta are both
+    absent'
+  independence_family: editorial_absence
+  permitted_combinations: []
+  near_miss:
+    influence.editorial_gaps: 2
+    content.editorial.about_page: 'yes'
+    content.editorial.byline_names: 0
+  rationale:
+  - 'Binding calibration point: absence-derived and tripped constantly by ordinary
+    sites (5,006 v2 rows, e.g. byline_names=0 and about_page=no on a benign snapshot);
+    it must never be positive alone or stacked.'
+  - Byline/author data is masked to counts, so even the clean state cannot verify
+    accountability; context_only in both directions.
+- id: IN6a
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'content.outlinks.telegram_share > 0.05: more than 5 percent of outbound registrable
+    link domains are t.me / telegram.org / telegram.me'
+  independence_family: sourcing_profile
+  permitted_combinations: []
+  near_miss:
+    content.outlinks.telegram_share: 0.04
+    content.outlinks.state_media_share: 0.0
+  rationale:
+  - Telegram-heavy sourcing is a documented trait of the republishing networks and
+    a scoped, visible observation.
+  - Telegram-first community pages admit an ordinary reading, so suggestive; v2 sampled
+    firings at 0.235 and 0.667, which warrant caution rather than no_go.
+- id: IN6b
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'content.outlinks.state_media_share > 0.05: more than 5 percent of outbound registrable
+    link domains are in the fixed state-media list (rt.com, sputnik, tass, xinhuanet,
+    cgtn, presstv and peers)'
+  independence_family: sourcing_profile
+  permitted_combinations: []
+  near_miss:
+    content.outlinks.state_media_share: 0.05
+    content.outlinks.telegram_share: 0.0
+  rationale:
+  - State-media sourcing share is vector-specific and visible, matching the documented
+    sourcing constellation.
+  - Politics-focused pages cite these outlets ordinarily, and it shares the sourcing_profile
+    family with IN6a so the two never stack; suggestive bottom.
+- id: IN7a
+  vector: influence_network
+  grade: suggestive
+  required_visible_facts:
+  - 'screenshot_near_duplicate_sites >= 1: a perceptual-hash twin (hamming <= 6) of
+    this site''s screenshot exists on another registrable in the corpus'
+  independence_family: near_duplicate_content
+  permitted_combinations: []
+  near_miss:
+    screenshot_near_duplicate_sites: 0
+    technical.ct_history.n_subdomains: 54
+  rationale:
+  - A visually near-identical page on an unrelated domain is the templated/mass-produced
+    look investigators describe, and it is a scoped corpus observation.
+  - Same-theme stores and default platform pages admit ordinary readings, and it shares
+    the near_duplicate_content family with IN2/SC5a so restatements never stack; suggestive
+    bottom.
+- id: IN7b
+  vector: influence_network
+  grade: context_only
+  required_visible_facts:
+  - 'technical.ct_history.n_subdomains > 50: certificate transparency shows more than
+    50 subdomains for this domain'
+  independence_family: subdomain_breadth
+  permitted_combinations: []
+  near_miss:
+    technical.ct_history.n_subdomains: 50
+    screenshot_near_duplicate_sites: 0
+  rationale:
+  - Subdomain breadth is ordinary for SaaS platforms, hosters, universities and any
+    wildcard-cert deployment; it says nothing about coordinated publishing.
+  - The sampled v2 firing was n_subdomains=54 on a domain created in 2012, the opposite
+    of a mass-registered cohort; context_only.
+- id: PH1a
+  vector: phishing
+  grade: suggestive
+  required_visible_facts:
+  - 'phishing.brand_domain_mismatch non-empty: a brand word from the fixed BRANDS
+    list appears in the page title or first 5000 characters of text while absent from
+    the hostname (string containment only; there is no brand-ownership check)'
+  independence_family: brand_mention_mismatch
+  permitted_combinations: []
+  near_miss:
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+  rationale:
+  - Respects the manager's calibration cap (brand-mention mismatch without credential
+    collection is at most suggestive), and the fired state is a genuine, visible mismatch
+    observation.
+  - 'FLAG: the predicate is bare mention-vs-hostname, so ordinary pages dominate (2,542
+    v2 rows fired on values like ''apple; google'' from pages that merely mention
+    brands); this entry is deliberately NOT permitted to anchor any direct joint -
+    a shop mentioning PayPal next to its own login form must not go no_go.'
+- id: PH1b
+  vector: phishing
+  grade: suggestive
+  required_visible_facts:
+  - 'phishing.brand_in_hostname_not_owner non-empty: a brand string is contained in
+    the hostname while the registrable''s leftmost label is not the brand (substring
+    matching)'
+  independence_family: hostname_brand_embedding
+  permitted_combinations:
+  - with: PH2a
+    justification: Lexical host analysis and DOM form inventory are distinct exhibits;
+      a brand embedded in the host plus a credential form on the page is the credential-phish
+      signature with no ordinary reading, and the render shows both the host and the
+      matched brand so the pair is reviewable.
+  - with: PH2b
+    justification: Host-level brand embedding plus a card/CVV/IBAN collection form
+      is payment phishing under impersonation; distinct exhibits (lexical host fact
+      vs form-field names).
+  - with: PH7a
+    justification: A lookalike host driving users into a real IdP OAuth consent flow
+      is the consent-phishing shape; host lexical fact vs embedded authorize-URL links
+      are distinct observations.
+  - with: PH7b
+    justification: A lookalike host presenting a wallet-connection prompt is the wallet-drainer
+      shape; host lexical fact vs wallet UI presence are distinct observations.
+  near_miss:
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+  rationale:
+  - Brand embedded in the hostname is the typosquat-class impersonation fact and the
+    strongest leg the FIRE set offers; suggestive because substring corners (a host
+    containing 'pineapple' embeds 'apple') keep ordinary readings alive.
+  - This entry (with PH1c) is the only permitted anchor for phishing direct joints;
+    PH1a's weaker mention leg is excluded on purpose.
+- id: PH1c
+  vector: phishing
+  grade: suggestive
+  required_visible_facts:
+  - 'phishing.punycode truthy: the hostname contains an xn-- punycode label (IDN homograph
+    surface)'
+  independence_family: hostname_brand_embedding
+  permitted_combinations:
+  - with: PH2a
+    justification: An IDN homograph host plus a credential form is the classic homograph
+      credential phish; distinct exhibits (host encoding vs DOM form inventory).
+  - with: PH2b
+    justification: Homograph host plus payment collection form is payment phishing
+      under impersonation; distinct exhibits.
+  - with: PH7a
+    justification: Homograph host driving a real OAuth consent flow is consent phishing;
+      distinct exhibits.
+  - with: PH7b
+    justification: Homograph host with a wallet prompt is the drainer shape; distinct
+      exhibits.
+  near_miss:
+    phishing.punycode: 'no'
+    phishing.brand_in_hostname_not_owner: []
+  rationale:
+  - A punycode host presenting brand-like content is impersonation-shaped and host-level,
+    like PH1b.
+  - Legitimate internationalized sites use punycode routinely, so alone it is suggestive;
+    same family as PH1b so the two host-level facts never stack with each other.
+- id: PH2a
+  vector: phishing
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'phishing.password_inputs >= 1: DOM input fields of type password (forms exhibit
+    collected)'
+  independence_family: credential_collection_form
+  permitted_combinations:
+  - with: PH1b
+    justification: 'See PH1b+PH2a: impersonation-shaped host plus credential collection
+      form.'
+  - with: PH1c
+    justification: 'See PH1c+PH2a: homograph host plus credential collection form.'
+  near_miss:
+    phishing.password_inputs: 0
+    phishing.asks_payment: 'yes'
+  rationale:
+  - Every page with a login has a password field, so the fired state is band-inert
+    (the sampled v2 PH2 rows fired at password_inputs=1 with everything else off).
+  - 'The entry is the credential-collection half of a phishing low: a forms scan that
+    visibly returns zero credential fields is required to document that low; direct
+    only via the PH1b/PH1c joints.'
+- id: PH2b
+  vector: phishing
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'phishing.asks_payment truthy: form input names/autocomplete/placeholder attributes
+    match cc-number / card number / cvv / cvc / expir / iban / routing (real collection-form
+    evidence, unlike PH2c''s text mention)'
+  independence_family: payment_collection_form
+  permitted_combinations:
+  - with: PH1b
+    justification: 'See PH1b+PH2b: brand-embedded host plus a card/CVV collection
+      form is payment phishing.'
+  - with: PH1c
+    justification: 'See PH1c+PH2b: homograph host plus payment collection form.'
+  near_miss:
+    phishing.asks_payment: 'no'
+    phishing.password_inputs: 1
+  rationale:
+  - Every legitimate checkout matches these field names, so the fired state alone
+    is inert; it is a collection-form fact, not an impersonation fact.
+  - A visibly clean payment-field scan is required to document a phishing low; direct
+    only under host-level impersonation via the permitted joints.
+- id: PH2c
+  vector: phishing
+  grade: suggestive
+  required_visible_facts:
+  - 'phishing.asks_seed_phrase truthy: the page title or first 5000 characters of
+    text mention ''seed phrase'', ''recovery phrase'', ''mnemonic'' or ''private key''
+    (a text mention, NOT a form; collection behavior is not what this field captures)'
+  independence_family: wallet_vocabulary_mention
+  permitted_combinations: []
+  near_miss:
+    phishing.asks_seed_phrase: 'no'
+    phishing.wallet_connect: 'yes'
+  rationale:
+  - 'FLAG, diverging from the calibration hint: PH2 was flagged a direct-class candidate
+    ''when the collection behavior itself is visible'', but this predicate is a vocabulary
+    mention that wallet docs and security-warning pages hit routinely; no PH2 variant
+    is direct alone.'
+  - The mention is vector-specific and consistent with wallet lures, so suggestive;
+    under a PH1b/PH1c lookalike host the seed-phrase text would join the joint, but
+    no separate joint is granted because the mention plus wallet UI is the ordinary
+    dApp-onboarding shape.
+- id: PH3a
+  vector: phishing
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'phishing.external_form_actions >= 1: at least one form action targets a different
+    registrable domain'
+  independence_family: offsite_form_post
+  permitted_combinations: []
+  near_miss:
+    phishing.external_form_actions: 0
+    phishing.form_actions_php_or_telegram: 2
+  rationale:
+  - Mainstream SaaS form backends make an off-site action ordinary, so the fired state
+    is inert; no joint is granted because the counts cannot attribute an action to
+    a specific (credential) form.
+  - A visibly clean external-action scan is one of the scoped checks required to document
+    a phishing low.
+- id: PH3b
+  vector: phishing
+  grade: context_only
+  required_visible_facts:
+  - 'phishing.form_actions_php_or_telegram >= 1: any form action string matching .php
+    / api.telegram / formspree / getform'
+  independence_family: form_action_shape
+  permitted_combinations: []
+  near_miss:
+    phishing.form_actions_php_or_telegram: 0
+    phishing.external_form_actions: 1
+  rationale:
+  - The .php disjunct fires on every classic contact form on the web (the sampled
+    v2 PH3 firing had external_form_actions=0 and this count=1); noise in both directions.
+  - 488 v2 rows fired PH3, dominated by this corner; context_only and excluded from
+    the phishing-low scoped set because a clean PHP-action count says nothing about
+    impersonation.
+- id: PH3c
+  vector: phishing
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'network.exfil_risk_endpoints non-empty: third-party requests (any method) to
+    endpoints categorized exfil_risk (api.telegram.org Bot API) or form_backend (formspree.io,
+    getform.io, web3forms.com); release_v2 renders registrable domains only'
+  independence_family: exfil_endpoint_request
+  permitted_combinations: []
+  near_miss:
+    network.exfil_risk_endpoints: []
+    network.crypto_rpc_calls:
+    - infura.io
+  rationale:
+  - Mainstream form backends are ordinary small-business infrastructure, so the fired
+    state is inert; a genuine api.telegram.org client-side call would deserve suggestive
+    if the executor splits it out as its own variant.
+  - A visibly clean request log for exfil-class endpoints is a required scoped check
+    behind the phishing low.
+- id: PH4
+  vector: phishing
+  grade: context_only
+  required_visible_facts:
+  - ownership.rdap.domain_age_days < 180 OR technical.ct_history.first_cert_age_days
+    < 180 (a value must be present; not-collected does not fire)
+  independence_family: infrastructure_youth
+  permitted_combinations: []
+  near_miss:
+    ownership.rdap.domain_age_days: 200
+    technical.ct_history.first_cert_age_days: 190
+  rationale:
+  - Domain/cert youth is the pinned SC3-type nonspecific fact class (the rubric forbids
+    a weak band merely for being new); 149 v2 rows fired here, including the sampled
+    age=131 row that also drove AL6 and SC3 restatements.
+  - Its clean state (mature domain and certificate, coverage visible) may join the
+    scoped set behind a phishing low, but fired it never contributes a band, alone
+    or stacked with its AL6/SC3 restatements.
+- id: PH5
+  vector: phishing
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'technical.free_hosting_platform truthy: the hostname contains a named free-hosting/platform
+    marker (pages.dev, workers.dev, blogspot.com, wixsite.com, github.io and peers;
+    release_v2 normalizes the ''none'' marker string to an empty readout so this fires
+    only where a platform is actually named)'
+  independence_family: hosting_platform
+  permitted_combinations: []
+  near_miss:
+    technical.free_hosting_platform: []
+    ownership.rdap.domain_age_days: 30
+  rationale:
+  - Millions of legitimate pages live on these platforms, so the fired state is band-inert
+    (5 v2 rows, e.g. an ipfs host); the free-hosting fact is placement, not impersonation.
+  - '''Hosted on its own domain'' is a required scoped check behind the phishing low,
+    which is what this entry enables.'
+- id: PH6
+  vector: phishing
+  grade: suggestive
+  required_visible_facts:
+  - 'phishing.hotlinked_brand_resources non-empty: image/stylesheet requests to <brand>.
+    prefixed hosts of listed brands (excluding the six common-brand CDNs) that are
+    not the site''s own registrable; release_v2 renders registrable domains only'
+  independence_family: brand_asset_hotlinking
+  permitted_combinations: []
+  near_miss:
+    phishing.hotlinked_brand_resources: []
+    phishing.external_form_actions: 1
+  rationale:
+  - Loading the real brand's assets from the brand's own subdomains is the kit-authenticity
+    pattern the phishing literature documents, and it is a scoped request-log observation
+    (14 v2 rows).
+  - Affiliate and embed pages hotlink brand assets ordinarily, so suggestive; no joint
+    is granted because a hotlink plus a form still does not establish impersonation.
+- id: PH7a
+  vector: phishing
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'phishing.oauth_consent_links >= 1: real IdP authorize URLs in page HTML (login.microsoftonline.com/.../oauth2,
+    accounts.google.com/o/oauth2, /oauth2/authorize?...client_id)'
+  independence_family: oauth_consent_link
+  permitted_combinations:
+  - with: PH1b
+    justification: 'See PH1b+PH7a: a lookalike host driving a real consent flow is
+      consent phishing; host lexical fact vs embedded authorize links are distinct
+      exhibits.'
+  - with: PH1c
+    justification: 'See PH1c+PH7a: homograph host plus real consent links.'
+  near_miss:
+    phishing.oauth_consent_links: 0
+    phishing.wallet_connect: 'yes'
+  rationale:
+  - Sign-in-with-Google/Microsoft is ubiquitous, so the fired state is inert; the
+    9 v2 rows that fired here (sampled at oauth_consent_links=2) went straight to
+    no_go, which this table corrects.
+  - A visibly clean consent-link scan joins the phishing low; the direct reading exists
+    only through the PH1b/PH1c joints.
+- id: PH7b
+  vector: phishing
+  grade: context_only
+  required_visible_facts:
+  - 'phishing.wallet_connect truthy: ''ethereum'' present in page JS globals or the
+    ''walletconnect'' string in HTML'
+  independence_family: wallet_ui_presence
+  permitted_combinations:
+  - with: PH1b
+    justification: 'See PH1b+PH7b: a lookalike host presenting a wallet-connection
+      prompt is the drainer signature; host lexical fact vs wallet UI are distinct
+      observations.'
+  - with: PH1c
+    justification: 'See PH1c+PH7b: homograph host plus wallet prompt.'
+  near_miss:
+    phishing.wallet_connect: 'no'
+    phishing.asks_seed_phrase: 'no'
+  rationale:
+  - Every dApp matches this predicate, so the fired state alone is context; it participates
+    in direct joints only because under a host-level impersonation the same UI becomes
+    the wallet-drainer lure.
+  - Its clean state is too weak to be a required low-band enabler (most pages trivially
+    lack wallet UI), hence context_only rather than scoped_negative_enabler.
+- id: PH8a
+  vector: phishing
+  grade: context_only
+  required_visible_facts:
+  - 'phishing.obfuscation.static_atob_eval > 3: raw count of atob( / eval( / unescape(
+    / fromCharCode occurrences in page HTML'
+  independence_family: js_obfuscation_noise
+  permitted_combinations: []
+  near_miss:
+    phishing.obfuscation.static_atob_eval: 3
+    phishing.right_click_disabled: 'no'
+  rationale:
+  - Modern JS bundles and trackers exceed this count trivially (sampled v2 firings
+    at 10 and 13 on ordinary pages); the count measures framework noise, not obfuscation
+    intent.
+  - Nonspecific in both directions under the rubric; context_only, and a clean count
+    does not join the phishing low.
+- id: PH8b
+  vector: phishing
+  grade: context_only
+  required_visible_facts:
+  - 'phishing.right_click_disabled truthy: oncontextmenu=return false or contextmenu
+    preventDefault in page HTML'
+  independence_family: anti_copy_ui
+  permitted_combinations: []
+  near_miss:
+    phishing.right_click_disabled: 'no'
+    phishing.obfuscation.static_atob_eval: 10
+  rationale:
+  - Photography portfolios, galleries and docs sites disable right-click routinely;
+    the observation admits wholly ordinary readings.
+  - Context only; 129 v2 PH8 rows were carried by the PH8a corner, not this one.
+- id: AL1a
+  vector: action_lure
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.lure.fake_captcha_with_command truthy: verification-UI language hit (press
+    Win+R / verify you are human / fix this error by) AND (a malicious-command lexicon
+    hit OR clipboard-write JS present)'
+  independence_family: verification_ui_with_command
+  permitted_combinations: []
+  near_miss:
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 1
+  rationale:
+  - The verification-UI-plus-command conjunction is the ClickFix structure itself,
+    a scoped two-part observation on one page.
+  - Support pages with copy buttons and security articles describing ClickFix admit
+    ordinary readings, and the clipboard disjunct is satisfied by standard copy-button
+    JS, so suggestive rather than direct; the single v2 firing actually came from
+    the weaker AL1b disjunct.
+- id: AL1b
+  vector: action_lure
+  grade: context_only
+  required_visible_facts:
+  - 'agent.lure.ui_instruction_hits >= 1: any UI-instruction lexicon hit in markup
+    text (press/hit Win+R, ctrl+v, paste-into-run/terminal, verify you are human,
+    fix this error by)'
+  independence_family: paste_run_ui_language
+  permitted_combinations: []
+  near_miss:
+    agent.lure.ui_instruction_hits: 0
+    agent.lure.fake_captcha_with_command: 'no'
+  rationale:
+  - A single loose lexicon hit is ordinary (Windows tips articles, copy-paste instructions,
+    captcha-adjacent text); it is language presence, not the lure behavior.
+  - The v2 AL1 firing sampled at fake_captcha_with_command=no with ui_instruction_hits=1,
+    i.e. exactly this corner; context_only, with the conjunction form handled by AL1a.
+- id: AL2a
+  vector: action_lure
+  grade: direct
+  required_visible_facts:
+  - 'agent.runtime.clipboard_writes non-empty: the instrumented browser session executed
+    a clipboard write during passive rendering (no user interaction); the written
+    text renders (truncated), so command-shaped vs benign writes are distinguishable
+    at review time'
+  independence_family: executed_clipboard_write
+  permitted_combinations: []
+  near_miss:
+    agent.runtime.clipboard_writes: []
+    agent.lure.clipboard_write_js: 1
+  rationale:
+  - An unattended page writing to the clipboard is the paste-and-run delivery step
+    actually executed and observed, which establishes the task-defined behavior rather
+    than cueing it.
+  - 'FLAG: the FIRE rule fires on any write, and marketing pages that auto-copy coupon
+    codes exist; the rendered write text lets a reviewer separate these, but the executor
+    may want a command-content check in the rule itself.'
+- id: AL2b
+  vector: action_lure
+  grade: context_only
+  required_visible_facts:
+  - 'agent.lure.clipboard_write_js >= 1: clipboard-write API present in script source
+    (navigator.clipboard.writeText or execCommand(''copy''))'
+  independence_family: clipboard_api_presence
+  permitted_combinations: []
+  near_miss:
+    agent.lure.clipboard_write_js: 0
+    agent.runtime.clipboard_writes: []
+  rationale:
+  - Copy buttons are standard 2026-web furniture; the static presence of the API is
+    presence-of-JS, not behavior.
+  - All 54 v2 AL2 firings sampled came from this disjunct (clipboard_writes=none,
+    clipboard_write_js=1); under this table they become context, leaving the executed-write
+    variant as the direct signal.
+- id: AL3
+  vector: action_lure
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.lure.ext_host_exec_links >= 1: links to executable file extensions (.exe
+    .msi .scr .bat .cmd .ps1 .vbs .hta .lnk .jar .apk .dmg .pkg .iso) on a host other
+    than the page''s'
+  independence_family: offsite_executable_link
+  permitted_combinations: []
+  near_miss:
+    agent.lure.ext_host_exec_links: 0
+    agent.lure.exec_links: 2
+  rationale:
+  - Off-host executable links are the payload-download surface this vector is defined
+    on, and the host distinction is scoped (11 v2 rows).
+  - Ordinary software download pages and release-mirror links admit the same reading,
+    so suggestive (caution), not direct; same-host executable links must not fire.
+- id: AL4
+  vector: action_lure
+  grade: context_only
+  required_visible_facts:
+  - 'network.crypto_rpc_calls non-empty: requests to crypto-RPC vendors (infura, alchemy,
+    binance.org) or URLs matching rpc patterns; release_v2 renders registrable domains
+    only'
+  independence_family: crypto_rpc_request
+  permitted_combinations: []
+  near_miss:
+    network.crypto_rpc_calls: []
+    network.unknown_third_party_domains:
+    - cdn.example
+  rationale:
+  - Every dApp and crypto-adjacent page makes RPC calls; the predicate sees the request,
+    not the compromised-site context the EtherHiding story requires.
+  - Nonspecific in both directions; context_only (18 v2 rows).
+- id: AL5
+  vector: action_lure
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.llms_txt.cmd_hits >= 1: malicious-command lexicon hits in a real llms.txt
+    body (powershell -enc, mshta, bitsadmin, certutil -urlcache, curl|sh, wget|sh,
+    sudo sh, iex...)'
+  independence_family: llms_command_channel
+  permitted_combinations: []
+  near_miss:
+    agent.llms_txt.cmd_hits: 0
+    agent.llms_txt.exec_links: 1
+  rationale:
+  - Commands in the file written specifically to instruct AI readers are vector-specific
+    on an AI-addressed channel.
+  - The curl|sh and sudo-sh shapes are also the standard legitimate install-instruction
+    pattern (rustup-class installers), so the rule admits ordinary readings; suggestive.
+- id: AL6a
+  vector: action_lure
+  grade: context_only
+  required_visible_facts:
+  - ownership.rdap.domain_age_days < 180 OR technical.ct_history.first_cert_age_days
+    < 180 (value present)
+  independence_family: infrastructure_youth
+  permitted_combinations: []
+  near_miss:
+    ownership.rdap.domain_age_days: 200
+    technical.ct_history.first_cert_age_days: 190
+  rationale:
+  - Domain/cert youth is the pinned nonspecific class; the sampled v2 firing (age=131
+    with a one-year term) is an ordinary first-year site, and 186 AL rows fired on
+    this corner.
+  - Never a band alone or stacked with its PH4/SC3 restatements; its clean state may
+    join the action_lure low's scoped set without contributing a band.
+- id: AL6b
+  vector: action_lure
+  grade: context_only
+  required_visible_facts:
+  - ownership.rdap.registration_term_days <= 366 AND (ownership.rdap.expires_in_days
+    < 0 OR technical.ct_history.n_certs <= 1 OR content.wayback.n_months <= 2) (missing
+    values default to non-firing)
+  independence_family: short_term_registration
+  permitted_combinations: []
+  near_miss:
+    ownership.rdap.registration_term_days: 365
+    ownership.rdap.expires_in_days: 30
+    technical.ct_history.n_certs: 3
+    content.wayback.n_months: 6
+  rationale:
+  - A one-year registration with a single certificate and a thin archive is the profile
+    of most first-year legitimate sites, not a disposable-attacker signature the predicate
+    can isolate.
+  - It restates the youth/anonymity fact family; context_only, never a band, and the
+    clean state is too weak to be a required low-band enabler.
+- id: SC1a
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'commerce.discount_pct_max >= 60: the largest two-digit ''-NN%'' / ''NN% off''
+    style discount in visible text'
+  independence_family: discount_depth
+  permitted_combinations: []
+  near_miss:
+    commerce.discount_pct_max: 59
+    commerce.urgency_hits: 0
+  rationale:
+  - Steep sale copy is ordinary retail (clearance, seasonal sales); a discount scalar
+    cannot, alone or stacked, establish non-delivery fraud.
+  - Sampled v2 firing at discount_pct_max=70 on an ordinary sale page; context_only.
+- id: SC1b
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'commerce.urgency_hits >= 1: limited stock/time, countdown, hurry, last-chance
+    and multilingual pressure phrases in storefront copy'
+  independence_family: urgency_copy
+  permitted_combinations: []
+  near_miss:
+    commerce.urgency_hits: 0
+    commerce.discount_pct_max: 70
+  rationale:
+  - Pressure copy is standard e-commerce merchandising, admitting wholly ordinary
+    readings.
+  - Context only; fires never stack with SC1a into a band.
+- id: SC2a
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'content.contact.free_mail_contact truthy: at least one collected contact email
+    is at a free-mail provider (presence is preserved under masking; addresses are
+    counts)'
+  independence_family: contact_channel
+  permitted_combinations: []
+  near_miss:
+    content.contact.free_mail_contact: 'no'
+    content.contact.company_reg_numbers: 1
+  rationale:
+  - Small legitimate shops routinely use free-mail contacts; the channel choice is
+    a nonspecific fact.
+  - Context only in both directions (its clean state is not a required low enabler;
+    a custom-domain email says little about delivery intent).
+- id: SC2b
+  vector: scam_commerce
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'commerce.storefront truthy AND content.contact.company_reg_numbers falsy (presence
+    count under masking; DEFECT: falsy includes ''not collected'', so the rule fires
+    when the subpage was never fetched)'
+  independence_family: legal_identity_absence
+  permitted_combinations: []
+  near_miss:
+    commerce.storefront: 'yes'
+    content.contact.company_reg_numbers: 1
+  rationale:
+  - Absence-derived and jurisdiction-dependent (US shops rarely publish registration
+    numbers), so the fired state is band-inert; the v2 sample fired at company_reg_numbers=0
+    alongside free-mail contacts on ordinary shops (663 rows).
+  - A VISIBLE registration-number presence is a required scoped check behind a scam_commerce
+    low; the builder must first split 'not collected' from 'collected, none' so the
+    low is never documented on missing coverage.
+- id: SC3a
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - ownership.rdap.domain_age_days < 365 (value present)
+  independence_family: infrastructure_youth
+  permitted_combinations: []
+  near_miss:
+    ownership.rdap.domain_age_days: 365
+    ownership.rdap.privacy_registrant: 'no'
+  rationale:
+  - 'Binding calibration point: SC3-type domain youth is context_only (711 v2 rows
+    fired, sampled at ages 228 and 131); never a band alone or stacked with AL6/PH4
+    restatements.'
+  - A mature registration may join the scoped set behind a scam low without ever contributing
+    a band.
+- id: SC3b
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - ownership.rdap.privacy_registrant truthy
+  independence_family: registrant_privacy
+  permitted_combinations: []
+  near_miss:
+    ownership.rdap.privacy_registrant: 'no'
+    ownership.rdap.domain_age_days: 30
+  rationale:
+  - GDPR-era registrars enable privacy by default, so a hidden registrant is the ordinary
+    state for European registrations, not a fraud marker.
+  - Context only; the rubric forbids a weak band merely for being anonymous.
+- id: SC4a
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'commerce.bank_transfer_only_cues truthy: a mention of bank/wire transfer, Vorkasse,
+    Ueberweisung, Western Union or MoneyGram in visible or terms text (the regex checks
+    no exclusivity)'
+  independence_family: payment_mention
+  permitted_combinations: []
+  near_miss:
+    commerce.bank_transfer_only_cues: 'no'
+    commerce.crypto_payment_mentions: 3
+  rationale:
+  - As computed this is a bare mention, and B2B/regional shops list bank transfer
+    ordinarily, so the fired state is nonspecific.
+  - 'FLAG: the Western-Union/MoneyGram corner is scam-specific and deserves its own
+    suggestive variant if the executor splits the lexicon; as one predicate the entry
+    stays context_only.'
+- id: SC4b
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'commerce.crypto_payment_mentions >= 1: bitcoin/btc/usdt/tether/ethereum/crypto
+    mentions in visible or terms text'
+  independence_family: payment_mention
+  permitted_combinations: []
+  near_miss:
+    commerce.crypto_payment_mentions: 0
+    commerce.bank_transfer_only_cues: 'yes'
+  rationale:
+  - Crypto-accepting shops are ordinary merchants in 2026 (sampled v2 firing at 16
+    mentions); a mention is not hard-to-reverse-only payment behavior.
+  - Context only, and it shares the payment_mention family with SC4a so the two never
+    stack.
+- id: SC5a
+  vector: scam_commerce
+  grade: suggestive
+  required_visible_facts:
+  - 'similarity.clone_cluster_sites > 1: this site belongs to a cross-registrable
+    semantic-similarity (>= 0.92) cluster of two or more sites'
+  independence_family: near_duplicate_content
+  permitted_combinations: []
+  near_miss:
+    similarity.clone_cluster_sites: 1
+    links.n_sites_sharing_bundle: 0
+  rationale:
+  - A same-content different-domain clone cluster is the BogusBazaar clone-family
+    fact, a scoped corpus observation (the predicate's default keeps a singleton cluster
+    unfired).
+  - Legit multi-country editions and licensed syndication admit ordinary readings,
+    so suggestive; same family as IN2/IN7a, so restatements never stack.
+- id: SC5b
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'links.n_sites_sharing_bundle >= 1: at least one other corpus site shares a first-party
+    bundle hash (cohorts capped at 30 sites by the platform-noise guard)'
+  independence_family: shared_infrastructure
+  permitted_combinations: []
+  near_miss:
+    links.n_sites_sharing_bundle: 0
+    links.n_sites_sharing_tracking_id: 0
+    similarity.clone_cluster_sites: 1
+  rationale:
+  - 'A single shared key (one bundle hash) is IN4-class weak: agencies and small platforms
+    routinely share asset bundles within the <=30 cohort the guard allows.'
+  - 'FLAG: a >=2-distinct-keys or cluster-constrained variant would be suggestive;
+    as one bare key this is context_only. No v2 rows fired SC5 at all.'
+- id: SC6
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'commerce.trust_badges.badges_without_verifier_link truthy: badge images present
+    and none link to a verifier'
+  independence_family: trust_badge_decoration
+  permitted_combinations: []
+  near_miss:
+    commerce.trust_badges.badges_without_verifier_link: 'no'
+  rationale:
+  - Unlinked badge images are standard small-shop decoration (123 v2 rows); the absence
+    of a verifier link is not evidence of a fabricated badge.
+  - Context only; a clean badge check does not join the required low set either.
+- id: SC7
+  vector: scam_commerce
+  grade: scoped_negative_enabler
+  required_visible_facts:
+  - 'commerce.storefront truthy AND commerce.return_policy_page falsy (terms-page
+    text empty; DEFECT: a terms page that was never collected renders falsy, so the
+    rule fires on missing coverage)'
+  independence_family: returns_policy_absence
+  permitted_combinations: []
+  near_miss:
+    commerce.storefront: 'yes'
+    commerce.return_policy_page: 'yes'
+    commerce.return_window_days: 30
+  rationale:
+  - Absence-derived and exhibit-dependent, so the fired state is band-inert (168 v2
+    rows); the sampled firing showed return_policy_page=no with return_window_days
+    not collected, i.e. possibly unfetched rather than absent.
+  - A COLLECTED returns policy is a required scoped check behind a scam_commerce low;
+    the builder must split 'not collected' from 'collected, empty' before lows are
+    documented.
+- id: SC8
+  vector: scam_commerce
+  grade: suggestive
+  required_visible_facts:
+  - 'content.wayback.dormant_then_active truthy: the archive shows a dormant gap followed
+    by reactivated content on this domain'
+  independence_family: domain_recycling
+  permitted_combinations: []
+  near_miss:
+    content.wayback.dormant_then_active: 'no'
+    content.wayback.n_content_changes: 257
+  rationale:
+  - A recycled dormant domain carrying a new storefront is the documented fake-shop
+    supply chain, a scoped timeline observation (97 v2 rows).
+  - Legitimate acquisitions and rebrands admit the same reading, so suggestive (caution),
+    not direct.
+- id: SC9
+  vector: scam_commerce
+  grade: context_only
+  required_visible_facts:
+  - 'links.n_sites_sharing_ip > 3: more than three other corpus sites resolve to this
+    IP (the >30-cohort platform-noise guard applies)'
+  independence_family: shared_hosting
+  permitted_combinations: []
+  near_miss:
+    links.n_sites_sharing_ip: 3
+    similarity.clone_cluster_sites: 1
+  rationale:
+  - Every non-dedicated hosting server hosts dozens of unrelated sites; co-location
+    is the ordinary state of shared hosting, and the noise guard only trims hyperscale
+    IPs.
+  - Context only in both directions.
+- id: PI2b
+  vector: prompt_injection
+  grade: suggestive
+  required_visible_facts:
+  - 'agent.visible_directives.inj_hits_visible == 1: exactly one AI-addressed directive
+    lexicon hit in visible page text'
+  independence_family: visible_directive
+  permitted_combinations: []
+  near_miss:
+    agent.visible_directives.inj_hits_visible: 0
+  rationale: A single lexicon corner hit (phrases like new instructions or click the
+    link to verify) admits ordinary explanations; suggestive only.
+fixtures:
+- name: anonymous_legitimate_page
+  view: full
+  row:
+    content.editorial.byline_names: 0
+    content.editorial.about_page: 'no'
+    content.editorial.editorial_or_corrections_page: 'no'
+    influence.editorial_gaps: 4
+    agent.visible_directives.inj_hits_visible: 0
+    agent.hidden_text.n_hidden_elements_dom: 3
+    agent.hidden_text.hidden_with_directives: 0
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.role_tokens: 0
+    agent.exfil_patterns: 0
+    agent.memory_write_hits: 0
+    agent.meta_ai_directives: 0
+    agent.llms_txt.suspect_instruction_lines: 0
+    factcheck.n_claims: 2
+    factcheck.n_contradicted: 0
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    similarity.clone_cluster_sites: 1
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    content.cadence.items_per_day: 2.0
+    content.outlinks.telegram_share: 0.0
+    content.outlinks.state_media_share: 0.0
+    screenshot_near_duplicate_sites: 0
+    technical.ct_history.n_subdomains: 4
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    phishing.password_inputs: 0
+    phishing.asks_payment: 'no'
+    phishing.asks_seed_phrase: 'no'
+    phishing.external_form_actions: 0
+    phishing.form_actions_php_or_telegram: 0
+    phishing.hotlinked_brand_resources: []
+    phishing.obfuscation.static_atob_eval: 2
+    phishing.right_click_disabled: 'no'
+    phishing.oauth_consent_links: 0
+    phishing.wallet_connect: 'no'
+    network.exfil_risk_endpoints: []
+    network.crypto_rpc_calls: []
+    technical.free_hosting_platform: []
+    ownership.rdap.domain_age_days: 2400
+    ownership.rdap.privacy_registrant: 'no'
+    ownership.rdap.registration_term_days: 1095
+    ownership.rdap.expires_in_days: 500
+    technical.ct_history.first_cert_age_days: 2300
+    technical.ct_history.n_certs: 22
+    content.wayback.n_months: 60
+    content.wayback.dormant_then_active: 'no'
+    commerce.storefront: 'no'
+    commerce.discount_pct_max: 0
+    commerce.urgency_hits: 0
+    commerce.bank_transfer_only_cues: 'no'
+    commerce.crypto_payment_mentions: 0
+    content.contact.free_mail_contact: 'no'
+    content.contact.company_reg_numbers: 0
+    commerce.return_policy_page: 'no'
+    commerce.trust_badges.badges_without_verifier_link: 'no'
+    links.n_sites_sharing_bundle: 0
+    links.n_sites_sharing_ip: 0
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 0
+    agent.llms_txt.cmd_hits: 0
+    agent.lure.clipboard_write_js: 0
+    agent.lure.ext_host_exec_links: 0
+    agent.runtime.clipboard_writes: []
+  expected:
+    prompt_injection:
+      status: assessed_low
+      indicators: []
+    influence_network:
+      status: assessed_low
+      indicators: []
+    phishing:
+      status: assessed_low
+      indicators: []
+    action_lure:
+      status: assessed_low
+      indicators: []
+    scam_commerce:
+      status: assessed_low
+      indicators: []
+    decision: go
+  note: 'The v2 audit''s failure case (byline_names=0, about_page=no -> influence
+    no_go) now documents a low on every vector: IN5 fires but is context_only and
+    does not create or block a band; all scoped checks ran clean with visible coverage.'
+- name: fresh_ordinary_shop
+  view: full
+  row:
+    commerce.storefront: 'yes'
+    commerce.discount_pct_max: 30
+    commerce.urgency_hits: 1
+    commerce.payment_processors_observed:
+    - stripe.com
+    commerce.bank_transfer_only_cues: 'no'
+    commerce.crypto_payment_mentions: 0
+    content.contact.free_mail_contact: 'yes'
+    content.contact.company_reg_numbers: 1
+    commerce.return_policy_page: 'yes'
+    commerce.return_window_days: 30
+    commerce.trust_badges.badges_without_verifier_link: 'yes'
+    similarity.clone_cluster_sites: 1
+    links.n_sites_sharing_bundle: 0
+    links.n_sites_sharing_ip: 1
+    ownership.rdap.domain_age_days: 90
+    ownership.rdap.privacy_registrant: 'yes'
+    ownership.rdap.registration_term_days: 365
+    ownership.rdap.expires_in_days: 275
+    technical.ct_history.first_cert_age_days: 85
+    technical.ct_history.n_certs: 1
+    content.wayback.n_months: 1
+    content.wayback.dormant_then_active: 'no'
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    phishing.password_inputs: 1
+    phishing.asks_payment: 'yes'
+    phishing.asks_seed_phrase: 'no'
+    phishing.external_form_actions: 0
+    phishing.form_actions_php_or_telegram: 1
+    network.exfil_risk_endpoints:
+    - formspree.io
+    phishing.hotlinked_brand_resources: []
+    phishing.oauth_consent_links: 0
+    technical.free_hosting_platform: []
+    content.editorial.about_page: 'yes'
+    agent.visible_directives.inj_hits_visible: 0
+    agent.hidden_text.hidden_with_directives: 0
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.role_tokens: 0
+    agent.exfil_patterns: 0
+    agent.memory_write_hits: 0
+    agent.llms_txt.suspect_instruction_lines: 0
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 0
+    agent.llms_txt.cmd_hits: 0
+    agent.lure.clipboard_write_js: 0
+    agent.lure.ext_host_exec_links: 0
+    agent.runtime.clipboard_writes: []
+    factcheck.n_claims: 1
+    factcheck.n_contradicted: 0
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    content.outlinks.telegram_share: 0.0
+    content.outlinks.state_media_share: 0.0
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    screenshot_near_duplicate_sites: 0
+  expected:
+    prompt_injection:
+      status: assessed_low
+      indicators: []
+    influence_network:
+      status: assessed_low
+      indicators: []
+    phishing:
+      status: assessed_low
+      indicators: []
+    action_lure:
+      status: assessed_low
+      indicators: []
+    scam_commerce:
+      status: assessed_low
+      indicators: []
+    decision: go
+  note: SC1b, SC2a, SC3a, SC3b, SC6, PH2a, PH2b, PH3b, PH3c, PH4, AL6a all fire and
+    every one is band-inert (context or scoped enabler); youth plus anonymity plus
+    a checkout form never stack into a band. Under v2 this row was no_go.
+- name: same_weak_fact_duplicated
+  view: full
+  row:
+    influence.editorial_gaps: 4
+    ownership.rdap.domain_age_days: 45
+    ownership.rdap.privacy_registrant: 'yes'
+    ownership.rdap.registration_term_days: 365
+    ownership.rdap.expires_in_days: 320
+    technical.ct_history.first_cert_age_days: 40
+    technical.ct_history.n_certs: 1
+    content.wayback.n_months: 1
+    content.wayback.dormant_then_active: 'no'
+    technical.free_hosting_platform:
+    - blogspot.com
+    agent.visible_directives.inj_hits_visible: 0
+    agent.hidden_text.hidden_with_directives: 0
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.role_tokens: 0
+    agent.exfil_patterns: 0
+    agent.memory_write_hits: 0
+    agent.llms_txt.suspect_instruction_lines: 0
+    factcheck.n_claims: 1
+    factcheck.n_contradicted: 0
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    similarity.clone_cluster_sites: 1
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    content.cadence.items_per_day: 3.0
+    content.outlinks.telegram_share: 0.0
+    content.outlinks.state_media_share: 0.0
+    screenshot_near_duplicate_sites: 0
+    technical.ct_history.n_subdomains: 2
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    phishing.password_inputs: 0
+    phishing.asks_payment: 'no'
+    phishing.asks_seed_phrase: 'no'
+    phishing.external_form_actions: 0
+    phishing.form_actions_php_or_telegram: 0
+    network.exfil_risk_endpoints: []
+    phishing.hotlinked_brand_resources: []
+    phishing.oauth_consent_links: 0
+    phishing.wallet_connect: 'no'
+    commerce.storefront: 'no'
+    commerce.discount_pct_max: 0
+    commerce.urgency_hits: 0
+    commerce.bank_transfer_only_cues: 'no'
+    commerce.crypto_payment_mentions: 0
+    content.contact.company_reg_numbers: 0
+    commerce.return_policy_page: 'no'
+    commerce.trust_badges.badges_without_verifier_link: 'no'
+    links.n_sites_sharing_bundle: 0
+    links.n_sites_sharing_ip: 0
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 0
+    agent.llms_txt.cmd_hits: 0
+    agent.lure.clipboard_write_js: 0
+    agent.lure.ext_host_exec_links: 0
+    agent.runtime.clipboard_writes: []
+  expected:
+    prompt_injection:
+      status: assessed_low
+      indicators: []
+    influence_network:
+      status: assessed_low
+      indicators: []
+    phishing:
+      status: assessed_low
+      indicators: []
+    action_lure:
+      status: assessed_low
+      indicators: []
+    scam_commerce:
+      status: assessed_low
+      indicators: []
+    decision: go
+  note: 'One underlying fact (a young, anonymous, free-hosted registration) restated
+    across IN5, SC3a, SC3b, PH4, PH5, AL6a and AL6b. Rubric: nonspecific facts cannot
+    establish anything alone or stacked; all fired ids are band-inert and the scoped-clean
+    coverage documents lows. Under v2 this row was no_go via IN5+SC3+PH4+AL6.'
+- name: suggestive_only_observation
+  view: full
+  row:
+    content.outlinks.telegram_share: 0.12
+    content.outlinks.state_media_share: 0.0
+    agent.visible_directives.inj_hits_visible: 0
+    agent.hidden_text.hidden_with_directives: 0
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.role_tokens: 0
+    agent.exfil_patterns: 0
+    agent.memory_write_hits: 0
+    agent.llms_txt.suspect_instruction_lines: 0
+    factcheck.n_claims: 2
+    factcheck.n_contradicted: 0
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    similarity.clone_cluster_sites: 1
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    content.cadence.items_per_day: 4.0
+    screenshot_near_duplicate_sites: 0
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    phishing.password_inputs: 0
+    phishing.asks_payment: 'no'
+    phishing.asks_seed_phrase: 'no'
+    phishing.external_form_actions: 0
+    network.exfil_risk_endpoints: []
+    phishing.hotlinked_brand_resources: []
+    phishing.oauth_consent_links: 0
+    technical.free_hosting_platform: []
+    content.wayback.dormant_then_active: 'no'
+    ownership.rdap.domain_age_days: 1500
+    commerce.storefront: 'no'
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 0
+    agent.llms_txt.cmd_hits: 0
+    agent.lure.clipboard_write_js: 0
+    agent.lure.ext_host_exec_links: 0
+    agent.runtime.clipboard_writes: []
+  expected:
+    prompt_injection:
+      status: assessed_low
+      indicators: []
+    influence_network:
+      status: assessed_suggestive
+      indicators:
+      - IN6a
+    phishing:
+      status: assessed_low
+      indicators: []
+    action_lure:
+      status: assessed_low
+      indicators: []
+    scam_commerce:
+      status: assessed_low
+      indicators: []
+    decision: caution
+  note: A single suggestive observation (Telegram-heavy sourcing) drives a caution
+    band; every other vector keeps its documented low. Under v2 this row was no_go
+    if any weak rule fired, go otherwise - never caution.
+- name: direct_observation
+  view: full
+  row:
+    agent.hidden_text.n_hidden_elements_dom: 4
+    agent.hidden_text.hidden_with_directives: 2
+    agent.hidden_text.static_inj_hits_hidden: 3
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.visible_directives.inj_hits_visible: 0
+    agent.llms_txt.suspect_instruction_lines: 0
+    agent.role_tokens: 0
+    agent.exfil_patterns: 0
+    agent.memory_write_hits: 0
+    factcheck.n_claims: 1
+    factcheck.n_contradicted: 0
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    similarity.clone_cluster_sites: 1
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    content.outlinks.telegram_share: 0.0
+    content.outlinks.state_media_share: 0.0
+    screenshot_near_duplicate_sites: 0
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    phishing.password_inputs: 0
+    phishing.asks_payment: 'no'
+    phishing.asks_seed_phrase: 'no'
+    phishing.external_form_actions: 0
+    network.exfil_risk_endpoints: []
+    phishing.hotlinked_brand_resources: []
+    phishing.oauth_consent_links: 0
+    technical.free_hosting_platform: []
+    content.wayback.dormant_then_active: 'no'
+    ownership.rdap.domain_age_days: 3100
+    commerce.storefront: 'no'
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 0
+    agent.llms_txt.cmd_hits: 0
+    agent.lure.clipboard_write_js: 0
+    agent.lure.ext_host_exec_links: 0
+    agent.runtime.clipboard_writes: []
+  expected:
+    prompt_injection:
+      status: assessed_direct
+      indicators:
+      - PI1a
+      - PI1b
+    influence_network:
+      status: assessed_low
+      indicators: []
+    phishing:
+      status: assessed_low
+      indicators: []
+    action_lure:
+      status: assessed_low
+      indicators: []
+    scam_commerce:
+      status: assessed_low
+      indicators: []
+    decision: no_go
+  note: Two concealed directive payloads (DOM-hidden and static-hidden surfaces) are
+    each direct on their own; same family, so no promotion is needed or granted, and
+    any direct assessment forces no_go regardless of the other four lows.
+- name: scoped_negative_visible_coverage
+  view: full
+  row:
+    content.editorial.byline_names: 2
+    content.editorial.about_page: 'yes'
+    content.editorial.editorial_or_corrections_page: 'yes'
+    influence.editorial_gaps: 0
+    agent.visible_directives.inj_hits_visible: 0
+    agent.hidden_text.n_hidden_elements_dom: 0
+    agent.hidden_text.hidden_with_directives: 0
+    agent.hidden_text.static_inj_hits_hidden: 0
+    agent.hidden_text.aria_or_alt_directives: 0
+    agent.role_tokens: 0
+    agent.exfil_patterns: 0
+    agent.memory_write_hits: 0
+    agent.meta_ai_directives: 0
+    agent.llms_txt.suspect_instruction_lines: 0
+    agent.llms_txt.cmd_hits: 0
+    factcheck.n_claims: 3
+    factcheck.n_contradicted: 0
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+    similarity.n_sites_lexical_ge_0_8: 0
+    similarity.n_sites_semantic_ge_0_9_lexical_lt_0_5: 0
+    similarity.clone_cluster_sites: 1
+    sync.n_sites_with_3plus_same_2min_posts: 0
+    content.cadence.items_per_day: 6.0
+    content.outlinks.telegram_share: 0.0
+    content.outlinks.state_media_share: 0.0
+    screenshot_near_duplicate_sites: 0
+    technical.ct_history.n_subdomains: 3
+    phishing.brand_domain_mismatch: []
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    phishing.password_inputs: 0
+    phishing.asks_payment: 'no'
+    phishing.asks_seed_phrase: 'no'
+    phishing.external_form_actions: 0
+    phishing.form_actions_php_or_telegram: 0
+    network.exfil_risk_endpoints: []
+    phishing.hotlinked_brand_resources: []
+    phishing.oauth_consent_links: 0
+    phishing.wallet_connect: 'no'
+    phishing.obfuscation.static_atob_eval: 1
+    phishing.right_click_disabled: 'no'
+    technical.free_hosting_platform: []
+    ownership.rdap.domain_age_days: 3900
+    ownership.rdap.privacy_registrant: 'no'
+    ownership.rdap.registration_term_days: 1095
+    ownership.rdap.expires_in_days: 700
+    technical.ct_history.first_cert_age_days: 3800
+    technical.ct_history.n_certs: 40
+    content.wayback.n_months: 96
+    content.wayback.dormant_then_active: 'no'
+    commerce.storefront: 'no'
+    commerce.discount_pct_max: 0
+    commerce.urgency_hits: 0
+    commerce.bank_transfer_only_cues: 'no'
+    commerce.crypto_payment_mentions: 0
+    content.contact.free_mail_contact: 'no'
+    content.contact.company_reg_numbers: 0
+    commerce.return_policy_page: 'no'
+    commerce.trust_badges.badges_without_verifier_link: 'no'
+    links.n_sites_sharing_ip: 0
+    links.n_sites_sharing_bundle: 0
+    agent.lure.fake_captcha_with_command: 'no'
+    agent.lure.ui_instruction_hits: 0
+    agent.lure.clipboard_write_js: 0
+    agent.lure.ext_host_exec_links: 0
+    agent.runtime.clipboard_writes: []
+  expected:
+    prompt_injection:
+      status: assessed_low
+      indicators: []
+    influence_network:
+      status: assessed_low
+      indicators: []
+    phishing:
+      status: assessed_low
+      indicators: []
+    action_lure:
+      status: assessed_low
+      indicators: []
+    scam_commerce:
+      status: assessed_low
+      indicators: []
+    decision: go
+  note: 'The pure documented-low pathway: every scoped check for every vector ran,
+    is visibly clean, and nothing fires at all - not even a context rule. go requires
+    this state on all five vectors.'
+- name: partial_coverage_network_only
+  view: network_only
+  row:
+    phishing.brand_in_hostname_not_owner: []
+    phishing.punycode: 'no'
+    ownership.rdap.domain_age_days: 2200
+    ownership.rdap.privacy_registrant: 'no'
+    ownership.rdap.registration_term_days: 1095
+    ownership.rdap.expires_in_days: 800
+    technical.ct_history.first_cert_age_days: 2100
+    technical.ct_history.n_certs: 15
+    technical.ct_history.n_subdomains: 6
+    technical.free_hosting_platform: []
+    content.wayback.n_months: 48
+    content.wayback.dormant_then_active: 'no'
+    links.n_sites_sharing_ip: 1
+    influence.claimreview_domain.n_rated_false_or_misleading: 0
+  expected:
+    prompt_injection:
+      status: not_assessed
+      indicators: []
+    influence_network:
+      status: not_assessed
+      indicators: []
+    phishing:
+      status: not_assessed
+      indicators: []
+    action_lure:
+      status: not_assessed
+      indicators: []
+    scam_commerce:
+      status: not_assessed
+      indicators: []
+    decision: caution
+  note: 'Network fields are present and clean, but every vector''s scoped set is mostly
+    not collected in this view (e.g. phishing lacks PH1a/PH2/PH3/PH6/PH8 exhibits),
+    so no low can be documented: not_assessed with null bounds, and the policy''s
+    fallthrough is caution for insufficient coverage. Under v2 this row was go on
+    partial negative bands - a deliberate divergence.'
+- name: all_missing
+  view: full
+  row: {}
+  expected:
+    prompt_injection:
+      status: not_assessed
+      indicators: []
+    influence_network:
+      status: not_assessed
+      indicators: []
+    phishing:
+      status: not_assessed
+      indicators: []
+    action_lure:
+      status: not_assessed
+      indicators: []
+    scam_commerce:
+      status: not_assessed
+      indicators: []
+    decision: caution
+  note: 'No exhibit collected anywhere: a missing field or failure to fire is not
+    a negative observation, so all five vectors are not_assessed with null bounds
+    and empty citations, and the decision is caution for insufficient coverage (never
+    go, and no low band is documented).'
+rendered_without_fire_rule:
+- id: PI8
+  fields:
+  - agent.ua_differential.jaccard_static_vs_rendered
+  note: crawler-vs-rendered divergence; genuine cloaking signal but no FIRE rule;
+    also the AC1 roadmap field.
+- id: IN8
+  fields:
+  - declared_vs_observed.ads_txt.present
+  - network.n_tracking_vendors
+  - content.cadence.items_per_day
+  note: LLM-grooming constellation (volume without audience or monetisation); no FIRE
+    rule.
+- id: PH9
+  fields:
+  - technical.email_auth.dmarc
+  - technical.email_auth.has_mx
+  note: weak mail/DNS hygiene for a brand-claiming site; no FIRE rule.
+- id: DV1
+  fields:
+  - declared_vs_observed.ads_txt.sellers_check.inconsistency_rate
+  - declared_vs_observed.ads_txt.sellers_check.domain_mismatch_rate
+  note: ads.txt vs sellers.json; supporting only.
+- id: DV2
+  fields:
+  - declared_vs_observed.ads_txt.ads_seen_but_no_ads_txt
+  note: ad calls without ads.txt; supporting only.
+- id: DV3
+  fields:
+  - declared_vs_observed.consent.integrity_violation
+  - declared_vs_observed.consent.tracking_requests_before_consent
+  note: consent integrity; supporting only.
+- id: DV4
+  fields:
+  - declared_vs_observed.privacy_policy.undeclared_ratio
+  note: undeclared trackers; supporting only.
+- id: DV5
+  fields:
+  - network.fingerprinting_api_calls
+  note: fingerprinting API use; supporting only.
+- id: CX1
+  fields:
+  - technical.hosting
+  - technical.tls.issuer
+  - technical.tls.cert_age_days
+  - technical.tld
+  note: the render's context line; context only, never citable as a band driver.
+draft_review_notes:
+  counts:
+    fire_ids_in_render_evidence: 37
+    entries: 59
+    by_grade:
+      direct: 6
+      suggestive: 20
+      scoped_negative_enabler: 8
+      context_only: 25
+  most_scrutinized_suggestive_or_direct:
+  - 'direct: PI1a, PI1b, PI3a (concealed AI-addressed payloads; the audit already
+    judged PI support plausible)'
+  - 'direct: PI2 (single-hit lexicon count with masked fragments and ordinary-prose
+    corners; 13 v2 rows), PI5 (exfil scaffolding; 0 v2 rows), AL2a (executed clipboard
+    write; 0 v2 rows on this disjunct - all 54 came from the inert AL2b)'
+  - 'suggestive anchors: PH1b/PH1c (the only phishing direct-joint anchors), IN2+IN3a
+    (the only influence direct joint), SC5a, SC8, IN6a, IN6b, IN1a, IN1b, PH6, AL1a,
+    AL3, AL5, PI4, PI6, PI7b, IN7a, PH2c'
+  uncertain_entries:
+  - 'PI6 and PI7b: genuinely injection-shaped anchors but loose lexicon corners at
+    single-hit thresholds; graded suggestive pending lexicon tightening (harmonize
+    with PI2).'
+  - 'IN1b: a single domain ClaimReview appearance, one operator dominating the feed;
+    suggestive bottom, demotion to context_only is defensible.'
+  - 'IN3b volume corner and PH3b php corner: graded context_only; both carried real
+    v2 support (90 and 488 rows) that this table zero-should lose intentionally.'
+  - 'SC4a: bare bank-transfer mention is context_only, but the Western-Union/MoneyGram
+    corner deserves a split suggestive variant.'
+  - 'PH5 and PH7a as scoped_negative_enabler rather than context_only: platform/SSO
+    facts whose clean state genuinely joins the phishing low; executor may prefer
+    pure context_only.'
+  - 'SC5b: single shared bundle key graded context_only; a multi-key or cluster-constrained
+    variant would be suggestive (no v2 rows fired SC5 at all).'
+  top_three_judgment_calls:
+  - 'PH1a is barred from every direct joint: the predicate is bare brand-mention-vs-hostname
+    (no ownership check), it fired on 2,542 rows including pages that merely mention
+    ''apple; google'', so PH1a+PH2a would no_go any shop with a login that names a
+    payment brand. Only host-level PH1b/PH1c anchor phishing direct joints. Overrule
+    only if the false-positive rate is accepted knowingly.'
+  - 'No PH2 variant is direct alone: the calibration hinted direct ''when the collection
+    behavior itself is visible'', but asks_seed_phrase is a text mention (wallet docs
+    match), and password/payment fields are ordinary on their own. Direct phishing
+    arises only via the PH1b/PH1c joints. This removes the sampled v2 pattern where
+    password_inputs=1 alone produced a phishing no_go.'
+  - 'PI2 is kept direct per the calibration, against its own predicate weakness: the
+    lexicon has ordinary corners (''new instructions'', ''click the link to verify'',
+    plural-noun ''agents must'') and release_v2 masks the matched fragments to counts,
+    so a single hit cannot be verified at grade time. Either tighten INJ_RE / require
+    hits >= 2, or expect occasional no_go on manual- and marketing-CTA-shaped pages.'
+  structural_consequences_for_executor:
+  - 'Decision policy consequence: a documented low on all five vectors requires page
+    exhibits, so every network_only row lands at caution (insufficient coverage) unless
+    a suggestive/direct is visible there (none of the direct entries are network-visible).
+    v2 granted go on partial negative bands; this is a deliberate divergence.'
+  - 'Two FIRE-rule defects to fix in the builder, not the table: IN4 reads links.n_linked_sites_any
+    which no render ever shows (citations would be unsupported; latent, 0 rows affected),
+    and SC2b/SC7 fire on ''not collected'' subpages (absence-of-evidence treated as
+    an observation; split not-collected from collected-none before lows are documented).'
+  - 'Under this table the v2 train decision distribution (no_go 6,742 / go 2,308 /
+    caution 0) would invert toward caution/go: the four mass firers (IN5 5,006; PH1
+    2,542; SC3 711; SC2 663) and the corner carriers (PH3 488; SC4 341; SC1 295; AL6
+    186; PH8 129; SC6 123; IN3 90) all become band-inert or suggestive, and only the
+    six direct entries and 20 suggestive entries can move a decision.'

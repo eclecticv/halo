@@ -1,0 +1,45 @@
+# Proposed BABEL-1 run configuration; GPU/collator validation is still required.
+# Mount a versioned DatasetDict with train/validation splits at /inputs/babel.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+trust_remote_code: false
+dataset:
+  - /inputs/babel
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+eos_token: <|im_end|>
+train_on_completions_only: true
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+bf16: true
+packing: false
+max_length: 4096
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_steps: 200
+seed: 42
+data_seed: 42
+eval_strategy: steps
+eval_steps: 50
+save_strategy: steps
+save_steps: 50
+save_total_limit: 4
+save_only_model: false
+output_dir: /outputs/babel-qwen3-4b
+push_to_hub: false
+logging_steps: 1
+report_to: none
+dataloader_num_workers: 0
