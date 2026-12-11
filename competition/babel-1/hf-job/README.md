@@ -64,7 +64,7 @@ revision; the worker separately downloads the complete frozen bundle and later
 uploads results to that same private repository.
 
 ```bash
-python -c 'import os,runpy; from huggingface_hub import snapshot_download; p=snapshot_download(repo_id="andorlabs/babel-1-v5-job",repo_type="model",revision="FULL_40_CHARACTER_COMMIT_SHA",token=os.environ["HF_TOKEN"],allow_patterns=["code/bench_contract.py","code/hf_benchmark_job.py"]); runpy.run_path(p+"/code/hf_benchmark_job.py",run_name="__main__")' --bundle-repo andorlabs/babel-1-v5-job --bundle-revision FULL_40_CHARACTER_COMMIT_SHA --output-dir /data/results --max-wall-seconds 5400 --roles tuned,base,peer35,peer30 --seeds 42 --attention-backend sdpa --batch-size 1
+python -c 'import os,runpy; from huggingface_hub import snapshot_download; p=snapshot_download(repo_id="andorlabs/babel-1-v5-job",repo_type="model",revision="FULL_40_CHARACTER_COMMIT_SHA",token=os.environ["HF_TOKEN"],allow_patterns=["code/bench_contract.py","code/hf_benchmark_job.py"]); import sys; sys.path.insert(0,p+"/code"); runpy.run_path(p+"/code/hf_benchmark_job.py",run_name="__main__")' --bundle-repo andorlabs/babel-1-v5-job --bundle-revision FULL_40_CHARACTER_COMMIT_SHA --output-dir /data/results --max-wall-seconds 5400 --roles tuned,base,peer35,peer30 --seeds 42 --attention-backend sdpa --batch-size 1
 ```
 
 The code and bundle revisions must be the same full SHA. The default is one

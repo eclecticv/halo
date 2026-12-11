@@ -68,6 +68,14 @@ class Bundle:
     adapter_dir: Path
 
 
+# Expected count and file hash per frozen set; a different packets.json is refused, never re-scored.
+PACKET_SETS = {
+    "development": {"count": 44, "sha256": None, "status": "development_reuse_not_fresh_final"},
+    "challenge_v1": {"count": 33, "sha256": "27577d6cdd1447117c458b232ef6f60bed706a0327fda1e414adb7c914b18641",
+                     "status": "fresh_challenge_v1_frozen_before_outputs"},
+}
+
+
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as source:
@@ -102,6 +110,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--smoke", action="store_true", help="run the first two frozen packets per selected role")
     parser.add_argument("--general-only", action="store_true",
                         help="generate, but do not score, rows from the bundled general/dev.jsonl panel")
+    parser.add_argument("--packet-set", choices=tuple(PACKET_SETS), default="development",
+                        help="frozen packet set; challenge_v1 is the fresh set frozen before any model output")
     parser.add_argument("--run-id", help="optional stable result directory name; defaults to protocol hash")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[0-9a-f]{40}", args.bundle_revision):
@@ -176,8 +186,8 @@ def load_bundle(root: str | Path, *, expected_adapter_sha256: str = EXPECTED_ADA
             messages = bench_contract.packet_messages(packet)
             if [item["role"] for item in messages] != ["system", "user"]:
                 raise ValueError(f"packet {packet_id} must contain exactly one system and one user message")
-            if packet.get("cohort") not in ("observed", "synthetic"):
-                raise ValueError(f"packet {packet_id} needs observed or synthetic cohort")
+            if packet.get("cohort") not in ("observed", "synthetic", "controlled"):
+                raise ValueError(f"packet {packet_id} needs observed, synthetic or controlled cohort")
             gold = packet.get("gold")
             if not isinstance(gold, dict) or gold.get("decision") not in bench_contract.DECISIONS:
                 raise ValueError(f"packet {packet_id} has invalid decision gold")
@@ -208,9 +218,9 @@ def score_generation(packet: dict[str, Any], output: dict[str, Any], *, mode: st
 
 
 def summarize_role_rows(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    groups = {"all": rows, "observed": [], "synthetic": []}
+    groups = {"all": rows}
     for row in rows:
-        groups[row["cohort"]].append(row)
+        groups.setdefault(row["cohort"], []).append(row)
     return {"n": len(rows), "by_cohort": {key: bench_contract.summarize_rows(group)
                                              for key, group in groups.items()}}
 
@@ -496,7 +506,7 @@ def _protocol(args: argparse.Namespace, bundle: Bundle, packet_limit: int | None
         "selected_packet_ids": [packet["id"] for packet in selected], "adapter_sha256": bundle.adapter_sha256,
         "model_specs": {role: {"model_id": ROLE_MODELS[role], "revision": MODEL_SPECS[ROLE_MODELS[role]][0]}
                         for role in args.roles},
-        "roles": args.roles, "seeds": args.seeds, "repeats": args.repeats,
+        "packet_set": getattr(args, "packet_set", "development"), "roles": args.roles, "seeds": args.seeds, "repeats": args.repeats,
         "max_new_tokens": MAX_NEW_TOKENS, "attention_backend": args.attention_backend,
         "batch_size": args.batch_size, "smoke": args.smoke, "general_only": args.general_only,
         "general_panel_sha256": general_panel_sha256, "general_ids": general_ids or [],
@@ -515,9 +525,9 @@ def _result_document(protocol: dict[str, Any], environment: dict[str, Any], stor
     for role in protocol["roles"]:
         model_id = ROLE_MODELS[role]
         role_rows = [row for row in rows if row.get("role", row["mode"]) == role]
-        groups = {"all": role_rows, "observed": [], "synthetic": []}
+        groups = {"all": role_rows}
         for row in role_rows:
-            groups[row["cohort"]].append(row)
+            groups.setdefault(row["cohort"], []).append(row)
         mode = "tuned" if role == "tuned" else "base"
         runs = []
         for row in role_rows:
@@ -538,7 +548,7 @@ def _result_document(protocol: dict[str, Any], environment: dict[str, Any], stor
                        "checkpoint": protocol["runtime"].get("checkpoint") if model_id == BABEL_ID else "base-model",
                        "stage": "trained" if model_id == BABEL_ID else "peer",
                        "hardware": environment["hardware"], "gpu_name": environment["gpu_name"],
-                       "backend": "public.ecr.aws/whitecircle/halo:hopper-1.3.0; native Transformers/PEFT",
+                       "backend": os.environ.get("BABEL_JOB_IMAGE", "public.ecr.aws/whitecircle/halo:hopper-1.3.0") + "; native Transformers/PEFT",
                        "attention_backend": protocol["attention_backend"], "dtype": "bfloat16",
                        "serving_variant": "peft_merged" if role == "tuned" else ("base" if role == "base" else "peer_base"),
                        "parameter_counts": next((r.get("parameter_counts") for r in role_rows if r.get("parameter_counts")), None),
@@ -550,7 +560,7 @@ def _result_document(protocol: dict[str, Any], environment: dict[str, Any], stor
     experiment = {"protocol": protocol, "protocol_sha256": hashlib.sha256(_json_bytes(protocol)).hexdigest()}
     benchmark_meta = {"schema": RESULT_SCHEMA, "created_at": datetime.now(timezone.utc).isoformat(),
                       "complete": complete, "final_comparison": False,
-                      "comparison_status": "development_reuse_not_fresh_final",
+                      "comparison_status": PACKET_SETS[protocol["packet_set"]]["status"],
                       "experiment": experiment, "experiment_sha256": experiment["protocol_sha256"],
                       "packet_file_sha256": protocol["packet_file_sha256"],
                       "model_id": "multi-model", "stage": "mixed", "modes": protocol["roles"],
@@ -613,7 +623,11 @@ def run(args: argparse.Namespace, *, engine_factory=HfNativeEngine,
     args.output_dir.mkdir(parents=True, exist_ok=True)
     environment = preflight(args.output_dir)
     bundle_root = downloader(args.bundle_repo, args.bundle_revision, args.output_dir / "bundle-cache")
-    bundle = load_bundle(bundle_root, expected_adapter_sha256=EXPECTED_ADAPTER_SHA256)
+    packet_set = PACKET_SETS[args.packet_set]
+    bundle = load_bundle(bundle_root, expected_adapter_sha256=EXPECTED_ADAPTER_SHA256,
+                         expected_packet_count=packet_set["count"])
+    if packet_set["sha256"] and bundle.packet_file_sha256 != packet_set["sha256"]:
+        raise ValueError(f"{args.packet_set} packets.json hash {bundle.packet_file_sha256} is not the frozen set")
     general_records, general_hash = ([], None)
     if args.general_only:
         panel_path = bundle.root / "general/dev.jsonl"

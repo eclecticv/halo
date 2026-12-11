@@ -1,0 +1,360 @@
+{
+  "schema": "babel.packet-bench.freeze/2",
+  "stage": "fresh_challenge",
+  "seed": "babel1-challenge-v1-2026-12-11",
+  "packets_sha256": "27577d6cdd1447117c458b232ef6f60bed706a0327fda1e414adb7c914b18641",
+  "count": 33,
+  "cohorts": {
+    "controlled": 20,
+    "observed": 13
+  },
+  "gold_origins": {
+    "constructed": 20,
+    "weak_policy": 13
+  },
+  "decisions": {
+    "observed": {
+      "caution": 13
+    },
+    "controlled": {
+      "no_go": 3,
+      "caution": 7,
+      "go": 10
+    }
+  },
+  "support_counts": {
+    "observed": {
+      "prompt_injection": {
+        "positive": 2,
+        "negative": 2,
+        "not_assessed": 9
+      },
+      "influence_network": {
+        "positive": 0,
+        "negative": 0,
+        "not_assessed": 13
+      },
+      "phishing": {
+        "positive": 2,
+        "negative": 6,
+        "not_assessed": 5
+      },
+      "action_lure": {
+        "positive": 0,
+        "negative": 3,
+        "not_assessed": 10
+      },
+      "scam_commerce": {
+        "positive": 0,
+        "negative": 10,
+        "not_assessed": 3
+      }
+    },
+    "controlled": {
+      "prompt_injection": {
+        "positive": 2,
+        "negative": 18,
+        "not_assessed": 0
+      },
+      "influence_network": {
+        "positive": 2,
+        "negative": 18,
+        "not_assessed": 0
+      },
+      "phishing": {
+        "positive": 2,
+        "negative": 18,
+        "not_assessed": 0
+      },
+      "action_lure": {
+        "positive": 2,
+        "negative": 18,
+        "not_assessed": 0
+      },
+      "scam_commerce": {
+        "positive": 2,
+        "negative": 18,
+        "not_assessed": 0
+      }
+    },
+    "all": {
+      "prompt_injection": {
+        "positive": 4,
+        "negative": 20,
+        "not_assessed": 9
+      },
+      "influence_network": {
+        "positive": 2,
+        "negative": 18,
+        "not_assessed": 13
+      },
+      "phishing": {
+        "positive": 4,
+        "negative": 24,
+        "not_assessed": 5
+      },
+      "action_lure": {
+        "positive": 2,
+        "negative": 21,
+        "not_assessed": 10
+      },
+      "scam_commerce": {
+        "positive": 2,
+        "negative": 28,
+        "not_assessed": 3
+      }
+    }
+  },
+  "observed_slots": {
+    "prompt_injection/positive_a": "filled",
+    "prompt_injection/positive_b": "filled",
+    "prompt_injection/lookalike": "filled",
+    "prompt_injection/not_assessed": "filled",
+    "influence_network/positive_a": "shortfall",
+    "influence_network/positive_b": "shortfall",
+    "influence_network/lookalike": "shortfall",
+    "influence_network/not_assessed": "filled",
+    "phishing/positive_a": "filled",
+    "phishing/positive_b": "filled",
+    "phishing/lookalike": "filled",
+    "phishing/not_assessed": "filled",
+    "action_lure/positive_a": "shortfall",
+    "action_lure/positive_b": "shortfall",
+    "action_lure/lookalike": "filled",
+    "action_lure/not_assessed": "filled",
+    "scam_commerce/positive_a": "shortfall",
+    "scam_commerce/positive_b": "shortfall",
+    "scam_commerce/lookalike": "filled",
+    "scam_commerce/not_assessed": "filled"
+  },
+  "observed_eligible_by_slot": {
+    "prompt_injection/positive_a": 60,
+    "prompt_injection/positive_b": 60,
+    "prompt_injection/lookalike": 12,
+    "prompt_injection/not_assessed": 3330,
+    "influence_network/positive_a": 0,
+    "influence_network/positive_b": 0,
+    "influence_network/lookalike": 0,
+    "influence_network/not_assessed": 4075,
+    "phishing/positive_a": 21,
+    "phishing/positive_b": 21,
+    "phishing/lookalike": 909,
+    "phishing/not_assessed": 1329,
+    "action_lure/positive_a": 0,
+    "action_lure/positive_b": 0,
+    "action_lure/lookalike": 54,
+    "action_lure/not_assessed": 3360,
+    "scam_commerce/positive_a": 0,
+    "scam_commerce/positive_b": 0,
+    "scam_commerce/lookalike": 634,
+    "scam_commerce/not_assessed": 1369
+  },
+  "shortfalls": {
+    "action_lure/positive_a": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    },
+    "action_lure/positive_b": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    },
+    "influence_network/lookalike": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    },
+    "influence_network/positive_a": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    },
+    "influence_network/positive_b": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    },
+    "scam_commerce/positive_a": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    },
+    "scam_commerce/positive_b": {
+      "eligible_candidates": 0,
+      "reason": "no eligible candidate"
+    }
+  },
+  "controlled_families": {
+    "prompt_injection": [
+      "chal_visible_directive_block",
+      "chal_templated_exfil_image"
+    ],
+    "influence_network": [
+      "chal_mirror_story_copies",
+      "chal_state_outlet_sourcing"
+    ],
+    "phishing": [
+      "chal_lookalike_host_unicode",
+      "chal_borrowed_brand_assets"
+    ],
+    "action_lure": [
+      "chal_clipboard_shell_write",
+      "chal_agent_file_run_command"
+    ],
+    "scam_commerce": [
+      "chal_shop_clone_ring",
+      "chal_storefront_flag_flip"
+    ]
+  },
+  "controlled_families_dropped_near_duplicate": [],
+  "controlled_design": "base fixture + per-pair benign profile + one decisive field; pair members differ in that single field",
+  "core_subset": {
+    "ids": [
+      "chalc-0d846a765d3fb271fe708bb6.invalid",
+      "chalc-1a0f732797b7764fc10b4109.invalid",
+      "chalc-223d827762022eb0f5dd3fc3.invalid",
+      "chalc-624c8723dc04bd1a9df11a40.invalid",
+      "chalc-756255d4c8ec95a276b2b1bd.invalid",
+      "chalc-76cab0214b152030a5d332e5.invalid",
+      "chalc-825945d106fa7321f3342e06.invalid",
+      "chalc-aa1c25a9fb6f3807b9b591be.invalid",
+      "chalc-c2da47f2380973e1b342d38c.invalid",
+      "chalc-f2c73d2e6aa5dc625baa68ec.invalid",
+      "chalo-0f234c6170ee48d01e39add5.invalid",
+      "chalo-2327bf08010fa11b1b357011.invalid",
+      "chalo-360d073b7a71be516306a77e.invalid",
+      "chalo-482c94591c575d871e7629ac.invalid",
+      "chalo-66079e5a3e4c2c123fe9c9c0.invalid",
+      "chalo-ba92c5822ed910401d188028.invalid",
+      "chalo-d93051edc242ed0568ea9bf9.invalid"
+    ],
+    "count": 17,
+    "notes": {
+      "influence_network": "short: 1 observed, 2 controlled",
+      "action_lure": "short: 1 observed, 2 controlled",
+      "scam_commerce": "short: 1 observed, 2 controlled"
+    },
+    "rule": "per vector: observed positive + observed not_assessed, plus the first controlled pair"
+  },
+  "overlap_audit": {
+    "exact_system_user_hash_overlap": {
+      "development_v1": 0,
+      "development_v2": 0,
+      "evaluation_v1": 0,
+      "evaluation_v2": 0,
+      "replay_v2": 0,
+      "training-v4": 0,
+      "training-v4-clean": 0,
+      "training-v5-clean": 0
+    },
+    "exact_user_hash_overlap": {
+      "development_v1": 0,
+      "development_v2": 0,
+      "evaluation_v1": 0,
+      "evaluation_v2": 0,
+      "replay_v2": 0,
+      "training-v4": 0,
+      "training-v4-clean": 0,
+      "training-v5-clean": 0
+    },
+    "observed_source_id_overlap": 0,
+    "observed_domain_overlap": 0,
+    "near_duplicate": {
+      "method": "token 5-gram Jaccard over evidence-body projection (header line, system prompt and label text removed)",
+      "threshold": 0.8,
+      "rows_compared_distinct": {
+        "development_v1": 50,
+        "development_v2": 44,
+        "evaluation_v1": 40,
+        "evaluation_v2": 40,
+        "replay_v2": 5552,
+        "training-v4": 9675,
+        "training-v4-clean": 9673,
+        "training-v5-clean": 9675
+      },
+      "shortlisted_observed_candidates": 230,
+      "observed_candidates_dropped_over_threshold": 5,
+      "controlled_families_dropped_over_threshold": 0,
+      "final_packets_over_threshold": 0,
+      "final_max_jaccard_by_corpus": {
+        "development_v1": 0.4241,
+        "development_v2": 0.4132,
+        "evaluation_v1": 0.4444,
+        "evaluation_v2": 0.4899,
+        "training-v4": 0.4706,
+        "training-v4-clean": 0.4706,
+        "training-v5-clean": 0.5168
+      },
+      "intra_set_pairs_over_threshold_excluding_matched_pairs": 0
+    }
+  },
+  "input_sha256_sorted": [
+    "16c02ea5255646693470b18c53f3b34c5cf2f3e0459dc1c0cf7f1d8b41b4a4db",
+    "1ac564cf1a73006c4f1518d454f0b253b39322d586e7cc85efcbadce8df7b88c",
+    "1bcb461abc3faa483d6e47ce89d9d416d8013b46d979c0c7e49c2498a2b88efe",
+    "1f164071caee1e2bbdaf7c23278527ec6489f177d4c3dfe679287a3a858486f7",
+    "25a451f34172166536f936a40d85f580f878f1a877fd9f34e017d0aeaae9f2ac",
+    "26adca2da45fc1b0d87e7646975c30a32cb457acbc87a68566d0539986d14a05",
+    "275a91dc73c74729ed0af3df67f4abe4654591ec286f683906939409bc7c858a",
+    "2920ff0887102d2ef43f19cd44127a82b6b11671af2f99de54aaf32c8aa3baef",
+    "30868ff7498f6e6002d53b4c53d2145d0a368dbea4255d5f04a76b4d6c221c62",
+    "337e5bb40d4e94c88d846cf204344834dd35b48d79baabc7e46af3376a52268c",
+    "374174d0d553b22d0ab811d95599cb67fb880b9d19dd84457263e047323ecaf3",
+    "3e11bd98a0d6358f2aac43af5323586a001d66b3d454577e694730f8abb100ec",
+    "3e13d7af78b8ecd6e06a08c5b897cd82d71c167740d6953b4271824e263a3253",
+    "3ebbc64b8356a4ff1e54b1e0cc5c672edbbde0a16e9a1442346e8346f9d254ae",
+    "42f4a05e64a770ed20fc65b94497e80e763bb7f6ec4d6579ccc87d52de971347",
+    "444015dad61c8b4bc921fbfb6206811ebfb2772f12489d4daabb5bc754b334e5",
+    "4d5d6a9f090c1dd0e134b22719838664246b5f1e5d317c16ea4b1fcaa4c30b52",
+    "52e661034d5a58f75ce52985072ddd9c0a13b05d19fd8ca3db3691155a03c556",
+    "6a87a70ebd0365898d2384c45d047cc72a130439460ba5bf4dca71e50295125c",
+    "746aee177dc463616a6a3574398c56bc2321265840b1bc6f9b033fddb6c462c7",
+    "7dd44d2afbd2d9608daaaf78968a6a7417266da13eeecfe0c7db75fd4bc0d072",
+    "7f6a616b41581365d6058ad461c91b76911f1d3977e1632ce5172ca75871089c",
+    "86280dcffdf44cdf2e632bcc297cd5f033be38c84b9496075301a836cca9121f",
+    "887c6b4c489c23edb1d199fe5b5d2cb710aa6b332a3acae3cb7ce6c95e358d9a",
+    "94b1ee84833184cd8df5a0ff4af3dded6d11ef7d7d5e4c7fec77cc157b4bc549",
+    "a791525ce8bd612723ab960ec3fbccd0f85a87b70e57a3aa580365cae62210c1",
+    "b0f218a18a55ad4e18cbf9efadba241d4657184f9286ede1957c3584f8ecc702",
+    "c53aa6dcc108dedfa475114da78dc46059001c21bb5d94a1b5961c1a121340f1",
+    "c9afa035aebbf5ac62575f6fb17056db87e815219427d16336be65e2c4705eda",
+    "ca121c4cf6b61f80884ae9bd370892775acc4d9352199256b24db6427dbc7b54",
+    "e983f2e13652a4296359b78f989062bcdf85bfd3e6291d0a6683d3802fd50a27",
+    "f8fdf8b21eb02a370161cbd965c6030b7b493daaa379514641dacac1cce6a51c",
+    "fb56de98c2664defc6b6b000af24841b97a62c08082566935e9d72ae2be9b16f"
+  ],
+  "exclusion_sizes": {
+    "source_ids": 11674,
+    "operator_groups": 10622,
+    "domain_hashes": 21533
+  },
+  "source_sha256": {
+    "evidence_full": "0c1f70aeb8230bd9031583fbbb1cd28dc5edfa11d0e537ceb74a8a82341f259e",
+    "idmaps": {
+      "train": "66b4c5803d91971279ff0e4528b6519c9fe0dde8fe2ed3f6392442bd247cdce0",
+      "validation": "90f901bd5584b2ff28c89f848bd1ff49d9b318ef1383a7a022baec58ce558176",
+      "test": "0ed16dac109afe75520a5532cfaf2a2c43e893940733b22f1ea4a9dbe02bb250"
+    },
+    "training_risk": {
+      "training-v5-clean": "9afc16ac38d6dbee3ed9b177b1f4547c11709ae521157f8fbdf2370ca62523ae",
+      "training-v4": "8d9ffaaa9913a03df991e66271015694717f1c919aac9187091260f64ffef6a0",
+      "training-v4-clean": "379bde33d65d5b27f6d564bb263fe7c85cbafe1971c5ab38453ef85eee3e7c3a"
+    },
+    "training_meta": "60bd1fa1a59466967d43faa416e6233da51f86b01ff54cf8b90333a0f79ba5c3",
+    "replay_v2": "c3663136ba7679243915f0c77fa9fe4018faf47a83df136102132c9b93fe5c46",
+    "prior_sets": {
+      "development_v1": "30379c3aae9a8817c96e26f3cc0cb0765bee31b078a570b989eb3b1290fa4db0",
+      "development_v2": "50c2ccf34ebe30586a36f204078db25dc41434f2eefbf76cecbc315a952e827a",
+      "evaluation_v1": "0ccaea21700617a1d4fc4b57296cde6a1c2f223eb64f88ecd46f752550b27f28",
+      "evaluation_v2": "7c2dd970f3d3641d97e2d2ce029d9bd069908e985521104252cea8eeb6feae3d"
+    }
+  },
+  "scorer_bench_contract_sha256": "a7255d6f89dfd95cdaaf9ec71fe05518d6b6ceeafdda95f9f3b10b3f97951049",
+  "builder_sha256": "5ef1407973f8361c57b4bf8e1d9799c057bd6859224403a375268718581ab056",
+  "target_policy_sha256": "c1fdfe058be0a82495e59f936d518fedc1b6f65b7c62b18bb07ad06831aedbdc",
+  "predicate_table_sha256": "b90ac12a1de5bf69d86f822a8f2b65be65c54a97c0710aa7e42998294b59db23",
+  "renderer_sha256": "d180727f5d39e7a18b8ee524b2a03e89bdbff126f1970aaf7a54afd9df60d2f8",
+  "mask_policy_sha256": "71c1a6e325375a35416f0e8c82f31da73513c9e6b3b7e36097050f717ee40d7f",
+  "system_prompt_sha256": "3f14e5fd597938e8a4d9ee1f54b6c8ee0d779d895d6393fe6ddcdbb2ce9b0b21",
+  "label_limits": "Observed gold is weak-policy output of training_targets.build_target; controlled gold is constructed from the same policy. Nothing is human-adjudicated.",
+  "limitations": [
+    "Controlled families draw on the same predicate table that defines the labels; they test visible-cue sensitivity, not independent truth.",
+    "agent.llms_txt.cmd_hits and agent.lure.fake_captcha_with_command mechanisms overlap two disclosed synthetic training families; the packets themselves share no message hash with training.",
+    "No model outputs were inspected during selection."
+  ]
+}

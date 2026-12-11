@@ -32,8 +32,8 @@ def load_packets(path: Path) -> tuple[dict, list[dict]]:
         messages = contract.packet_messages(packet)
         if [m["role"] for m in messages] != ["system", "user"]:
             raise ValueError(f"packet {pid} must contain exactly one system and one user message")
-        if packet.get("cohort") not in ("observed", "synthetic"):
-            raise ValueError(f"packet {pid} needs observed or synthetic cohort")
+        if packet.get("cohort") not in ("observed", "synthetic", "controlled"):
+            raise ValueError(f"packet {pid} needs observed, synthetic or controlled cohort")
         gold = packet.get("gold")
         if not isinstance(gold, dict) or gold.get("decision") not in contract.DECISIONS:
             raise ValueError(f"packet {pid} has invalid decision gold")
@@ -49,9 +49,9 @@ def _parse_csv(value: str, allowed: list[str], name: str) -> list[str]:
 
 
 def _cohort_summaries(rows: list[dict], packets: dict) -> dict:
-    groups = {"all": rows, "observed": [], "synthetic": []}
+    groups = {"all": rows}
     for row in rows:
-        groups[packets[row["packet_id"]]["cohort"]].append(row)
+        groups.setdefault(packets[row["packet_id"]]["cohort"], []).append(row)
     return {key: contract.summarize_rows(value) for key, value in groups.items()}
 
 

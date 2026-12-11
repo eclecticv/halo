@@ -1,45 +1,45 @@
-# Proposed BABEL-1 run configuration; GPU/collator validation is still required.
-# Mount a versioned DatasetDict with train/validation splits at /inputs/babel.
-model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
-model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
-trust_remote_code: false
+# BABEL-1 v5: the configuration that produced the released adapter (run babel-visible-storefront-v5-4f53b6bca27940b0-s200).
+# Reconstructed verbatim from modal_train.py. Only dataset/chat_template paths are changed: the run used an
+# on-volume copy of the same files, now published on the Hub (input hashes in the dataset card).
+# Launch in public.ecr.aws/whitecircle/halo:blackwell-1.3.0 on one B200:
+#   python scripts/training/sft.py competition/babel-1/recipe.yaml
+model_name_or_path: Qwen/Qwen3.6-35B-A3B
+model_revision: 345d467b117d1fd5eda9b879a5988de9ae5f47a7
+expert_parallel_size: 1
+use_grouped_gemm: true
 dataset:
-  - /inputs/babel
+  - andorlabs/babel-1-data
 conversation_field: messages
-assistant_message_template: "<|im_start|>assistant\n"
+chat_template: competition/babel-1/native-nonthinking.jinja
+force_chat_template: true
+assistant_message_template: "<|im_start|>assistant\n<think>\n\n</think>\n\n"
 eos_token: <|im_end|>
 train_on_completions_only: true
+dataloader_num_workers: 0
 use_peft: true
 lora_r: 16
 lora_alpha: 32
-lora_target_modules:
-  - q_proj
-  - k_proj
-  - v_proj
-  - o_proj
-bf16: true
-packing: false
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+packing: true
 max_length: 4096
+attn_implementation: flash_attention_2
 per_device_train_batch_size: 1
 per_device_eval_batch_size: 1
-gradient_accumulation_steps: 16
+gradient_accumulation_steps: 4
 gradient_checkpointing: true
-gradient_checkpointing_kwargs:
-  use_reentrant: false
+max_steps: 200
+warmup_steps: 10
 learning_rate: 5.0e-05
 lr_scheduler_type: cosine
-warmup_steps: 10
-max_steps: 200
 seed: 42
 data_seed: 42
-eval_strategy: steps
-eval_steps: 50
+eval_strategy: "no"
+eval_on_start: false
+generate_eval_examples: false
+output_dir: outputs/babel-1-v5
 save_strategy: steps
 save_steps: 50
-save_total_limit: 4
-save_only_model: false
-output_dir: /outputs/babel-qwen3-4b
-push_to_hub: false
+save_only_model: true
 logging_steps: 1
+logging_first_step: true
 report_to: none
-dataloader_num_workers: 0

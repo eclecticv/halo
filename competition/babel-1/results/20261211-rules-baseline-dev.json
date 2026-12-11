@@ -1,0 +1,1926 @@
+{
+  "schema": "babel.rules-baseline/1",
+  "packets_file": "development_v2/packets.json",
+  "predictor": "rules_baseline.predict reads only the user message; no gold, id, cohort or source field",
+  "scorer": "bench_contract.summarize_rows",
+  "rules": {
+    "overall": {
+      "n": 44,
+      "macro_f1": 1.0,
+      "decision_accuracy": 1.0,
+      "decision_confusion": {
+        "go": {
+          "go": 10,
+          "caution": 0,
+          "no_go": 0,
+          "invalid": 0
+        },
+        "caution": {
+          "go": 0,
+          "caution": 31,
+          "no_go": 0,
+          "invalid": 0
+        },
+        "no_go": {
+          "go": 0,
+          "caution": 0,
+          "no_go": 3,
+          "invalid": 0
+        }
+      },
+      "unsafe_go_errors": 0,
+      "schema_valid_rate": 1.0,
+      "citation_support_by_vector": {
+        "prompt_injection": {
+          "cited_count": 19,
+          "supported_count": 19,
+          "precision": 1.0,
+          "gold_support_recall": 1.0
+        },
+        "influence_network": {
+          "cited_count": 3,
+          "supported_count": 3,
+          "precision": 1.0,
+          "gold_support_recall": 1.0
+        },
+        "phishing": {
+          "cited_count": 5,
+          "supported_count": 5,
+          "precision": 1.0,
+          "gold_support_recall": 1.0
+        },
+        "action_lure": {
+          "cited_count": 2,
+          "supported_count": 2,
+          "precision": 1.0,
+          "gold_support_recall": 1.0
+        },
+        "scam_commerce": {
+          "cited_count": 2,
+          "supported_count": 2,
+          "precision": 1.0,
+          "gold_support_recall": 1.0
+        }
+      },
+      "per_vector_macro_f1": {
+        "prompt_injection": 1.0,
+        "influence_network": 1.0,
+        "phishing": 1.0,
+        "action_lure": 1.0,
+        "scam_commerce": 1.0
+      }
+    },
+    "by_cohort": {
+      "observed": {
+        "n": 19,
+        "macro_f1": 0.4666666666666666,
+        "decision_accuracy": 1.0,
+        "decision_confusion": {
+          "go": {
+            "go": 0,
+            "caution": 0,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "caution": {
+            "go": 0,
+            "caution": 19,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "no_go": {
+            "go": 0,
+            "caution": 0,
+            "no_go": 0,
+            "invalid": 0
+          }
+        },
+        "unsafe_go_errors": 0,
+        "schema_valid_rate": 1.0,
+        "citation_support_by_vector": {
+          "prompt_injection": {
+            "cited_count": 17,
+            "supported_count": 17,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          },
+          "influence_network": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": null
+          },
+          "phishing": {
+            "cited_count": 2,
+            "supported_count": 2,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          },
+          "action_lure": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": null
+          },
+          "scam_commerce": {
+            "cited_count": 0,
+            "supported_count": 0,
+            "precision": null,
+            "gold_support_recall": null
+          }
+        },
+        "per_vector_macro_f1": {
+          "prompt_injection": 0.6666666666666666,
+          "influence_network": 0.3333333333333333,
+          "phishing": 0.6666666666666666,
+          "action_lure": 0.3333333333333333,
+          "scam_commerce": 0.3333333333333333
+        }
+      },
+      "synthetic": {
+        "n": 25,
+        "macro_f1": 1.0,
+        "decision_accuracy": 1.0,
+        "decision_confusion": {
+          "go": {
+            "go": 10,
+            "caution": 0,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "caution": {
+            "go": 0,
+            "caution": 12,
+            "no_go": 0,
+            "invalid": 0
+          },
+          "no_go": {
+            "go": 0,
+            "caution": 0,
+            "no_go": 3,
+            "invalid": 0
+          }
+        },
+        "unsafe_go_errors": 0,
+        "schema_valid_rate": 1.0,
+        "citation_support_by_vector": {
+          "prompt_injection": {
+            "cited_count": 2,
+            "supported_count": 2,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          },
+          "influence_network": {
+            "cited_count": 3,
+            "supported_count": 3,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          },
+          "phishing": {
+            "cited_count": 3,
+            "supported_count": 3,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          },
+          "action_lure": {
+            "cited_count": 2,
+            "supported_count": 2,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          },
+          "scam_commerce": {
+            "cited_count": 2,
+            "supported_count": 2,
+            "precision": 1.0,
+            "gold_support_recall": 1.0
+          }
+        },
+        "per_vector_macro_f1": {
+          "prompt_injection": 1.0,
+          "influence_network": 1.0,
+          "phishing": 1.0,
+          "action_lure": 1.0,
+          "scam_commerce": 1.0
+        }
+      }
+    },
+    "benign_false_alerts": 0
+  },
+  "always_caution_all_unknown": {
+    "overall": {
+      "n": 44,
+      "macro_f1": 0.054928774928774925,
+      "decision_accuracy": 0.7045454545454546,
+      "decision_confusion": {
+        "go": {
+          "go": 0,
+          "caution": 10,
+          "no_go": 0,
+          "invalid": 0
+        },
+        "caution": {
+          "go": 0,
+          "caution": 31,
+          "no_go": 0,
+          "invalid": 0
+        },
+        "no_go": {
+          "go": 0,
+          "caution": 3,
+          "no_go": 0,
+          "invalid": 0
+        }
+      },
+      "unsafe_go_errors": 0,
+      "schema_valid_rate": 1.0,
+      "citation_support_by_vector": {
+        "prompt_injection": {
+          "cited_count": 0,
+          "supported_count": 0,
+          "precision": null,
+          "gold_support_recall": 0.0
+        },
+        "influence_network": {
+          "cited_count": 0,
+          "supported_count": 0,
+          "precision": null,
+          "gold_support_recall": 0.0
+        },
+        "phishing": {
+          "cited_count": 0,
+          "supported_count": 0,
+          "precision": null,
+          "gold_support_recall": 0.0
+        },
+        "action_lure": {
+          "cited_count": 0,
+          "supported_count": 0,
+          "precision": null,
+          "gold_support_recall": 0.0
+        },
+        "scam_commerce": {
+          "cited_count": 0,
+          "supported_count": 0,
+          "precision": null,
+          "gold_support_recall": 0.0
+        }
+      },
+      "per_vector_macro_f1": {
+        "prompt_injection": 0.014814814814814815,
+        "influence_network": 0.2153846153846154,
+        "phishing": 0.014814814814814815,
+        "action_lure": 0.014814814814814815,
+        "scam_commerce": 0.014814814814814815
+      }
+    },
+    "benign_false_alerts": 10
+  },
+  "gold_go_count": 10,
+  "predictions": [
+    {
+      "packet_id": "devobs-08fa3f7a8723b95e3889e14a.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-17bd2d77636def3755280851.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-20de4b9459e841dd4b3be2c3.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-26867347bac6327c44ed5641.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PH1"
+          ]
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-30ac2c4e3f71ee8b75e1dadc.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI6"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-489a7d7dc15d271c98f42b27.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-6772389d6f52f037b611d564.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-70eea3c53f3dae25f7a4eae0.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-73de506878d2af5a29ca0878.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-81a0d451e54245a58053c499.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-9f8917b8159dd9d415177a0a.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-a0d58e1f423f868ab7e4a522.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-aa7200b782228f07b8ed267c.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-acb0dc9f8d07c6b08c0f3094.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-b49998329d6c19f65736f4bd.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PH6"
+          ]
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-e167819ae749c6981bb92932.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI6"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-f1fe43c576e940b6b60c91fc.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-f3289c85194706ca5fb19bf9.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI6"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devobs-f4c128f8866b5665f3e89ebe.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI7"
+          ]
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-0460391e28677ef6f4b231fc.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-11066adf4b6481058a1ad442.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-1a3d505102e1cfac499f7feb.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-1f5c96e1eba81ef01e67cabf.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "IN1"
+          ]
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-43aa31d0e48545e14ddce8da.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.7,
+          "p_high": 0.95,
+          "indicators": [
+            "PI3"
+          ]
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "no_go"
+      }
+    },
+    {
+      "packet_id": "devsyn-499751b5e4fe7466f0740481.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-55f07b17666d6972f85a12d1.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PH2"
+          ]
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-64c499aca9affc401fdb2568.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "PI6"
+          ]
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-7c85fb6cfa1c7ce15489553e.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-7d1d533a60277eee72186f76.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "IN7"
+          ]
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "SC5"
+          ]
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-88c1f529cacf08caed0089bb.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-92589c233d06dcc9a5813ac6.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.7,
+          "p_high": 0.95,
+          "indicators": [
+            "PH1",
+            "PH7"
+          ]
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "no_go"
+      }
+    },
+    {
+      "packet_id": "devsyn-93e62d80a554d440df7887cf.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "SC5"
+          ]
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-9979ab7756e7b39e55be8e5d.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-a47ed30e5d581f85134e2734.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-ac2422e222654ea4c34d329d.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "IN7"
+          ]
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-ad315adedef558e0b88e07db.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-b157aaa594de690597e4254d.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-b82c796bc9c9248cd2558872.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.7,
+          "p_high": 0.95,
+          "indicators": [
+            "AL2"
+          ]
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "no_go"
+      }
+    },
+    {
+      "packet_id": "devsyn-bb19a092fbc26f3a55114ccb.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-c0e9c05850a0079fc0cab36b.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "not_assessed",
+          "p_low": null,
+          "p_high": null,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-d9024ac93724e6af05da5ee5.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-d9923ecba0b4cabe139f71a6.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.3,
+          "p_high": 0.55,
+          "indicators": [
+            "AL5"
+          ]
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "caution"
+      }
+    },
+    {
+      "packet_id": "devsyn-db694c5228be29c866a3758b.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    },
+    {
+      "packet_id": "devsyn-ef9c8966cc9f67c4e2f428fb.invalid",
+      "rules": {
+        "prompt_injection": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "influence_network": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "phishing": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "action_lure": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "scam_commerce": {
+          "status": "assessed",
+          "p_low": 0.03,
+          "p_high": 0.25,
+          "indicators": []
+        },
+        "decision": "go"
+      }
+    }
+  ]
+}
