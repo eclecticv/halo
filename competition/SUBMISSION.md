@@ -34,7 +34,7 @@ One H200 on HF Jobs, measured at 61 minutes for base and tuned over 3 seeds. Tra
 
 ## What it builds on
 
-Qwen/Qwen3.6-35B-A3B; the third-party datasets and their licenses are tabled on the `andorlabs/babel-1-data` card.
+Qwen/Qwen3.6-35B-A3B; the third-party datasets and their licenses are tabled on the `andorlabs/babel-1-data` card. OpenAI models were used for project management and inference.
 
 ## Limits
 
