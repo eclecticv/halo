@@ -4,48 +4,51 @@ schema: 1
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
 
-# PRIVATE WORKING DRAFT. Values marked TBD are filled by the final_review commit. Nothing here is final
-# until final_review: true on the judged commit of the public fork.
-
 track: "ft-hf"
 
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-partner_tracks: []
+partner_tracks: [baseten, lovable]
 
-title: "BABEL-1: per-site forensic web-risk assessment for AI agents"
+title: "BABEL-1: web-risk grading for browser agents"
 
-# Draft description; final wording lands with the final_review commit.
-description: "Working draft: BABEL-1 assesses five web-risk vectors from forensic observations, cites indicator IDs and returns go/caution/no_go. The original evidence corpus and graph remain the active product. An eight-step Halo LoRA smoke on Qwen3.6-35B-A3B has exported a checkpoint; full-data training and comparative evaluation remain in progress."
+description: "A Halo-trained LoRA on Qwen3.6-35B-A3B that reads a collected evidence packet for one web page and returns five risk vectors (prompt injection, influence network, phishing, action lure, scam commerce) with cited indicator IDs and a go/caution/no_go decision. On a fresh 33-packet challenge set frozen before any model output it raises macro-F1 from 0.414 to 0.791 over three seeds and beats four hosted reference models."
 
-# The commit of whitecircle/halo's competition branch that this work starts from.
 base_commit: "71fadc48426797d70e9f69a90944587dd86d839a"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
 run:
-  command: ""       # TBD: the one command that reproduces the result; pinned by the smoke run
-  config: ""        # TBD: path of the Halo training config used
+  command: "bash competition/babel-1/hf-job/evaluate.sh"
+  config: "competition/babel-1/recipe.yaml"
   gpus: 1
-  hardware: ""      # TBD: one of H100 | H200 | B200 | B300 | RTX 6000 PRO, confirmed by the funded smoke run
-  minutes: null     # TBD: measured, not estimated
+  hardware: "H200"
+  minutes: 61
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
 # ------------------------------------------------------------------------------------------------------------
 result:
-  metric: ""        # Not measured: semantic task score plus matched capability delta
-  unit: ""
-  baseline: null    # TBD: untouched base model on the same eval, measured before training
-  value: null       # TBD
-  repeats: null     # plan: 3 seeds
-  seed: null
-  conditions: ""    # TBD: decoding flags, max tokens, eval split, hardware
-  points: []
+  metric: "five-vector macro-F1 on challenge_v1"
+  unit: "macro-F1 (0 to 1), mean of 3 seeds"
+  baseline: 0.414
+  value: 0.791
+  repeats: 3
+  seed: 42
+  conditions: "33 frozen packets (13 observed, 20 controlled pairs), seeds 42/43/44 in one H200 job, BF16, SDPA, greedy decoding, 768-token cap, native non-thinking template, bench_contract scorer. Base and tuned share the job, packets and scorer. Paired bootstrap of tuned minus base: +0.377, 95% interval +0.294 to +0.430."
+  points:
+    - {label: "macro-F1, seed 42", baseline: 0.422, value: 0.791}
+    - {label: "macro-F1, seed 43", baseline: 0.411, value: 0.791}
+    - {label: "macro-F1, seed 44", baseline: 0.409, value: 0.791}
+    - {label: "decision accuracy, 99 generations", baseline: 0.737, value: 0.747}
+    - {label: "unsafe go calls, 99 generations", baseline: 13, value: 12}
+    - {label: "macro-F1, observed cohort", baseline: 0.162, value: 0.574}
+    - {label: "macro-F1, controlled cohort", baseline: 0.479, value: 0.511}
+    - {label: "supported-citation rate", baseline: 0.424, value: 0.182}
+    - {label: "development set macro-F1, 44 packets, seed 42", baseline: 0.602, value: 0.839}
+    - {label: "general capability, 100 prompts correct", baseline: 69, value: 72}
 
 # ------------------------------------------------------------------------------------------------------------
-# 5. Post-training tracks                                                                         (ft-* only)
+# 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
 optimization:
   category: ""
@@ -54,36 +57,49 @@ optimization:
   dataset_reason: ""
   post: ""
 
+# ------------------------------------------------------------------------------------------------------------
+# 5. Post-training tracks                                                                         (ft-* only)
+# ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # TBD: HF repo, private while working, public at final submission
-  recipe: ""            # Final full-data recipe pending; smoke runner: competition/babel-1/modal_halo_smoke.py.
-  command: ""           # TBD: the whitehalo launch line, with seed recorded here
-  dataset: ""           # TBD: full training dataset on HF (rights-gated snapshot actually used)
-  dataset_code: ""      # TBD: path of the code that generated it
-  generated_with: []    # Record every model used if synthetic generation is executed.
-  eval_command: ""      # TBD: one download-only command scoring base and tuned, 3 seeds, --report_to=none
-  eval_data: ""         # TBD: group-disjoint sealed eval set
-  post: ""              # TBD: X post linking the writeup (approved by the owner before posting)
+  checkpoint: "https://huggingface.co/andorlabs/babel-1-v5"
+  recipe: "competition/babel-1/recipe.yaml"
+  command: "python scripts/training/sft.py competition/babel-1/recipe.yaml"
+  dataset: "https://huggingface.co/datasets/andorlabs/babel-1-data"
+  dataset_code: "competition/babel-1/prepare_training.py"
+  generated_with:
+    - "openrouter: openai/gpt-oss-120b (fact-check verdict fields inside evidence packets)"
+    - "openai: text-embedding-3-small (cross-site similarity features inside evidence packets)"
+  eval_command: "bash competition/babel-1/hf-job/evaluate.sh"
+  eval_data: "https://huggingface.co/datasets/andorlabs/babel-1-data/tree/main/eval/challenge_v1"
+  post: ""
+
+# ------------------------------------------------------------------------------------------------------------
+# 6. Best-use tracks                                                                (if partner_tracks is set)
+# ------------------------------------------------------------------------------------------------------------
+partner:
+  used: "Baseten Model API: 924 hosted reference generations (GPT-OSS-120B, GLM-5.4, Nemotron 3.5 Super VL NVFP4, DeepSeek V4.1 Flash) on the development and challenge sets, 3 seeds each. Lovable: the project writeup and demo page."
+  url: "https://babel-1-halo.lovable.app"
+  video: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-partner:
-  used: ""
-  url: ""
-  video: ""
-
 final_review: false
 
-trajectories: []    # TBD: scrubbed agent trajectories archive, uploaded per the rules before final_review
+trajectories: []
 builds_on: []
-writeup: ""         # TBD: HF Space writeup, open without signing in
-artifacts: []
+writeup: "https://babel-1-halo.lovable.app"
+artifacts:
+  - "competition/babel-1/results/20261211-challenge-v1.json"
+  - "competition/babel-1/results/20261211-challenge-v1-runs/"
+  - "competition/babel-1/results/20261211-rules-baseline-challenge.json"
+  - "competition/babel-1/results/20261210-v5-qualification.json"
+  - "competition/babel-1/results/20261210-hosted-reference-comparison.json"
 agents:
+  - {name: "Claude Code", model: "claude-opus-5-5"}
   - {name: "OpenCode", model: "glm-5.3"}
-  - {name: "Astra project manager (OpenAI API)", model: "gpt-6.2-astra"}
   - {name: "Hermes", model: "gpt-6.1-sol"}
   - {name: "Codex CLI", model: "gpt-6-luna"}
-notes: "Private working draft. Owner-directed competitive execution resumed on Dec 9; current handoff is competition/babel-1/STATUS.md. Two historical gpt-oss attempts are retained as negative results. An eight-step Halo LoRA checkpoint has been exported; this is a training/reload smoke, not a comparative quality result. Final selection includes matched base/tuned evaluation, fresh items and general-capability checks."
-limitations: "TBD with the final numbers: label provenance is rules plus curated lists, not human ground truth; ranges are rule-derived risk bands, not calibrated probabilities; the calibration pass sampled 684 items, not the full corpus."
+notes: "Training ran in the Halo 1.3.0 Blackwell image on one Modal B200 (335 s). The challenge evaluation ran on one HF Jobs H200 in pytorch/pytorch:2.11.0-cuda12.8-cudnn9-runtime with Halo 1.3.0 and the uv.lock pins installed on top, because public.ecr.aws rate-limited HF's pulls of the Halo image; the result file records the image. Decoding is greedy, so the three seeds measure GPU nondeterminism. The rules baseline scores 1.0 because it implements the label policy; it is the label-source ceiling, not a competitor."
+limitations: "Gold labels come from the same evidence policy as the training targets (lists and rules, not human adjudication), so the score measures learning that policy, not real-world fraud accuracy. Decisions barely improved (0.747 vs 0.737); all 12 v5 unsafe-go calls are four suggestive cue packets (state-outlet sourcing, mirrored story copies, Unicode lookalike host, borrowed brand assets) missed in every seed. v5 cites fewer supported indicators than the base. The observed cohort has no influence-network, action-lure or scam-commerce positives. The run covered about 9% of one epoch. Risk bands are rule-derived levels, not calibrated probabilities."
 extra: {model: "Qwen/Qwen3.6-35B-A3B", model_revision: "345d467b117d1fd5eda9b879a5988de9ae5f47a7"}
