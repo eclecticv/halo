@@ -233,5 +233,38 @@ def test_challenge_run_summarizes_controlled_cohort(tmp_path, monkeypatch):
         assert model["metrics"]["n"] == 66
 
 
+def test_judge_mode_runs_without_token_or_upload(tmp_path, monkeypatch, capsys):
+    root, adapter_hash = _bundle(tmp_path)
+    challenge = Path(__file__).parent / "challenge_v1/packets.json"
+    (root / "packets.json").write_bytes(challenge.read_bytes())
+    loaded = worker.load_bundle(root, expected_adapter_sha256=adapter_hash, expected_packet_count=33)
+    monkeypatch.delenv("HF_TOKEN", raising=False)
+    monkeypatch.setattr(worker, "load_bundle", lambda *a, **k: loaded)
+    monkeypatch.setattr(worker, "preflight", lambda *_: {"hardware": "H200", "gpu_name": "unit-test GPU"})
+
+    def refuse_upload(*_args):
+        raise AssertionError("judge mode must not upload")
+
+    class FakeEngine(worker.HfNativeEngine):
+        def __init__(self, *_):
+            pass
+        def load_role(self, role):
+            self.role = role
+        def release(self):
+            pass
+        def analyze(self, request, *, cold):
+            return {"raw_text": "{}", "latency_ms": 1.0, "generation_ms": 1.0, "ttft_ms": 1.0,
+                    "cold_start_ms": 0.0, "input_tokens": 6, "output_tokens": 1, "truncated": False,
+                    "model_reloaded": cold, "reload_reason": None, "serving_variant": "unit-test",
+                    "parameter_counts": {"base": 1, "adapter": 0}, "attention_backend": "sdpa",
+                    "hardware": "H200", "gpu_name": "unit-test GPU"}
+
+    args = worker.parse_args(["--bundle-repo", "andorlabs/babel-1-v5-job", "--bundle-revision", "a" * 40,
+                              "--output-dir", str(tmp_path / "out"), "--roles", "tuned,base",
+                              "--packet-set", "challenge_v1", "--no-upload"])
+    result = worker.run(args, engine_factory=FakeEngine, downloader=lambda *_: root, uploader=refuse_upload)
+    assert result["complete"] is True
+
+
 if __name__ == "__main__":
     raise SystemExit(unittest.main())

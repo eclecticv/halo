@@ -112,6 +112,8 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="generate, but do not score, rows from the bundled general/dev.jsonl panel")
     parser.add_argument("--packet-set", choices=tuple(PACKET_SETS), default="development",
                         help="frozen packet set; challenge_v1 is the fresh set frozen before any model output")
+    parser.add_argument("--no-upload", action="store_true",
+                        help="judge mode: read the public bundle without a token and keep results local")
     parser.add_argument("--run-id", help="optional stable result directory name; defaults to protocol hash")
     args = parser.parse_args(argv)
     if not re.fullmatch(r"[0-9a-f]{40}", args.bundle_revision):
@@ -476,9 +478,7 @@ class HfNativeEngine:
 
 
 def _download_bundle(repo_id: str, revision: str, destination: Path) -> Path:
-    token = os.environ.get("HF_TOKEN")
-    if not token:
-        raise RuntimeError("HF_TOKEN must be provided through the Hugging Face Job secret store")
+    token = os.environ.get("HF_TOKEN") or None  # None reads a public bundle anonymously
     from huggingface_hub import snapshot_download
     return Path(snapshot_download(
         repo_id=repo_id, repo_type="model", revision=revision, token=token,
@@ -618,7 +618,9 @@ def run(args: argparse.Namespace, *, engine_factory=HfNativeEngine,
     signal.signal(signal.SIGALRM, _wall_alarm)
     signal.alarm(args.max_wall_seconds)
     token = os.environ.get("HF_TOKEN")
-    if not token:
+    if getattr(args, "no_upload", False):
+        uploader = lambda *_args: None  # noqa: E731  judges cannot write to the bundle repository
+    elif not token:
         raise RuntimeError("HF_TOKEN must be provided through the Hugging Face Job secret store")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     environment = preflight(args.output_dir)
@@ -770,6 +772,14 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"complete": False, "error_type": type(exc).__name__, "error": str(exc)}), file=sys.stderr)
         return 1
     print(json.dumps(result, indent=2))
+    saved = Path(result["run_dir"]) / "result.json"
+    if saved.is_file():
+        for model in json.loads(saved.read_text(encoding="utf-8")).get("models", []):
+            metrics = model["metrics"]
+            print(json.dumps({"role": model["role"], "n": metrics.get("n"), "macro_f1": metrics.get("macro_f1"),
+                              "decision_accuracy": metrics.get("decision_accuracy"),
+                              "unsafe_go": metrics.get("unsafe_go_errors"),
+                              "schema_valid_rate": metrics.get("schema_valid_rate")}))
     return 0
 
 
