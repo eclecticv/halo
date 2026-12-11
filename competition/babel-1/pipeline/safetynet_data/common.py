@@ -28,8 +28,9 @@ RENAMED_VECTORS = {"propaganda": "influence_network"}
 # Legacy five-vector keys, used only by sources.py (the raw-source normaliser) and mapped in labels_v2.py.
 LEGACY_VECTORS = ["phishing", "prompt_injection", "mfa_slop", "adstxt_spoofing", "propaganda"]
 
-UA = ("babel-1-research-crawler/0.1 (+https://github.com/eclecticv; "
-      "open agent-safety research; contact vj@andorlabs.ca)")
+# The crawl contact is read from the environment so no personal address ships in the public code.
+UA = ("babel-1-research-crawler/0.1 (+https://github.com/eclecticv/halo; "
+      f"open agent-safety research; contact {os.environ.get('BABEL_CRAWL_CONTACT', 'see repository')})")
 
 _extract = tldextract.TLDExtract(cache_dir=str(DATA / ".tldcache"), suffix_list_urls=())  # bundled PSL snapshot
 

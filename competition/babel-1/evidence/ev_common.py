@@ -28,8 +28,7 @@ from safetynet_data.common import UA, registrable  # noqa: E402  (honest UA, reu
 
 SCHEMA_VERSION = "babel.evidence/0.1"
 SECRETS = Path(__file__).resolve().parent.parent / ".secrets"
-BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36 "
-              "babel-1-research-crawler/0.1 (+https://github.com/eclecticv; contact vj@andorlabs.ca)")
+BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0 Safari/537.36 " + UA)
 
 
 def secret(name: str) -> str | None:
