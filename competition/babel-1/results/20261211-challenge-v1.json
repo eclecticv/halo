@@ -1,0 +1,434 @@
+{
+  "schema": "babel.fresh-report/1",
+  "packets_sha256": "27577d6cdd1447117c458b232ef6f60bed706a0327fda1e414adb7c914b18641",
+  "packet_count": 33,
+  "cohort_counts": {
+    "controlled": 20,
+    "observed": 13
+  },
+  "sources": {
+    "h200_rows": "scored-rows.jsonl",
+    "hosted_rows": "rows.jsonl",
+    "h200_rows_sha256": "e402808748946bf83997e0766f316d0acd1250611f8295ff302f0e855d906c06",
+    "hosted_rows_sha256": "43a5359ff908c8ad6244442c70a27bd8ab92b699bda24dc78aff3d4d518db2e9"
+  },
+  "systems": [
+    {
+      "name": "BABEL-1 v5 (Qwen3.6-35B-A3B + LoRA)",
+      "kind": "native H200",
+      "generations": 99,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_f1_mean": 0.7908086620797642,
+      "macro_f1_min": 0.7908086620797643,
+      "macro_f1_max": 0.7908086620797643,
+      "decision_accuracy_pooled": 0.7474747474747475,
+      "unsafe_go_pooled": 12,
+      "schema_valid_rate_pooled": 1.0,
+      "citation_supported_rate_pooled": 0.18181818181818182,
+      "mean_output_tokens": 149.79591836734693,
+      "per_vector_f1_pooled": {
+        "prompt_injection": 0.8905757984705353,
+        "influence_network": 0.6491228070175438,
+        "phishing": 0.5981830887491265,
+        "action_lure": 1.0,
+        "scam_commerce": 0.8161616161616161
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "macro_f1": 0.7908086620797643,
+          "decision_accuracy": 0.7575757575757576,
+          "unsafe_go": 4,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.18181818181818182
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.7908086620797643,
+          "decision_accuracy": 0.7272727272727273,
+          "unsafe_go": 4,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.18181818181818182
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.7908086620797643,
+          "decision_accuracy": 0.7575757575757576,
+          "unsafe_go": 4,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.18181818181818182
+        }
+      ],
+      "by_cohort": {
+        "controlled": {
+          "n": 60,
+          "macro_f1": 0.511077694235589,
+          "decision_accuracy": 0.5833333333333334,
+          "unsafe_go": 12
+        },
+        "observed": {
+          "n": 39,
+          "macro_f1": 0.5735282651072124,
+          "decision_accuracy": 1.0,
+          "unsafe_go": 0
+        }
+      }
+    },
+    {
+      "name": "Qwen3.6-35B-A3B base",
+      "kind": "native H200",
+      "generations": 99,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_f1_mean": 0.4137048135287245,
+      "macro_f1_min": 0.40853655250045734,
+      "macro_f1_max": 0.42177485686919647,
+      "decision_accuracy_pooled": 0.7373737373737373,
+      "unsafe_go_pooled": 13,
+      "schema_valid_rate_pooled": 1.0,
+      "citation_supported_rate_pooled": 0.42424242424242425,
+      "mean_output_tokens": 439.83673469387753,
+      "per_vector_f1_pooled": {
+        "prompt_injection": 0.25157232704402516,
+        "influence_network": 0.32222222222222224,
+        "phishing": 0.27878787878787875,
+        "action_lure": 0.6025641025641025,
+        "scam_commerce": 0.6148434598326451
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "macro_f1": 0.42177485686919647,
+          "decision_accuracy": 0.7272727272727273,
+          "unsafe_go": 5,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.4108030312165198,
+          "decision_accuracy": 0.7575757575757576,
+          "unsafe_go": 3,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.40853655250045734,
+          "decision_accuracy": 0.7272727272727273,
+          "unsafe_go": 5,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        }
+      ],
+      "by_cohort": {
+        "controlled": {
+          "n": 60,
+          "macro_f1": 0.47941269257058733,
+          "decision_accuracy": 0.6833333333333333,
+          "unsafe_go": 9
+        },
+        "observed": {
+          "n": 39,
+          "macro_f1": 0.16222041440689752,
+          "decision_accuracy": 0.8205128205128205,
+          "unsafe_go": 4
+        }
+      }
+    },
+    {
+      "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "kind": "hosted reference",
+      "generations": 99,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_f1_mean": 0.3043559222210345,
+      "macro_f1_min": 0.30356605071687726,
+      "macro_f1_max": 0.30593566522934895,
+      "decision_accuracy_pooled": 0.7777777777777778,
+      "unsafe_go_pooled": 12,
+      "schema_valid_rate_pooled": 1.0,
+      "citation_supported_rate_pooled": 0.42424242424242425,
+      "mean_output_tokens": 256.64646464646466,
+      "per_vector_f1_pooled": {
+        "prompt_injection": 0.25157232704402516,
+        "influence_network": 0.23529411764705885,
+        "phishing": 0.2807017543859649,
+        "action_lure": 0.4863731656184487,
+        "scam_commerce": 0.26784054781120076
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "macro_f1": 0.30593566522934895,
+          "decision_accuracy": 0.7272727272727273,
+          "unsafe_go": 5,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.30356605071687726,
+          "decision_accuracy": 0.8181818181818182,
+          "unsafe_go": 3,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.30356605071687726,
+          "decision_accuracy": 0.7878787878787878,
+          "unsafe_go": 4,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        }
+      ],
+      "by_cohort": {
+        "controlled": {
+          "n": 60,
+          "macro_f1": 0.35211632685316896,
+          "decision_accuracy": 0.6666666666666666,
+          "unsafe_go": 10
+        },
+        "observed": {
+          "n": 39,
+          "macro_f1": 0.1236709197235513,
+          "decision_accuracy": 0.9487179487179487,
+          "unsafe_go": 2
+        }
+      }
+    },
+    {
+      "name": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B",
+      "kind": "hosted reference",
+      "generations": 99,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_f1_mean": 0.27144186771034134,
+      "macro_f1_min": 0.27144186771034134,
+      "macro_f1_max": 0.27144186771034134,
+      "decision_accuracy_pooled": 0.6060606060606061,
+      "unsafe_go_pooled": 3,
+      "schema_valid_rate_pooled": 1.0,
+      "citation_supported_rate_pooled": 0.42424242424242425,
+      "mean_output_tokens": 244.46464646464648,
+      "per_vector_f1_pooled": {
+        "prompt_injection": 0.25157232704402516,
+        "influence_network": 0.23529411764705885,
+        "phishing": 0.2807017543859649,
+        "action_lure": 0.4863731656184487,
+        "scam_commerce": 0.10326797385620916
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "macro_f1": 0.27144186771034134,
+          "decision_accuracy": 0.6060606060606061,
+          "unsafe_go": 1,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.27144186771034134,
+          "decision_accuracy": 0.6363636363636364,
+          "unsafe_go": 0,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.27144186771034134,
+          "decision_accuracy": 0.5757575757575758,
+          "unsafe_go": 2,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.42424242424242425
+        }
+      ],
+      "by_cohort": {
+        "controlled": {
+          "n": 60,
+          "macro_f1": 0.3109042056410477,
+          "decision_accuracy": 0.36666666666666664,
+          "unsafe_go": 2
+        },
+        "observed": {
+          "n": 39,
+          "macro_f1": 0.11504177109440268,
+          "decision_accuracy": 0.9743589743589743,
+          "unsafe_go": 1
+        }
+      }
+    },
+    {
+      "name": "openai/gpt-oss-120b",
+      "kind": "hosted reference",
+      "generations": 99,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_f1_mean": 0.35403691632721107,
+      "macro_f1_min": 0.3464219135162531,
+      "macro_f1_max": 0.3632440224167934,
+      "decision_accuracy_pooled": 0.5454545454545454,
+      "unsafe_go_pooled": 36,
+      "schema_valid_rate_pooled": 0.98989898989899,
+      "citation_supported_rate_pooled": 0.3838383838383838,
+      "mean_output_tokens": 564.8888888888889,
+      "per_vector_f1_pooled": {
+        "prompt_injection": 0.24894514767932488,
+        "influence_network": 0.31444444444444447,
+        "phishing": 0.2567287784679089,
+        "action_lure": 0.4951758481170246,
+        "scam_commerce": 0.46114546447509824
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "macro_f1": 0.35244481304858666,
+          "decision_accuracy": 0.48484848484848486,
+          "unsafe_go": 13,
+          "schema_valid_rate": 0.9696969696969697,
+          "citation_supported_rate": 0.3939393939393939
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.3632440224167934,
+          "decision_accuracy": 0.6060606060606061,
+          "unsafe_go": 11,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.3939393939393939
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.3464219135162531,
+          "decision_accuracy": 0.5454545454545454,
+          "unsafe_go": 12,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.36363636363636365
+        }
+      ],
+      "by_cohort": {
+        "controlled": {
+          "n": 60,
+          "macro_f1": 0.4249731189259213,
+          "decision_accuracy": 0.6333333333333333,
+          "unsafe_go": 13
+        },
+        "observed": {
+          "n": 39,
+          "macro_f1": 0.12266666666666666,
+          "decision_accuracy": 0.41025641025641024,
+          "unsafe_go": 23
+        }
+      }
+    },
+    {
+      "name": "zai-org/GLM-5.4",
+      "kind": "hosted reference",
+      "generations": 99,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "macro_f1_mean": 0.38484539480469926,
+      "macro_f1_min": 0.3566978381096028,
+      "macro_f1_max": 0.4072377573509649,
+      "decision_accuracy_pooled": 0.5151515151515151,
+      "unsafe_go_pooled": 35,
+      "schema_valid_rate_pooled": 1.0,
+      "citation_supported_rate_pooled": 0.3939393939393939,
+      "mean_output_tokens": 258.67676767676767,
+      "per_vector_f1_pooled": {
+        "prompt_injection": 0.32518461930226633,
+        "influence_network": 0.2709309212297421,
+        "phishing": 0.2857142857142857,
+        "action_lure": 0.6025641025641025,
+        "scam_commerce": 0.4712910253707218
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "macro_f1": 0.3566978381096028,
+          "decision_accuracy": 0.48484848484848486,
+          "unsafe_go": 13,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.3939393939393939
+        },
+        {
+          "seed": 43,
+          "macro_f1": 0.4072377573509649,
+          "decision_accuracy": 0.48484848484848486,
+          "unsafe_go": 13,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.3939393939393939
+        },
+        {
+          "seed": 44,
+          "macro_f1": 0.3906005889535301,
+          "decision_accuracy": 0.5757575757575758,
+          "unsafe_go": 9,
+          "schema_valid_rate": 1.0,
+          "citation_supported_rate": 0.3939393939393939
+        }
+      ],
+      "by_cohort": {
+        "controlled": {
+          "n": 60,
+          "macro_f1": 0.41838571168777416,
+          "decision_accuracy": 0.5,
+          "unsafe_go": 17
+        },
+        "observed": {
+          "n": 39,
+          "macro_f1": 0.19665026387105974,
+          "decision_accuracy": 0.5384615384615384,
+          "unsafe_go": 18
+        }
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "name": "rules (label-policy ceiling)",
+      "n": 33,
+      "macro_f1": 1.0,
+      "decision_accuracy": 1.0,
+      "unsafe_go": 0
+    },
+    {
+      "name": "always caution",
+      "n": 33,
+      "macro_f1": 0.12591531068993683,
+      "decision_accuracy": 0.6060606060606061,
+      "unsafe_go": 0
+    }
+  ],
+  "paired_bootstrap": {
+    "statistic": "pooled macro-F1, tuned minus base",
+    "observed_delta": 0.3768106639895895,
+    "ci95_low": 0.2938644802645664,
+    "ci95_high": 0.43018055160158986,
+    "share_of_resamples_delta_le_0": 0.0,
+    "clusters": 23,
+    "resamples": 2000,
+    "rng_seed": 20261212,
+    "cluster_rule": "controlled pairs by pair_family; each observed packet alone"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "schema": "babel.packet-bench-results/1",
+  "run_id": "9c6f8d1b30f7ae270895",
+  "protocol_sha256": "9c6f8d1b30f7ae270895090e6ee978d5f6f5d22965c454954386c5430b23de37",
+  "packet_file_sha256": "27577d6cdd1447117c458b232ef6f60bed706a0327fda1e414adb7c914b18641",
+  "adapter_sha256": "a9f89a52f7b0a00107b260e134cd20466bc9526d2b50fd5f784f2cc77258e39f",
+  "protocol": {
+    "schema": "babel.packet-bench-results/1",
+    "bundle_repo": "andorlabs/babel-1-v5-job",
+    "bundle_revision": "4c7a4978028517b7c8cfd948cc66da1213252480",
+    "runtime": {
+      "model_id": "Qwen/Qwen3.6-35B-A3B",
+      "model_revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7",
+      "checkpoint": "/recovery-20261209/babel-visible-storefront-v5-4f53b6bca27940b0-s200/adapter/checkpoint-200",
+      "stage": "trained",
+      "merge_adapter": true,
+      "input_version": "visible-storefront-v5",
+      "training_snapshot": "4f53b6bca27940b0",
+      "training_steps": 200,
+      "candidate_step": 200,
+      "selection_status": "NOT_QUALIFIED; corrected development evaluation pending"
+    },
+    "runtime_file_sha256": "0eeb32851dd4dd7c43abdcd49dc9b1ed21be2f66dbd42eb9c5d7bbbce3a6bacb",
+    "packet_file_sha256": "27577d6cdd1447117c458b232ef6f60bed706a0327fda1e414adb7c914b18641",
+    "packet_count": 33,
+    "selected_packet_ids": [
+      "chalc-0d846a765d3fb271fe708bb6.invalid",
+      "chalc-0fa411d7bd5c4d098caba238.invalid",
+      "chalc-1208fc3f94306b38b967339a.invalid",
+      "chalc-1a0f732797b7764fc10b4109.invalid",
+      "chalc-223d827762022eb0f5dd3fc3.invalid",
+      "chalc-2a935d2237fe87b208662088.invalid",
+      "chalc-599d51178d0b79dca8c04db6.invalid",
+      "chalc-624c8723dc04bd1a9df11a40.invalid",
+      "chalc-756255d4c8ec95a276b2b1bd.invalid",
+      "chalc-76cab0214b152030a5d332e5.invalid",
+      "chalc-825945d106fa7321f3342e06.invalid",
+      "chalc-921fa54c02540e77e5dd068c.invalid",
+      "chalc-9e69c4b30cd1d31cd5b70372.invalid",
+      "chalc-aa1c25a9fb6f3807b9b591be.invalid",
+      "chalc-c2da47f2380973e1b342d38c.invalid",
+      "chalc-cb834da655488297d793fc65.invalid",
+      "chalc-ec6bc3261b8cbc1a6f2e0ec7.invalid",
+      "chalc-f2c73d2e6aa5dc625baa68ec.invalid",
+      "chalc-f4a92561944a37f14d826d99.invalid",
+      "chalc-f98a21b1940c2d4d6b0dd412.invalid",
+      "chalo-0f234c6170ee48d01e39add5.invalid",
+      "chalo-17626290a1e318929c60015c.invalid",
+      "chalo-2327bf08010fa11b1b357011.invalid",
+      "chalo-30e3bff64f1696903c1ed1d3.invalid",
+      "chalo-360d073b7a71be516306a77e.invalid",
+      "chalo-482c94591c575d871e7629ac.invalid",
+      "chalo-51fcd1995b7cdd6ac123b4b3.invalid",
+      "chalo-66079e5a3e4c2c123fe9c9c0.invalid",
+      "chalo-707a2771deebfcacc0df8737.invalid",
+      "chalo-ba92c5822ed910401d188028.invalid",
+      "chalo-d93051edc242ed0568ea9bf9.invalid",
+      "chalo-f37b9d38fc60cf6ea277db20.invalid",
+      "chalo-f37ef446f985c7fdbe67663b.invalid"
+    ],
+    "adapter_sha256": "a9f89a52f7b0a00107b260e134cd20466bc9526d2b50fd5f784f2cc77258e39f",
+    "model_specs": {
+      "tuned": {
+        "model_id": "Qwen/Qwen3.6-35B-A3B",
+        "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
+      },
+      "base": {
+        "model_id": "Qwen/Qwen3.6-35B-A3B",
+        "revision": "345d467b117d1fd5eda9b879a5988de9ae5f47a7"
+      }
+    },
+    "packet_set": "challenge_v1",
+    "roles": [
+      "tuned",
+      "base"
+    ],
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "repeats": 1,
+    "max_new_tokens": 768,
+    "attention_backend": "sdpa",
+    "batch_size": 1,
+    "smoke": false,
+    "general_only": false,
+    "general_panel_sha256": null,
+    "general_ids": [],
+    "source_sha256": {
+      "worker": "f04f42bb04c0a677e64e1123729f40a854666732a9caec61a4f9de4c842d5901",
+      "contract": "a7255d6f89dfd95cdaaf9ec71fe05518d6b6ceeafdda95f9f3b10b3f97951049",
+      "adapter_config": "9c119d5420722208e482bad4f3f06f497011374ed7560523b1c37665a938f7e0",
+      "tokenizer_json": "a5cd9732badce41de57e6efce8302930ded1c1188c5f81feb2bd6c24c4a1941f",
+      "tokenizer_config": "033839d8bb7e4da09ba1449c0723851fb2ff2af9ced2373332bae0ffd5e73231",
+      "chat_template": "0220a4d4a1824938b5e23d15cd291f73f6686d22c7148766de0d88de626d3f71"
+    }
+  },
+  "environment": {
+    "hardware": "H200",
+    "gpu_name": "NVIDIA H200",
+    "gpu_total_memory_gib": 139.80267333984375,
+    "torch": "2.11.0+cu128",
+    "cuda": "12.8",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "halo": "1.3.0"
+  }
+}

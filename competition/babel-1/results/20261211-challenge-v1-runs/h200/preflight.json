@@ -1,0 +1,13 @@
+{
+  "hardware": "H200",
+  "gpu_name": "NVIDIA H200",
+  "gpu_total_memory_gib": 139.80267333984375,
+  "gpu_free_memory_gib_before_load": 139.2882080078125,
+  "host_ram_available_gib": 1865.4991493225098,
+  "cache_free_disk_gib_before_download": 26511.298526763916,
+  "torch": "2.11.0+cu128",
+  "cuda": "12.8",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "halo": "1.3.0"
+}
