@@ -71,7 +71,7 @@ finetune:
     - "openai: text-embedding-3-small (cross-site similarity features inside evidence packets)"
   eval_command: "bash competition/babel-1/hf-job/evaluate.sh"
   eval_data: "https://huggingface.co/datasets/andorlabs/babel-1-data/tree/main/eval/challenge_v1"
-  post: ""
+  post: "https://x.com/eclecticV/status/2131504233551978626"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                                (if partner_tracks is set)
